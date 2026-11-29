@@ -610,6 +610,34 @@ function selectLearningPath(index){
   if(search)search.focus();
 }
 
+function lessonVideoElement(){
+  const tech=document.querySelector('#lesson-video_html5_api');
+  if(tech instanceof HTMLVideoElement)return tech;
+  const el=document.querySelector('#lesson-video');
+  return el instanceof HTMLVideoElement?el:null;
+}
+
+function setLessonVideo(src){
+  try{
+    const bridge=window.__voispeechPlayer;
+    if(bridge&&typeof bridge.resetTo==='function'){bridge.resetTo(src);return;}
+    const v=lessonVideoElement();
+    if(!v)return;
+    if(v.getAttribute('src')!==src)v.setAttribute('src',src);
+    if(typeof v.pause==='function')v.pause();
+    try{v.currentTime=0;}catch(_){}
+  }catch(_){}
+}
+
+function pauseLessonVideo(){
+  try{
+    const bridge=window.__voispeechPlayer;
+    if(bridge&&typeof bridge.pause==='function'){bridge.pause();return;}
+    const v=lessonVideoElement();
+    if(v&&typeof v.pause==='function')v.pause();
+  }catch(_){}
+}
+
 function openLesson(id){
   const lesson=lessonById(id);
   if(!lesson){tell('강의를 찾을 수 없습니다.');return;}
@@ -834,7 +862,7 @@ function onAcademyClick(e){
 }
 
 function onPlayerClose(){
-  const v=$('#lesson-video');if(v)v.pause();
+  pauseLessonVideo();
 }
 
 function onDialogBackdrop(e){
@@ -922,13 +950,7 @@ function renderModules(){
       }
     }
   }
-  const v=$('#lesson-video');
-  if(v){
-    const src=lessonVideoForStep(lesson,step);
-    if(v.getAttribute('src')!==src)v.setAttribute('src',src);
-    v.pause();
-    v.currentTime=0;
-  }
+  setLessonVideo(lessonVideoForStep(lesson,step));
 }
 
 function updatePracticeHint(){

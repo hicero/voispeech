@@ -20,6 +20,18 @@ type TrainingPlayerProps = {
   tracks?: TrainingTrack[];
 };
 
+type TrainingPlayerBridge = {
+  setSource: (src: string) => void;
+  pause: () => void;
+  resetTo: (src: string) => void;
+};
+
+declare global {
+  interface Window {
+    __voispeechPlayer?: TrainingPlayerBridge;
+  }
+}
+
 const EMPTY_TRACKS: TrainingTrack[] = [];
 
 function sourceType(src: string) {
@@ -51,6 +63,29 @@ export default function TrainingPlayer({ id, src, tracks = EMPTY_TRACKS }: Train
       tracks: tracks.length ? tracks : undefined,
     });
     playerRef.current = player;
+
+    // Single-ownership bridge: vanilla training-demo.js must not touch the
+    // player DOM directly (video.js moves #lesson-video onto its own DIV
+    // wrapper, so $('#lesson-video').pause() throws). It talks only via this.
+    const bridge: TrainingPlayerBridge = {
+      setSource: (nextSrc: string) => {
+        if (!nextSrc || player.currentSrc() === nextSrc) return;
+        player.src({ src: nextSrc, type: sourceType(nextSrc) });
+      },
+      pause: () => {
+        player.pause();
+      },
+      resetTo: (nextSrc: string) => {
+        bridge.setSource(nextSrc);
+        player.pause();
+        try {
+          player.currentTime(0);
+        } catch {
+          // ignore: metadata not ready yet
+        }
+      },
+    };
+    window.__voispeechPlayer = bridge;
 
     const applySource = () => {
       const nextSrc = video.getAttribute('src');
@@ -165,6 +200,7 @@ export default function TrainingPlayer({ id, src, tracks = EMPTY_TRACKS }: Train
     document.addEventListener('keydown', onKeyDown);
 
     return () => {
+      if (window.__voispeechPlayer === bridge) delete window.__voispeechPlayer;
       sourceObserver.disconnect();
       playerElement.removeEventListener('touchend', onTouchEnd);
       playerElement.removeEventListener('dblclick', onDoubleClick);
