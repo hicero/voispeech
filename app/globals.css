@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "video.js/dist/video-js.css";
 
 @theme {
   --color-page: #F4F6F9;
@@ -2903,6 +2904,116 @@ section[aria-label="핵심 차별점"] .eyebrow::before {
 .player-dialog video {
   border-radius: var(--radius-card);
   background: var(--color-navy);
+}
+
+.training-watch-player {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--color-navy);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.training-watch-player .video-js {
+  width: 100%;
+  height: 100%;
+  font-size: 12px;
+  background: var(--color-navy);
+}
+
+.training-watch-player .video-js .vjs-control-bar {
+  font-size: 12px;
+}
+
+.training-watch-player .video-js .vjs-play-progress,
+.training-watch-player .video-js .vjs-volume-level {
+  background: var(--color-sky);
+}
+
+.training-watch-player .video-js .vjs-big-play-button {
+  background: var(--color-navy);
+  border-color: var(--color-sky);
+}
+
+.training-watch-player .video-js .vjs-big-play-button:hover {
+  background: var(--color-navy-soft);
+}
+
+.training-watch-player .video-js.vjs-vertical-video,
+.training-watch-player .video-js.vjs-vertical-video .vjs-tech {
+  height: 100%;
+}
+
+.training-watch-player .training-seek-indicator {
+  position: absolute;
+  top: 50%;
+  z-index: 30;
+  transform: translate(-50%, -50%) scale(0.92);
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 150ms ease-out, transform 150ms ease-out;
+}
+
+.training-watch-player .training-seek-indicator.is-visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.training-watch-player .training-seek-indicator.seek-back {
+  left: 25%;
+}
+
+.training-watch-player .training-seek-indicator.seek-forward {
+  left: 75%;
+}
+
+.training-watch-player .player-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 2px 0;
+  background: var(--color-surface);
+}
+
+.training-watch-player .player-loading-track {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-line);
+  overflow: hidden;
+}
+
+.training-watch-player .player-loading-fill {
+  width: 40%;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--color-navy);
+  animation: training-player-loading 1.2s ease-in-out infinite;
+}
+
+.training-watch-player .player-loading-text {
+  color: var(--color-muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+@keyframes training-player-loading {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(260%); }
+}
+
+@media (max-width: 520px) {
+  .training-watch-player .video-js .vjs-control-bar {
+    font-size: 11px;
+  }
 }
 
 .academy-bottom {
