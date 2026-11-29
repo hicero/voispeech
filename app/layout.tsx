@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "보이스피치 | 발성 코칭 스튜디오",
   description:
-    "보이스피치 — 5 VOICE CHECK 발성 관찰과 1:1 코칭, 수업 후 코칭 리포트. 기초 발성부터 성구 연결과 노래 적용까지.",
+    "보이스피치: 5 VOICE CHECK 발성 관찰과 1:1 코칭, 수업 후 코칭 리포트. 기초 발성부터 성구 연결과 노래 적용까지.",
   keywords: [
     "보이스피치",
     "발성 코칭",

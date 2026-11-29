@@ -115,10 +115,16 @@ function blankForm(lessons: Lesson[]): LessonFormState {
 }
 
 function formatSeoul(iso: string | null): string {
-  if (!iso) return '—';
+  if (!iso) return '-';
   const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return '—';
+  if (Number.isNaN(d.getTime())) return '-';
   return d.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' });
+}
+
+function shortStorageName(path: string | null | undefined): string {
+  if (!path) return '';
+  const parts = path.split('/').filter(Boolean);
+  return parts[parts.length - 1] || path;
 }
 
 
@@ -234,7 +240,7 @@ export default function AdminConsole() {
     const client = getMemberClient();
     if (!client) {
       setBusy(false);
-      setMessage('관리 콘솔 연결을 준비하고 있습니다. 연결이 완료되면 이용할 수 있어요.');
+      setMessage('관리 콘솔 연결을 준비하고 있습니다. 연결이 끝나면 바로 이용할 수 있습니다.');
       return;
     }
     setReady(true);
@@ -260,7 +266,7 @@ export default function AdminConsole() {
         setMembers([]);
         setLessons([]);
         setMessage(
-          '접근 불가: 운영자 권한이 없습니다. 관리자 플래그를 반영하려면 로그아웃 후 다시 로그인해 JWT를 갱신하세요.',
+          '접근 권한이 없습니다. 운영자 권한을 방금 부여했다면 로그아웃한 뒤 다시 로그인해 주세요.',
         );
         setBusy(false);
         return;
@@ -621,13 +627,16 @@ export default function AdminConsole() {
   }
 
   return (
-    <section className="member-card admin-card" aria-labelledby="admin-heading">
+    <section
+      className={`member-card admin-card${!user || !admin ? ' admin-card-gate' : ''}`}
+      aria-labelledby="admin-heading"
+    >
       <p className="eyebrow">VOISPEECH ADMIN</p>
       <h1 id="admin-heading">운영자 콘솔</h1>
       <p className="admin-toss-banner" role="status">
         {TOSS_STATUS.bannerKo}
       </p>
-      <p role="status" aria-live="polite">
+      <p className="admin-status-msg" role="status" aria-live="polite">
         {message}
       </p>
 
@@ -637,17 +646,13 @@ export default function AdminConsole() {
             {!ready && !busy ? '구글 로그인 준비 중' : 'Google로 계속하기'}
           </button>
           <p className="member-note">
-            관리자 플래그(app_metadata.voispeech_admin)를 반영하려면 설정 후 반드시 다시 로그인하세요.
+            운영자 권한을 새로 부여한 계정은 로그아웃한 뒤 다시 로그인해야 반영됩니다.
           </p>
-          <Link className="member-home-link" href="/account/">
-            ← 회원 계정
-          </Link>
         </>
       ) : !admin ? (
         <>
           <p className="member-access-note">
-            접근 불가입니다. 이 계정에는 운영자 권한이 없습니다. 관리자 플래그를 방금 부여했다면 로그아웃 했다가 다시
-            로그인해 JWT를 갱신해 주세요.
+            접근 권한이 없는 계정입니다. 운영자 권한을 방금 부여했다면 로그아웃한 뒤 다시 로그인해 주세요.
           </p>
           <div className="member-actions">
             <Link className="btn-outline member-cta" href="/account/">
@@ -663,10 +668,15 @@ export default function AdminConsole() {
         </>
       ) : (
         <>
-          <dl>
-            <dt>운영자</dt>
-            <dd>{user.email || '이메일 정보 없음'}</dd>
-          </dl>
+          <div className="admin-header-bar">
+            <dl className="admin-operator-meta">
+              <dt>운영자</dt>
+              <dd>{user.email || '이메일 정보 없음'}</dd>
+            </dl>
+            <button className="btn-outline admin-logout-btn" disabled={busy || actionBusy} onClick={signOut}>
+              로그아웃
+            </button>
+          </div>
 
           <div className="admin-tabs" role="tablist" aria-label="관리 메뉴">
             <button
@@ -685,10 +695,7 @@ export default function AdminConsole() {
               className={tab === 'lessons' ? 'admin-tab is-active' : 'admin-tab'}
               onClick={() => setTab('lessons')}
             >
-              강의 업로드
-            </button>
-            <button className="btn-outline member-logout" disabled={busy || actionBusy} onClick={signOut}>
-              로그아웃
+              강의 관리
             </button>
           </div>
 
@@ -746,9 +753,13 @@ export default function AdminConsole() {
                             <div className="admin-member-id">{m.user_id}</div>
                           </td>
                           <td>
-                            <div>
-                              <strong>{STATUS_LABELS[m.status] || m.status}</strong>
-                              {m.cancel_at_period_end ? ' · 갱신 해지 예약' : ''}
+                            <div className="admin-status-row">
+                              <span className={`admin-status-badge is-${m.status}`}>
+                                {STATUS_LABELS[m.status] || m.status}
+                              </span>
+                              {m.cancel_at_period_end ? (
+                                <span className="admin-badge admin-badge-warn">갱신 해지 예약</span>
+                              ) : null}
                             </div>
                             <div className="admin-period">
                               시작 {formatSeoul(m.current_period_start)}
@@ -879,22 +890,30 @@ export default function AdminConsole() {
                           <td>
                             <div className="admin-member-email">
                               #{l.sort_order} · {l.title}
-                              {l.thumbnail_path ? ' · 🖼' : ''}
+                              {l.thumbnail_path ? (
+                                <span className="admin-badge">썸네일</span>
+                              ) : null}
                             </div>
                             <div className="admin-member-name">
                               {l.category} · {l.description || '소제목 없음'}
                             </div>
                           </td>
                           <td>
-                            <div>{l.access === 'free' ? '무료' : '구독 전용'}</div>
-                            <div className="admin-period">{l.published ? '게시됨' : '비공개'}</div>
+                            <div className="admin-status-row">
+                              <span className={`admin-badge${l.access === 'free' ? ' admin-badge-free' : ''}`}>
+                                {l.access === 'free' ? '무료' : '구독 전용'}
+                              </span>
+                              <span className={`admin-badge${l.published ? ' admin-badge-live' : ' admin-badge-draft'}`}>
+                                {l.published ? '게시됨' : '비공개'}
+                              </span>
+                            </div>
                           </td>
                           <td>
-                            <div className="admin-period">
+                            <div className="admin-period" title={l.storage_path || undefined}>
                               {(l.sessions?.length || 0) > 0
                                 ? `세션 ${l.sessions.length}개`
                                 : l.storage_path
-                                  ? l.storage_path
+                                  ? shortStorageName(l.storage_path)
                                   : '미업로드 · 샘플 재생'}
                             </div>
                           </td>
@@ -1294,7 +1313,7 @@ export default function AdminConsole() {
                     <div className="admin-upload-bar" role="progressbar" aria-valuenow={uploadPct} aria-valuemin={0} aria-valuemax={100}>
                       <span style={{ width: `${Math.max(0, Math.min(100, uploadPct))}%` }} />
                     </div>
-                    <p className="admin-period">저장소 오류가 나면 아래에 한국어로 표시됩니다.</p>
+                    <p className="admin-period">업로드 중 문제가 생기면 이 아래에 오류 안내가 표시됩니다.</p>
                   </div>
                 ) : null}
                 <div className="admin-row-actions">
@@ -1321,12 +1340,8 @@ export default function AdminConsole() {
           )}
 
           <p className="member-note">
-            관리자 권한은 JWT의 app_metadata에 담깁니다. 플래그를 바꾼 뒤에는 재로그인이 필요합니다. service_role
-            키는 이 화면에 사용하지 않습니다. 토스페이먼츠는 도입문의만 완료된 상태이며 실결제는 연동하지 않았습니다.
+            운영자 권한 변경 후에는 다시 로그인해야 적용됩니다. 현재 토스페이먼츠는 도입 문의만 완료된 상태이며 실결제는 연동되지 않았습니다.
           </p>
-          <Link className="member-home-link" href="/account/">
-            ← 회원 계정
-          </Link>
         </>
       )}
     </section>

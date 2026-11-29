@@ -8,7 +8,7 @@ const programs = [
     name: "ONE-DAY",
     tag: "Entry · 50 min",
     who: "처음 확인 · 방향이 필요할 때",
-    desc: "하루면 지금 목소리를 확인하고, 다음 연습 방향을 잡을 수 있습니다.",
+    desc: "하루면 지금 목소리를 확인하고 다음 연습 방향을 잡습니다.",
     points: [
       "5 VOICE CHECK + 개인 발성 코칭 리포트",
       "어떤 조건에서 소리가 달라지는지 비교",
@@ -36,7 +36,7 @@ const programs = [
     name: "ONLINE",
     tag: "Self-paced · Membership",
     who: "수업 사이 혼자 연습할 때",
-    desc: "수업 사이 혼자 연습할 때, 강의로 같은 소리를 다시 만들고 기록으로 남깁니다. 궁금한 건 커뮤니티에서 물어볼 수 있습니다.",
+    desc: "강의 영상으로 수업에서 찾은 소리를 다시 만들고 기록으로 남깁니다. 막히는 부분은 커뮤니티에서 질문하면 됩니다.",
     points: [
       "발성 강의 시청 · 세션별 연습",
       "연습 기록과 진도 남기기",
@@ -109,8 +109,8 @@ export default function Programs() {
           ))}
         </div>
         <p className="section-note">
-          세부 구성과 비용은 상담 시 안내합니다. ONLINE은 멤버십으로 이용할 수
-          있습니다.
+          세부 구성과 비용은 상담 시 안내해 드립니다. ONLINE은 멤버십으로
+          이용합니다.
         </p>
       </div>
     </section>

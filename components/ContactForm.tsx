@@ -46,7 +46,7 @@ export default function ContactForm() {
           <p>
             {contactUrl
               ? "목표와 희망 일정을 간단히 정리해 상담 채널로 보내 주세요."
-              : "온라인 상담 연결을 준비하고 있습니다."}
+              : "목표와 궁금한 점을 적어 복사한 뒤 이용하시는 상담 채널에 붙여넣어 보내 주세요."}
           </p>
           <label htmlFor="inquiry">문의 내용</label>
           <textarea
@@ -80,7 +80,7 @@ export default function ContactForm() {
             ) : null}
           </div>
           <p className="contact-note">
-            입력 내용은 전송·저장되지 않습니다.
+            작성한 내용은 서버로 전송되거나 저장되지 않습니다.
           </p>
           <p role="status" className="contact-status">
             {status}

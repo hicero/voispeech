@@ -8,10 +8,10 @@ import UiIcon from "./UiIcon";
 
 const navLinks = [
   { href: "#method", label: "코칭 방식" },
-  { href: "#voice-check", label: "5 Voice Check" },
   { href: "#programs", label: "수업" },
-  { href: "#results", label: "변화" },
   { href: "#coach", label: "코치" },
+  { href: "#voice-check", label: "5 Voice Check" },
+  { href: "#results", label: "변화" },
   { href: "#research", label: "연구" },
   { href: "/training", label: "온라인 훈련" },
 ];

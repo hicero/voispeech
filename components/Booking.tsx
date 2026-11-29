@@ -99,7 +99,7 @@ export default function Booking() {
             <a href="#contact">예약 전 궁금한 점이 있나요? ↗</a>
             <div className="oneday-platforms">
               <p className="oneday-platforms-label">
-                프립 · 솜씨당 · 당근에서도 신청할 수 있어요
+                프립 · 솜씨당 · 당근에서도 원데이 신청을 받고 있습니다
               </p>
               <div className="oneday-platforms-list">
                 {onedayPlatforms.map((platform) =>
