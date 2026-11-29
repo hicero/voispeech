@@ -28,6 +28,8 @@ export type Lesson = {
   storage_path: string | null;
   /** Optional library-card thumbnail inside voispeech-lessons bucket */
   thumbnail_path: string | null;
+  /** Optional WebVTT caption file path inside voispeech-lessons bucket */
+  caption_path: string | null;
   duration_label: string;
   published: boolean;
   created_at?: string;
@@ -46,6 +48,7 @@ export type LessonInput = {
   published: boolean;
   storage_path?: string | null;
   thumbnail_path?: string | null;
+  caption_path?: string | null;
 };
 
 export type LessonSessionInput = {
@@ -58,7 +61,7 @@ export type LessonSessionInput = {
 };
 
 const LESSON_COLS =
-  'id,sort_order,category,title,description,body,access,storage_path,thumbnail_path,duration_label,published,created_at,updated_at';
+  'id,sort_order,category,title,description,body,access,storage_path,thumbnail_path,caption_path,duration_label,published,created_at,updated_at';
 
 const SESSION_COLS =
   'id,lesson_id,sort_order,title,description,storage_path,duration_label,published,created_at,updated_at';
@@ -100,6 +103,7 @@ function mapLesson(raw: unknown, sessions: LessonSession[] = []): Lesson | null 
     access,
     storage_path: typeof r.storage_path === 'string' ? r.storage_path : null,
     thumbnail_path: typeof r.thumbnail_path === 'string' ? r.thumbnail_path : null,
+    caption_path: typeof r.caption_path === 'string' ? r.caption_path : null,
     duration_label: typeof r.duration_label === 'string' ? r.duration_label : '',
     published: Boolean(r.published),
     created_at: typeof r.created_at === 'string' ? r.created_at : undefined,
@@ -220,6 +224,7 @@ export async function createLesson(
     published: input.published,
     storage_path: input.storage_path ?? null,
     thumbnail_path: input.thumbnail_path ?? null,
+    caption_path: input.caption_path ?? null,
     updated_at: new Date().toISOString(),
   };
   const { data, error } = await client
@@ -249,6 +254,7 @@ export async function updateLesson(
   if (input.published != null) patch.published = input.published;
   if ('storage_path' in input) patch.storage_path = input.storage_path ?? null;
   if ('thumbnail_path' in input) patch.thumbnail_path = input.thumbnail_path ?? null;
+  if ('caption_path' in input) patch.caption_path = input.caption_path ?? null;
 
   const { data, error } = await client
     .from('voispeech_lessons')
@@ -268,6 +274,7 @@ export async function deleteLesson(
   id: string,
   storagePath?: string | null,
   thumbnailPath?: string | null,
+  captionPath?: string | null,
 ): Promise<void> {
   const sessions = await listSessionsForLesson(client, id).catch(() => [] as LessonSession[]);
   for (const s of sessions) {
@@ -275,6 +282,7 @@ export async function deleteLesson(
   }
   await removeStoragePath(client, storagePath);
   await removeStoragePath(client, thumbnailPath);
+  await removeStoragePath(client, captionPath);
   const { error } = await client.from('voispeech_lessons').delete().eq('id', id);
   if (error) throw error;
 }

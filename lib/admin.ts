@@ -59,21 +59,33 @@ export async function adminListMembers(
     .filter((row): row is AdminMemberRow => row != null);
 }
 
+export type AdminSubscriptionChange = {
+  periodDays?: number;
+  reason?: string;
+  expiresAtIso?: string | null;
+};
+
 export async function adminSetSubscription(
   client: SupabaseClient,
   userId: string,
   status: string,
   periodDays?: number,
+  opts?: AdminSubscriptionChange,
 ): Promise<void> {
   const params: {
     p_user_id: string;
     p_status: string;
     p_period_days?: number;
+    p_reason?: string;
+    p_expires_at?: string | null;
   } = {
     p_user_id: userId,
     p_status: status,
   };
-  if (periodDays != null) params.p_period_days = periodDays;
+  const days = opts?.periodDays ?? periodDays;
+  if (days != null) params.p_period_days = days;
+  if (opts?.reason != null) params.p_reason = opts.reason;
+  if (opts?.expiresAtIso !== undefined) params.p_expires_at = opts.expiresAtIso;
   const { error } = await client.rpc('voispeech_admin_set_subscription', params);
   if (error) throw error;
 }
