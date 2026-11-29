@@ -9,7 +9,7 @@ export default function Logo({ className = "", compact = false }: LogoProps) {
     <span className={`site-logo ${className}`}>
       {/* Decorative mark; parent link / wordmark provide the accessible name */}
       <img
-        src="/brand/voispeech-mark.png"
+        src="/brand/voispeech-mark-192.png"
         width={size}
         height={size}
         alt=""

@@ -1,12 +1,9 @@
-import Play from "lucide-react/icons/play";
-import UiIcon from "./UiIcon";
-
 const cases = [
   {
     label: "CASE 01",
     title: "고음 연결",
     before:
-      "올라갈수록 목 주변이 단단해지고, 소리 무게가 갑자기 바뀌는 느낌이 있었습니다.",
+      "올라갈수록 목 주변이 단단해지고 소리 무게가 갑자기 바뀌는 느낌이 있었습니다.",
     changed: "같은 구절에서 소리 무게를 조금 덜어 연결해 보았습니다.",
     after: "전환 구간이 덜 거칠게 느껴졌습니다.",
   },
@@ -21,7 +18,7 @@ const cases = [
     label: "CASE 03",
     title: "곡 적용",
     before:
-      "연습실에서는 괜찮은데, 노래 구절에 넣으면 다시 예전 패턴으로 돌아가곤 했습니다.",
+      "연습실에서는 괜찮은데 노래 구절에 넣으면 다시 예전 패턴으로 돌아가곤 했습니다.",
     changed: "짧은 구절에 바로 적용하며 같은 조절을 다시 내보았습니다.",
     after: "같은 변화를 노래에서도 이어가도록 맞춰 갔습니다.",
   },
@@ -61,9 +58,6 @@ export default function BeforeAfter() {
                 <div className="case-block case-block-before">
                   <div className="case-block-top">
                     <p className="case-kicker">BEFORE</p>
-                    <span className="case-audio-slot" aria-hidden="true">
-                      <><UiIcon icon={Play} size={12} /> BEFORE</>
-                    </span>
                   </div>
                   <p>{item.before}</p>
                 </div>
@@ -76,9 +70,6 @@ export default function BeforeAfter() {
                 <div className="case-block case-block-after">
                   <div className="case-block-top">
                     <p className="case-kicker">AFTER</p>
-                    <span className="case-audio-slot" aria-hidden="true">
-                      <><UiIcon icon={Play} size={12} /> AFTER</>
-                    </span>
                   </div>
                   <p>{item.after}</p>
                 </div>
@@ -88,8 +79,8 @@ export default function BeforeAfter() {
         </div>
 
         <p className="section-note">
-          영상·음원으로 교체 가능 · 실제 사례 미디어를 주시면 이 자리에 바로
-          올립니다.
+          수업 중 확인한 발성 조건 변화 사례입니다. 변화 양상은 개인의 발성
+          상태와 연습 과정에 따라 다릅니다.
         </p>
       </div>
     </section>

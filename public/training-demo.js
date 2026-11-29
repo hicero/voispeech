@@ -396,7 +396,7 @@ function update(){
   if(m.live){
     if(m.active){
       if(subState)subState.textContent='구독 중';
-      if(subDetail)subDetail.textContent='실제 구독이 활성화되어 전용 예시 영상을 열 수 있습니다.';
+      if(subDetail)subDetail.textContent='구독이 적용되어 모든 전용 강의를 열어볼 수 있습니다.';
       all('[data-action="subscribe"]').forEach(e=>setCtaLabel(e,'내 구독 확인'));
       const cancelBtn=$('[data-action="cancel"]');if(cancelBtn)cancelBtn.hidden=false;
       const expireBtn=$('[data-action="expire"]');if(expireBtn)expireBtn.hidden=false;
@@ -432,7 +432,7 @@ function update(){
   const listEl=$('#progress-list');
   if(listEl){
     listEl.replaceChildren();
-    if(!done.size){const p=document.createElement('p');p.textContent='아직 완료한 영상이 없어요. 무료 미리보기부터 시작해 보세요.';listEl.append(p);}
+    if(!done.size){const p=document.createElement('p');p.textContent='아직 완료한 강의가 없습니다. 무료 미리보기부터 시작해 보세요.';listEl.append(p);}
     else[...done].forEach(id=>{const lesson=lessonById(id);const b=document.createElement('button');b.dataset.lesson=id;b.innerHTML=withIcon('check',(lesson?lesson.title:id)+' · 완료');listEl.append(b);});
   }
   updateCommunityHint();
@@ -539,7 +539,7 @@ function renderPracticePanel(){
     const lesson=resumeLesson();
     if(!lesson){
       const p=document.createElement('p');
-      p.textContent='아직 완료한 영상이 없어요. 무료 미리보기부터 시작해 보세요.';
+      p.textContent='아직 완료한 강의가 없습니다. 무료 미리보기부터 시작해 보세요.';
       resumeEl.append(p);
       if(free){
         const b=document.createElement('button');
@@ -605,7 +605,7 @@ function selectLearningPath(index){
   all('[data-path]').forEach(x=>x.setAttribute('aria-pressed',String(Number(x.dataset.path)===index)));
   all('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.filter==='전체')));
   const search=$('#course-search');if(search)search.value=terms[index];
-  const description=$('#path-description');if(description)description.textContent=descriptions[index]+' 전체 강의는 검색어를 지우면 다시 볼 수 있어요.';
+  const description=$('#path-description');if(description)description.textContent=descriptions[index]+' 검색어를 지우면 전체 강의를 다시 봅니다.';
   filterCourses();
   if(search)search.focus();
 }
@@ -1023,8 +1023,8 @@ function updateCommunityHint(){
   if(desc){
     if(m.live&&m.loggedIn){
       desc.textContent=channel==='공지'
-        ?(admin?'운영자만 공지를 등록할 수 있습니다. 답글·추천·삭제를 사용할 수 있어요.':'공지는 운영자만 등록할 수 있습니다. 추천과 답글은 가능합니다.')
-        :'로그인한 회원글이 채널별로 저장됩니다. 추천·답글·삭제를 사용할 수 있어요.';
+        ?(admin?'운영자만 공지를 등록할 수 있습니다. 답글, 추천, 삭제 기능을 이용할 수 있습니다.':'공지는 운영자만 등록합니다. 추천과 답글은 남길 수 있습니다.')
+        :'로그인한 회원의 글이 채널별로 저장됩니다. 추천, 답글, 삭제 기능을 이용할 수 있습니다.';
     }else if(m.live)desc.textContent='글을 남기려면 로그인해 주세요. 비로그인 상태에서는 게시할 수 없습니다.';
     else desc.textContent='실제 커뮤니티가 아닌 화면 체험입니다. 글은 외부로 전송되지 않습니다.';
   }
@@ -1133,8 +1133,8 @@ function renderCommunityPager(feed){
   const from=communityTotal?communityPage*COMMUNITY_PAGE+1:0;
   const to=Math.min((communityPage+1)*COMMUNITY_PAGE,communityTotal||dbPosts.length);
   info.textContent=communityTotal
-    ?`상위 글 ${from}–${to} / ${communityTotal}`
-    :`상위 글 ${dbPosts.length}`;
+    ?`게시글 ${from}~${to} / 전체 ${communityTotal}건`
+    :`게시글 ${dbPosts.length}건`;
   pager.append(info);
   const actions=document.createElement('div');
   actions.className='community-pager-actions';
@@ -1191,7 +1191,7 @@ function renderPosts(){
   if(m.live&&!m.loggedIn){
     const prompt=document.createElement('article');
     prompt.className='community-post';
-    prompt.innerHTML='<span>안내</span><h2>로그인 후 커뮤니티에 참여할 수 있어요.</h2><p><a href="/account/">회원 계정으로 이동</a></p>';
+    prompt.innerHTML='<span>안내</span><h2>로그인 후 커뮤니티에 참여할 수 있습니다.</h2><p><a class="community-login-link" href="/account/">회원 계정으로 이동 →</a></p>';
     feed.append(prompt);
     renderCommunityPager(feed);
     updateCommunityHint();

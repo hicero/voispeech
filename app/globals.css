@@ -4400,3 +4400,371 @@ section[aria-label="핵심 차별점"],
     position: static;
   }
 }
+
+/* ——— Design & copy review polish (2026-11-29) ——— */
+
+/* 1. Scrolled header legibility: avoid text/logo clash on mobile */
+.site-header.is-scrolled {
+  background: rgba(255, 255, 255, 0.94);
+}
+
+/* 2. Hero slide dots: comfortable touch target without enlarging visual dot */
+.hero-dots {
+  bottom: 0.2rem;
+  gap: 0.1rem;
+}
+.hero-dot {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+.hero-dot::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+  transition: background 0.3s ease, width 0.25s ease;
+}
+.hero-dot.is-active {
+  background: transparent;
+}
+.hero-dot.is-active::after {
+  width: 18px;
+  background: #ffffff;
+}
+
+/* 3. Section background alternation for 2026-11-27 order (Method → Programs → Testimonials) */
+#programs {
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-line-soft);
+  border-bottom: 1px solid var(--color-line-soft);
+}
+
+/* 4. Eyebrow accent dash & heading scale consistency across all homepage sections */
+.report-intro .eyebrow::before,
+.online-teaser .eyebrow::before,
+.contact-copy .eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 0.65rem;
+  height: 1.5px;
+  margin-right: 0.5rem;
+  margin-bottom: 0.18em;
+  background: var(--color-accent);
+  vertical-align: middle;
+}
+.online-teaser .eyebrow::before,
+.contact-copy .eyebrow::before {
+  background: var(--color-accent-line);
+}
+.report-intro h2 {
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  font-weight: 750;
+  letter-spacing: -0.045em;
+  line-height: 1.3;
+}
+li.dot-label {
+  display: flex;
+}
+
+/* 5. External platform spans: remove false odd/even highlight confusion */
+.oneday-platforms-list span,
+.oneday-platforms-list span:nth-child(even),
+.oneday-platforms-list span:nth-child(odd) {
+  background: color-mix(in srgb, var(--color-page) 68%, #ffffff);
+  border-color: var(--color-line);
+  border-style: dashed;
+  color: var(--color-muted);
+}
+.booking-info .oneday-platforms-list span,
+.booking-info .oneday-platforms-list span:nth-child(even),
+.booking-info .oneday-platforms-list span:nth-child(odd) {
+  background: transparent;
+  border-color: rgba(187, 209, 227, 0.38);
+  border-style: dashed;
+  color: #d1dfe9;
+}
+
+/* 6. Testimonials marquee: soft edge fade + full-bleed on mobile */
+.review-viewport {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
+}
+@media (max-width: 767px) {
+  .review-viewport {
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+  }
+}
+
+/* 7. /training/ surrounding layout polish (player rules untouched) */
+.feature-lesson::after,
+.practice-booking-card::after,
+.academy-subscribe::after {
+  animation: none;
+  background: none;
+}
+
+.academy .lesson-art-thumb .lesson-art-overlay {
+  height: 100%;
+  padding: 0.85rem 1rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  background: linear-gradient(180deg, rgba(16, 40, 58, 0.36) 0%, rgba(16, 40, 58, 0.04) 48%, rgba(16, 40, 58, 0.34) 100%);
+  text-shadow: none;
+}
+.academy .lesson-art-thumb .lesson-art-overlay > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(20, 42, 65, 0.8);
+  color: #f7fbff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.academy .lesson-art-thumb .lesson-play {
+  align-self: flex-end;
+  background: rgba(20, 42, 65, 0.82);
+  border-color: rgba(255, 255, 255, 0.75);
+}
+
+.academy .favorite-button {
+  min-width: 44px;
+  padding: 0.25rem 0.5rem 0.25rem 0;
+}
+
+.academy [data-panel="progress"] .practice-form,
+.academy [data-panel="progress"] .record-summary,
+.academy [data-panel="progress"] #checkin-list,
+.academy [data-panel="progress"] .progress-list,
+.academy [data-panel="community"] #community-feed,
+.academy [data-panel="community"] .community-ban,
+.academy [data-panel="community"] .community-pager,
+.academy [data-panel="community"] .practice-form,
+.academy [data-panel="membership"] .progress-list,
+.academy [data-panel="membership"] .membership-card {
+  max-width: 760px;
+}
+
+.academy [data-panel="membership"] > h2,
+.academy .practice-form > h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--color-navy);
+}
+.academy [data-panel="membership"] > h2 {
+  margin: 2rem 0 0.4rem;
+}
+.academy [data-panel="membership"] > .academy-description {
+  margin-bottom: 1rem;
+}
+.academy .practice-form > h2 {
+  margin: 0;
+}
+
+.academy .community-post a,
+.academy .community-login-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0.35rem;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--color-navy);
+  border-radius: var(--radius-btn);
+  color: var(--color-navy);
+  font-size: 0.875rem;
+  font-weight: 650;
+  text-decoration: none;
+  background: var(--color-surface);
+  transition: background-color 0.2s ease;
+}
+.academy .community-post a:hover,
+.academy .community-login-link:hover {
+  background: color-mix(in srgb, var(--color-sky) 25%, transparent);
+}
+
+@media (max-width: 900px) {
+  .academy .academy-heading {
+    margin-bottom: 1.35rem;
+    gap: 0.75rem;
+  }
+  .academy .practice-count {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: var(--color-surface);
+  }
+  .academy .practice-count strong {
+    font-size: 1rem;
+    font-weight: 700;
+  }
+  .academy .practice-count span {
+    font-size: 0.75rem;
+  }
+}
+
+/* 8. /admin/ console layout, badges, and gate width polish */
+.admin-page .admin-brand {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.7rem;
+  text-align: left;
+  text-decoration: none;
+}
+.admin-page .admin-brand .site-logo-word {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--color-navy);
+}
+.admin-page .admin-brand .site-logo-ko {
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  color: var(--color-faint);
+}
+.admin-page .admin-card.admin-card-gate {
+  max-width: 540px;
+}
+.admin-status-msg {
+  margin: 0.9rem 0 0;
+  font-size: 0.9375rem;
+  color: var(--color-muted);
+}
+.admin-header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin: 1.25rem 0 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  background: var(--color-page);
+}
+.admin-operator-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.65rem;
+  margin: 0 !important;
+}
+.admin-operator-meta dt {
+  margin: 0 !important;
+  font-size: 0.75rem;
+  font-weight: 650;
+  color: var(--color-faint);
+}
+.admin-operator-meta dd {
+  margin: 0 !important;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-navy);
+}
+.admin-logout-btn {
+  min-height: 40px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.8125rem;
+}
+.admin-tabs {
+  border-bottom: 1px solid var(--color-line);
+  padding-bottom: 0.85rem;
+}
+.admin-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+.admin-status-badge,
+.admin-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.58rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-line);
+  background: var(--color-page);
+  color: var(--color-navy-soft);
+  font-size: 0.75rem;
+  font-weight: 650;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.admin-member-email .admin-badge {
+  margin-left: 0.45rem;
+  vertical-align: middle;
+}
+.admin-status-badge.is-active,
+.admin-badge-live {
+  background: #e7f6ee;
+  border-color: #b7e2cb;
+  color: #166534;
+}
+.admin-status-badge.is-inactive,
+.admin-badge-draft {
+  background: var(--color-page);
+  border-color: var(--color-line);
+  color: var(--color-muted);
+}
+.admin-status-badge.is-past_due,
+.admin-badge-warn {
+  background: #fef6e4;
+  border-color: #f0d49b;
+  color: #854d0e;
+}
+.admin-status-badge.is-expired,
+.admin-status-badge.is-revoked {
+  background: #fdeeee;
+  border-color: #f1c4c4;
+  color: #991b1b;
+}
+.admin-badge-free {
+  background: var(--color-sky-muted);
+  border-color: var(--color-sky);
+  color: var(--color-navy);
+}
+.admin-footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1.25rem;
+}
+.admin-footer-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.875rem;
+  color: var(--color-navy-soft);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.admin-footer-nav a:hover {
+  color: var(--color-navy);
+}
+@media (max-width: 640px) {
+  .admin-page .admin-card {
+    padding: 24px 18px;
+  }
+  .admin-header-bar {
+    padding: 0.75rem 0.85rem;
+  }
+  .admin-logout-btn {
+    width: 100%;
+  }
+}

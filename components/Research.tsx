@@ -113,8 +113,8 @@ const moreMedia = [
   },
   {
     type: "VIDEO" as const,
-    title: "강의 · 연수 영상",
-    why: "공개해도 되는 강의·워크숍 영상이 있으면 바로 연결합니다.",
+    title: "강의 · 워크숍 아카이브",
+    why: "세미나와 워크숍 자료를 정리해 순차적으로 공개하고 있습니다.",
   },
 ];
 
@@ -350,9 +350,7 @@ export default function Research() {
         </div>
 
         <p className="section-note">
-          논문 피겨는 출처를 밝히고 DOI로 원문을 연결합니다. 상업적 재사용이
-          제한될 수 있으니, 장기적으로는 저널·저자 허용 이미지를 쓰는 편이
-          안전합니다.
+          모든 논문 그림은 원문 출처를 표기하고 DOI로 연결합니다.
         </p>
           </div>
         </div>
