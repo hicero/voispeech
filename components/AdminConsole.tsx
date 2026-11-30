@@ -1260,7 +1260,13 @@ export default function AdminConsole() {
                 </button>
               </div>
               {detailUserId ? (
-                <div className="admin-lesson-form" aria-live="polite">
+                <div
+                  className="admin-lesson-form admin-modal-sheet"
+                  role="dialog"
+                  aria-modal="false"
+                  aria-label="회원 상세 정보"
+                  aria-live="polite"
+                >
                   <h2>회원 상세 · 학습 진도 · 변경 이력</h2>
                   <div className="admin-member-id">{detailUserId}</div>
                   <h3 style={{ marginTop: '.75rem' }}>완료한 강의 ({detailProgress.filter((p) => p.completed).length})개)</h3>
@@ -1314,7 +1320,12 @@ export default function AdminConsole() {
                 </div>
               ) : null}
               {confirm ? (
-                <div className="admin-lesson-form" role="dialog" aria-modal="false" aria-label="구독 상태 변경 확인">
+                <div
+                  className="admin-lesson-form admin-modal-sheet"
+                  role="dialog"
+                  aria-modal="false"
+                  aria-label="구독 상태 변경 확인"
+                >
                   <h2>구독 상태 변경 확인</h2>
                   <p className="admin-period">
                     {confirm.email || confirm.userId} → {STATUS_LABELS[confirm.status] || confirm.status}
