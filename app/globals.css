@@ -822,7 +822,7 @@ section[aria-label="핵심 차별점"] {
 }
 .site-logo-ko {
   margin: 0;
-  font-size: 0.65625rem;
+  font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.1;
   letter-spacing: 0.02em;
@@ -837,7 +837,7 @@ section[aria-label="핵심 차별점"] {
     font-size: 1.0625rem;
   }
   .site-logo-ko {
-    font-size: 0.6875rem;
+    font-size: 0.8125rem;
   }
 }
 .site-nav {
@@ -2002,15 +2002,22 @@ section[aria-label="핵심 차별점"] .eyebrow::before {
   overflow: visible;
 }
 
-/* 마퀴 속도: 원래 48초 → 데스크톱 96초(절반 속도),
-   모바일은 보이는 범위가 좁아 더 느리게 192초(1/4 속도) */
+/* 후기 마퀴 리듬 (2026-12-01 사용자 지시: 계속 흐르면 빠르다고 느껴져
+   "잠깐 멈췄다 흐르고"를 원함): 직선 흐름 대신 스텝 키프레임.
+   한 바퀴를 8번 나눠 약 4장씩 흐른 뒤 잠깐 멈춤 — 흐를 때 속도도
+   지금보다 25% 느려짐. 데스크톱 한 바퀴 150초(흐름 120초 + 멈춤 30초,
+   멈춤 1회 약 3.8초), 모바일 한 바퀴 300초(흐름 240초 + 멈춤 60초,
+   멈춤 1회 약 7.5초 — 폰은 한 번에 1장만 보여서 멈춤을 더 길게).
+   호버·터치 시 멈춤(기존 animation-play-state 규칙)은 그대로 동작. */
 .review-viewport .magic-marquee-set {
-  animation-duration: 96s;
+  animation-name: review-marquee-step;
+  animation-duration: 150s;
+  animation-timing-function: linear;
 }
 
 @media (max-width: 640px) {
   .review-viewport .magic-marquee-set {
-    animation-duration: 192s;
+    animation-duration: 300s;
   }
 }
 
@@ -3472,7 +3479,7 @@ section[aria-label="핵심 차별점"] .eyebrow::before {
 .academy .academy-brand span.academy-brand-sub {
   display: block;
   margin: 0;
-  font-size: 0.65625rem;
+  font-size: 0.75rem;
   font-weight: 550;
   line-height: 1.1;
   letter-spacing: 0.12em;
@@ -3490,7 +3497,7 @@ section[aria-label="핵심 차별점"] .eyebrow::before {
   .academy .academy-brand-sub,
   .academy .academy-brand .site-logo-ko,
   .academy .academy-brand span.academy-brand-sub {
-    font-size: 0.6875rem;
+    font-size: 0.8125rem;
   }
 }
 
@@ -4053,6 +4060,28 @@ section[aria-label="핵심 차별점"] .eyebrow::before {
 @keyframes magic-marquee {
   from { transform: translate3d(0, 0, 0); }
   to { transform: translate3d(-100%, 0, 0); }
+}
+
+/* 후기 전용 스텝 흐름: 12.5% 구간마다 10%는 이동, 2.5%는 정지.
+   -100%에서 0%로 돌아갈 때는 내용이 똑같아 끊김이 안 보임. */
+@keyframes review-marquee-step {
+  0% { transform: translate3d(0, 0, 0); }
+  10% { transform: translate3d(-12.5%, 0, 0); }
+  12.5% { transform: translate3d(-12.5%, 0, 0); }
+  22.5% { transform: translate3d(-25%, 0, 0); }
+  25% { transform: translate3d(-25%, 0, 0); }
+  35% { transform: translate3d(-37.5%, 0, 0); }
+  37.5% { transform: translate3d(-37.5%, 0, 0); }
+  47.5% { transform: translate3d(-50%, 0, 0); }
+  50% { transform: translate3d(-50%, 0, 0); }
+  60% { transform: translate3d(-62.5%, 0, 0); }
+  62.5% { transform: translate3d(-62.5%, 0, 0); }
+  72.5% { transform: translate3d(-75%, 0, 0); }
+  75% { transform: translate3d(-75%, 0, 0); }
+  85% { transform: translate3d(-87.5%, 0, 0); }
+  87.5% { transform: translate3d(-87.5%, 0, 0); }
+  97.5% { transform: translate3d(-100%, 0, 0); }
+  100% { transform: translate3d(-100%, 0, 0); }
 }
 
 .feature-lesson,
@@ -4753,7 +4782,7 @@ li.dot-label {
   color: var(--color-navy);
 }
 .admin-page .admin-brand .site-logo-ko {
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.12em;
   color: var(--color-faint);
 }
