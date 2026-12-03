@@ -6,7 +6,7 @@ const affiliations = [
   {
     title: "대한발성학회",
     role: "전 이사",
-    why: "학회 활동으로 발성·음성 분야의 흐름을 익혔습니다.",
+    why: "학회 활동으로 발성·음성 분야의 논의를 익혔습니다.",
   },
   {
     title: "한국발성교정협회",
@@ -102,19 +102,19 @@ const morePapers: Paper[] = [
 
 const workshopHighlight = {
   title: "강남세브란스 · Yonsei Laser Voice Workshop",
-  why: "병원·연수 기반 워크숍으로 임상과 코칭의 접점을 익힙니다.",
+  why: "병원 연수 워크숍에서 임상과 코칭이 맞닿는 지점을 익힙니다.",
 };
 
 const moreMedia = [
   {
     type: "WORKSHOP" as const,
     title: "SLS Instructor Level 1",
-    why: "체계적 보컬 트레이닝 자격으로 코칭 기준을 다집니다.",
+    why: "보컬 트레이닝 자격을 코칭에 활용합니다.",
   },
   {
     type: "VIDEO" as const,
     title: "강의 · 워크숍 아카이브",
-    why: "세미나와 워크숍 자료를 정리해 순차적으로 공개하고 있습니다.",
+    why: "세미나와 워크숍 자료를 정리해 차례로 공개하고 있습니다.",
   },
 ];
 
@@ -169,7 +169,7 @@ export default function Research() {
           <h2 className="line-rise">
             <span className="line-rise-item">
               <span className="line-rise-inner">
-                발성을 과학으로 다루는 이유
+                코칭 옆에 두는 연구와 자료
                 <span className="text-sky" aria-hidden>
                   .
                 </span>
@@ -322,8 +322,8 @@ export default function Research() {
               >
                 <div className="expand-panel-inner">
                   <p>
-                    학제 간 연구와 교육으로 목소리에 대한 이해를 넓히는 일을
-                    함께합니다.
+                    여러 분야가 함께 목소리를 연구하고 가르치며, 그 이해를 넓히는 일을
+                    합니다.
                   </p>
                 </div>
               </div>

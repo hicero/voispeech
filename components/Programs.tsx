@@ -8,7 +8,7 @@ const programs = [
     name: "ONE-DAY",
     tag: "Entry · 50 min",
     who: "처음 확인 · 방향이 필요할 때",
-    desc: "하루면 지금 목소리를 확인하고 다음 연습 방향을 잡습니다.",
+    desc: "원데이 수업에서 지금 목소리를 확인하고 다음 연습 방향을 잡습니다.",
     points: [
       "5 VOICE CHECK + 개인 발성 코칭 리포트",
       "어떤 조건에서 소리가 달라지는지 비교",
@@ -109,7 +109,7 @@ export default function Programs() {
           ))}
         </div>
         <p className="section-note">
-          세부 구성과 비용은 상담 시 안내해 드립니다. ONLINE은 멤버십으로
+          세부 구성과 비용은 상담할 때 안내합니다. ONLINE은 멤버십으로
           이용합니다.
         </p>
       </div>

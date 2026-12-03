@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "보이스피치 | 발성 코칭 스튜디오",
     description:
-      "목소리를 알아가는 시간. 5 Voice Check와 1:1 코칭, 코칭 리포트로 정리합니다.",
+      "목소리를 알아가는 시간. 5 Voice Check와 1:1 코칭, 코칭 리포트로 남깁니다.",
     locale: "ko_KR",
     type: "website",
     url: siteUrl,
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "보이스피치 | 발성 코칭 스튜디오",
     description:
-      "목소리를 알아가는 시간. 5 Voice Check와 1:1 코칭, 코칭 리포트로 정리합니다.",
+      "목소리를 알아가는 시간. 5 Voice Check와 1:1 코칭, 코칭 리포트로 남깁니다.",
     images: ["/og.png"],
   },
 };

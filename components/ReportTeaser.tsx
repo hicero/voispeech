@@ -37,7 +37,7 @@ export default function ReportTeaser() {
               </span>
               <span className="line-rise-item">
                 <span className="line-rise-inner">
-                  정리합니다
+                  남깁니다
                   <span className="text-sky" aria-hidden>
                     .
                   </span>
@@ -45,9 +45,8 @@ export default function ReportTeaser() {
               </span>
             </h2>
             <p className="mt-5 text-sm leading-relaxed text-muted md:text-base">
-              지금 발성 특징, 잘 되는 부분, 조정할 부분, 연습 방향을 한 장에
-              담습니다. 5 VOICE CHECK 결과와 오늘 연습 방법, 노래 적용 포인트를
-              수업 뒤에 다시 봅니다.
+              수업에서 본 특징과 연습 방향을 한 장에 담아, 수업 뒤에 다시 볼 수
+              있습니다.
             </p>
             <ul className="mt-6 space-y-3">
               {[
@@ -95,14 +94,13 @@ export default function ReportTeaser() {
               <div className="report-doc-body">
                 <p className="report-doc-kicker">오늘의 발성 요약</p>
                 <p className="report-doc-title">
-                  오늘의 발성을 한눈에 정리합니다
+                  오늘의 발성을 한 장에 담습니다
                   <span className="text-sky" aria-hidden>
                     .
                   </span>
                 </p>
                 <p className="report-doc-lead">
-                  잘 되고 있던 부분, 조정한 부분, 앞으로 연습할 방향을 한 장에
-                  정리합니다.
+                  잘 되고 있던 부분, 조정한 부분, 앞으로 연습할 방향을 적습니다.
                 </p>
 
                 <div className="report-doc-facts">

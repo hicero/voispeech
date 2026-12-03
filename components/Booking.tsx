@@ -72,7 +72,7 @@ export default function Booking() {
             <p>
               현재 발성의 특징을 살펴보고
               <br />
-              나에게 필요한 연습을 찾아갑니다.
+              나에게 필요한 연습을 찾습니다.
             </p>
             <dl>
               <div>
