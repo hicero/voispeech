@@ -28,7 +28,7 @@ const coaches: CoachData[] = [
     nameEn: "JAE WOO",
     nameKo: "재우",
     role: "VOCAL DIRECTOR",
-    tagline: "1:1 발성 코칭과 5 Voice Check를 운영하고, 발성·음성교육도 맡고 있습니다.",
+    tagline: "1:1 발성 코칭과 5 Voice Check를 운영하고 발성·음성교육도 맡고 있습니다.",
     affiliation: "TVF Korea Chapter 회장 · VoiSpeech 대표",
     headlines: [
       "TVF Korea Chapter 회장 (현)",
@@ -191,7 +191,7 @@ export default function Coach() {
             </span>
           </h2>
           <p>
-            소리와 연습 과정을 같이 살펴보고, 바로 시도해볼 방법으로
+            소리와 연습 과정을 같이 살펴보고 바로 시도해볼 방법으로
             안내합니다.
           </p>
         </div>

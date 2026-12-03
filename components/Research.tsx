@@ -169,7 +169,7 @@ export default function Research() {
           <h2 className="line-rise">
             <span className="line-rise-item">
               <span className="line-rise-inner">
-                코칭 옆에 두는 연구와 자료
+                코칭에 쓰는 연구와 자료
                 <span className="text-sky" aria-hidden>
                   .
                 </span>
@@ -322,8 +322,7 @@ export default function Research() {
               >
                 <div className="expand-panel-inner">
                   <p>
-                    여러 분야가 함께 목소리를 연구하고 가르치며, 그 이해를 넓히는 일을
-                    합니다.
+                    여러 분야가 함께 목소리를 연구하고 가르치며 그 이해를 넓힙니다.
                   </p>
                 </div>
               </div>

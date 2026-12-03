@@ -45,7 +45,7 @@ export default function ReportTeaser() {
               </span>
             </h2>
             <p className="mt-5 text-sm leading-relaxed text-muted md:text-base">
-              수업에서 본 특징과 연습 방향을 한 장에 담아, 수업 뒤에 다시 볼 수
+              수업에서 본 특징과 연습 방향을 한 장에 담아 수업 뒤에 다시 볼 수
               있습니다.
             </p>
             <ul className="mt-6 space-y-3">

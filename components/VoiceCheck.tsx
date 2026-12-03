@@ -6,7 +6,7 @@ const areas = [
     num: "01",
     name: "숨과 소리 연결",
     en: "Respiration–Phonation Coordination",
-    desc: "소리가 편하게 시작되고, 이어지는지 봅니다.",
+    desc: "소리가 편하게 시작되고 이어지는지 봅니다.",
   },
   {
     num: "02",
