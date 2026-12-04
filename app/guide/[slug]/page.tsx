@@ -203,6 +203,22 @@ export default async function GuideArticlePage({
                     {paragraph}
                   </p>
                 ))}
+                {(article.figures ?? [])
+                  .filter((figure) => figure.afterSection === i)
+                  .map((figure) => (
+                    <figure key={figure.src} className="card mt-8 overflow-hidden p-0">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={figure.src}
+                        alt={figure.alt}
+                        className="w-full"
+                        loading="lazy"
+                      />
+                      <figcaption className="px-5 py-4 text-sm leading-relaxed text-[color:var(--color-muted)]">
+                        {figure.caption}
+                      </figcaption>
+                    </figure>
+                  ))}
               </section>
             ))}
 
