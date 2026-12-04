@@ -1,0 +1,44 @@
+/* Mobile only (2026-12-05): testimonials above programs.
+   Desktop keeps Programs → Testimonials.
+   #main-content becomes a flex column so `order` can swap the two
+   sections without touching page.tsx. Everything after Programs
+   keeps order 6 so it stays below in DOM order; Hero, TrustStrip
+   and Method keep order 0 so they stay above. min-width: 0 keeps
+   the sideways review marquee from stretching the page.
+   Background: the live rhythm gives Method, Testimonials and
+   Programs the same #F4F6F9, so three bands in a row would blur
+   together on mobile. Testimonials takes the pale-blue band
+   (#E8F0F6, same as Coach / VoiceCheck) so the white review cards
+   still pop and the Programs band below reads as a separate
+   section. */
+@media (max-width: 767px) {
+  #main-content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  #main-content > * {
+    min-width: 0;
+  }
+
+  #testimonials {
+    order: 4;
+    background: var(--color-sky-muted);
+  }
+
+  #programs {
+    order: 5;
+  }
+
+  #coach,
+  #booking,
+  #voice-check,
+  #report,
+  #results,
+  #research,
+  #online-training,
+  #faq,
+  #contact {
+    order: 6;
+  }
+}
