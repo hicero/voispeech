@@ -4,7 +4,7 @@
 //       과장 광고("100% 해결", "1위", 결과 보장), 의료·진단·치료 표현 금지.
 //       홈페이지 글과 블로그 글은 같은 글을 복사하지 않는다.
 
-export const SITE_URL = "https://voispeech.vercel.app";
+export const SITE_URL = "https://voispeech.kr";
 export const SITE_NAME = "보이스피치(VoiSpeech)";
 export const AUTHOR_NAME = "보컬 코치 김재우";
 export const AUTHOR_ROLE = "VoiSpeech 대표, TVF Korea Chapter 회장";
@@ -140,7 +140,7 @@ export const articles: Article[] = [
     ctaHeading: "내 목소리를 확인받고 싶다면",
     ctaBody:
       "처음 확인·방향이 필요할 때, 원데이 클래스에서 5 VOICE CHECK로 지금 목소리를 확인하고 코칭 리포트로 연습 방향을 정리해 드립니다.",
-    ctaHref: "https://voispeech.vercel.app/booking/",
+    ctaHref: "https://voispeech.kr/booking/",
     ctaLabel: "원데이 클래스 예약하기",
     relatedSlugs: [],
   },
