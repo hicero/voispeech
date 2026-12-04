@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./mobile-reviews.css";
 
 const siteUrl = "https://voispeech.kr";
 
