@@ -63,6 +63,7 @@ interface FormDraft {
   ctaHref: string;
   ctaLabel: string;
   relatedSlugs: string;
+  tags: string;
 }
 
 function today(): string {
@@ -87,6 +88,7 @@ function emptyForm(): FormDraft {
     ctaHref: BOOKING_URL,
     ctaLabel: "원데이 클래스 예약하기",
     relatedSlugs: "",
+    tags: "",
   };
 }
 
@@ -110,6 +112,7 @@ function articleToForm(a: Article): FormDraft {
     ctaHref: a.ctaHref,
     ctaLabel: a.ctaLabel,
     relatedSlugs: a.relatedSlugs.join(", "),
+    tags: (a.tags ?? []).join(", "),
   };
 }
 
@@ -149,6 +152,10 @@ function buildArticle(form: FormDraft): Article {
     ctaHref: form.ctaHref.trim(),
     ctaLabel: form.ctaLabel.trim(),
     relatedSlugs: form.relatedSlugs
+      .split(",")
+      .map((s) => s.trim())
+      .filter((s) => s.length > 0),
+    tags: form.tags
       .split(",")
       .map((s) => s.trim())
       .filter((s) => s.length > 0),
@@ -203,6 +210,7 @@ function articleToCode(a: Article): string {
   lines.push(
     `    relatedSlugs: [${a.relatedSlugs.map((s) => q(s)).join(", ")}],`
   );
+  lines.push(`    tags: [${(a.tags ?? []).map((s) => q(s)).join(", ")}],`);
   lines.push("  },");
   return lines.join("\n");
 }
@@ -835,6 +843,18 @@ export default function GuideEditor() {
                     className={fieldClass(false)}
                   />
                 </div>
+                <div>
+                  <label htmlFor="tags" className={labelClass()}>
+                    키워드 태그 (선택, 쉼표로 구분, 2~3개)
+                  </label>
+                  <input
+                    id="tags"
+                    value={form.tags}
+                    onChange={(e) => update("tags", e.target.value)}
+                    placeholder="예: 마곡 보컬레슨, 레슨 고르기"
+                    className={fieldClass(false)}
+                  />
+                </div>
               </div>
             </section>
           </div>
@@ -842,40 +862,98 @@ export default function GuideEditor() {
 
         {mode === "preview" && (
           <div className="mt-6 overflow-hidden rounded-2xl border border-slate-300">
-            <div className="min-h-screen bg-[#122232] px-5 py-12 text-slate-100">
-              <article className="mx-auto max-w-3xl">
-                <p className="text-sm text-slate-400">← 가이드 목록</p>
-                <h1 className="mt-6 text-3xl font-bold leading-snug">
-                  {article.title || "제목 없음"}
-                </h1>
-                <p className="mt-3 text-sm text-slate-400">
-                  {article.datePublished} · 작성 {article.author} (
-                  {article.authorRole}) · 최종 수정 {article.dateModified}
-                </p>
-                <div className="mt-8 rounded-2xl border border-[#FF6F0F]/40 bg-white/[0.04] p-6">
-                  <p className="leading-relaxed">{article.conclusion}</p>
+            <div className="min-h-screen bg-[#122232] text-slate-100">
+              <header className="relative overflow-hidden bg-gradient-to-b from-[#1B3A56] via-[#122232] to-[#122232]">
+                <div className="relative mx-auto max-w-3xl px-5 pb-12 pt-16">
+                  <p className="text-sm text-slate-400">← 가이드 목록</p>
+                  <p className="mt-8 text-xs font-bold tracking-widest text-[#FF6F0F]">
+                    VOISPEECH · GUIDE
+                  </p>
+                  <h1 className="mt-3 text-3xl font-bold leading-snug sm:text-4xl">
+                    {article.title || "제목 없음"}
+                  </h1>
+                  <p className="mt-4 leading-relaxed text-slate-300">
+                    {article.description}
+                  </p>
+                  <p className="mt-5 text-sm text-slate-400">
+                    {article.datePublished} · 작성 {article.author} (
+                    {article.authorRole})
+                  </p>
+                  {(article.tags ?? []).length > 0 && (
+                    <p className="mt-4 flex flex-wrap gap-2">
+                      {article.tags!.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-xs font-semibold text-slate-200"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </p>
+                  )}
                 </div>
-                {article.sections.map((s) => (
-                  <section key={s.heading} className="mt-10">
-                    <h2 className="text-xl font-bold leading-snug">
+              </header>
+              <article className="mx-auto max-w-3xl px-5 py-12">
+                <blockquote className="rounded-2xl border-l-4 border-[#FF6F0F] bg-white/[0.04] p-6">
+                  <p className="text-xs font-bold tracking-widest text-[#FF6F0F]">
+                    결론 먼저
+                  </p>
+                  <p className="mt-3 text-lg font-semibold leading-relaxed">
+                    {article.conclusion}
+                  </p>
+                </blockquote>
+                {article.sections.length > 1 && (
+                  <nav className="mt-10 rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+                    <p className="text-sm font-bold tracking-widest text-slate-400">
+                      이 글의 순서
+                    </p>
+                    <ol className="mt-3 space-y-2">
+                      {article.sections.map((s, i) => (
+                        <li key={s.heading} className="leading-relaxed text-slate-200">
+                          <span className="font-bold text-[#FF6F0F]">
+                            {String(i + 1).padStart(2, "0")}
+                          </span>{" "}
+                          {s.heading}
+                        </li>
+                      ))}
+                    </ol>
+                  </nav>
+                )}
+                {article.sections.map((s, i) => (
+                  <section key={s.heading} className="mt-12">
+                    <p className="text-sm font-black tracking-widest text-[#FF6F0F]">
+                      {String(i + 1).padStart(2, "0")}
+                    </p>
+                    <h2 className="mt-2 text-xl font-bold leading-snug sm:text-2xl">
                       {s.heading}
                     </h2>
-                    {s.paragraphs.map((p, i) => (
-                      <p key={i} className="mt-4 leading-relaxed text-slate-200">
+                    {s.paragraphs.map((p, j) => (
+                      <p key={j} className="mt-4 leading-relaxed text-slate-200">
                         {p}
                       </p>
                     ))}
                   </section>
                 ))}
-                <section className="mt-10">
-                  <h2 className="text-xl font-bold leading-snug">
+                <section className="mt-12">
+                  <p className="text-sm font-black tracking-widest text-[#FF6F0F]">
+                    연습
+                  </p>
+                  <h2 className="mt-2 text-xl font-bold leading-snug sm:text-2xl">
                     집에서 해볼 연습
                   </h2>
-                  <ol className="mt-4 list-decimal space-y-5 pl-5">
-                    {article.exercises.map((e) => (
-                      <li key={e.title} className="leading-relaxed">
-                        <strong>{e.title}</strong>
-                        <p className="mt-1 text-slate-200">{e.detail}</p>
+                  <ol className="mt-6 space-y-4">
+                    {article.exercises.map((e, i) => (
+                      <li
+                        key={e.title}
+                        className="rounded-2xl border border-white/10 bg-white/[0.03] p-5"
+                      >
+                        <p className="font-bold leading-snug">
+                          <span className="text-[#FF6F0F]">{i + 1}. </span>
+                          {e.title}
+                        </p>
+                        <p className="mt-2 leading-relaxed text-slate-200">
+                          {e.detail}
+                        </p>
                       </li>
                     ))}
                   </ol>
@@ -883,11 +961,14 @@ export default function GuideEditor() {
                     {article.exerciseFallback}
                   </p>
                 </section>
-                <section className="mt-10">
-                  <h2 className="text-xl font-bold leading-snug">
+                <section className="mt-12">
+                  <p className="text-sm font-black tracking-widest text-[#FF6F0F]">
+                    Q&amp;A
+                  </p>
+                  <h2 className="mt-2 text-xl font-bold leading-snug sm:text-2xl">
                     자주 묻는 질문
                   </h2>
-                  <div className="mt-4 space-y-5">
+                  <div className="mt-6 space-y-5">
                     {article.faqs.map((f) => (
                       <div
                         key={f.question}
@@ -903,12 +984,25 @@ export default function GuideEditor() {
                     ))}
                   </div>
                 </section>
-                <section className="mt-12 rounded-2xl bg-[#FF6F0F] p-6 text-white">
-                  <h2 className="text-xl font-bold">{article.ctaHeading}</h2>
+                <section className="mt-12 rounded-2xl bg-[#FF6F0F] p-6 text-white sm:p-8">
+                  <h2 className="text-xl font-bold sm:text-2xl">
+                    {article.ctaHeading}
+                  </h2>
                   <p className="mt-2 leading-relaxed">{article.ctaBody}</p>
-                  <span className="mt-4 inline-block rounded-full bg-white px-5 py-2.5 font-bold text-[#122232]">
+                  <span className="mt-5 inline-block rounded-full bg-white px-5 py-2.5 font-bold text-[#122232]">
                     {article.ctaLabel} →
                   </span>
+                </section>
+                <section className="mt-12 rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+                  <p className="text-sm font-bold tracking-widest text-slate-400">
+                    쓴 사람
+                  </p>
+                  <p className="mt-3 text-lg font-bold leading-snug">
+                    {article.author}
+                  </p>
+                  <p className="mt-1 text-sm leading-relaxed text-slate-400">
+                    {article.authorRole}
+                  </p>
                 </section>
                 <footer className="mt-12 border-t border-white/10 pt-6 text-sm leading-relaxed text-slate-400">
                   <p>

@@ -47,6 +47,8 @@ export interface Article {
   ctaHref: string;
   ctaLabel: string;
   relatedSlugs: string[];
+  /** 목록·상세에 보여줄 키워드 태그 (2~3개). */
+  tags?: string[];
 }
 
 export const articles: Article[] = [
@@ -143,6 +145,7 @@ export const articles: Article[] = [
     ctaHref: "https://voispeech.kr/booking/",
     ctaLabel: "원데이 클래스 예약하기",
     relatedSlugs: [],
+    tags: ["마곡 보컬레슨", "레슨 고르기", "1:1 코칭"],
   },
 ];
 
@@ -166,4 +169,9 @@ export function articleBodyCharCount(article: Article): number {
     ...article.faqs.flatMap((f) => [f.question, f.answer]),
   ];
   return parts.join("").length;
+}
+
+/** 읽는 시간(분). 한글 기준 분당 약 500자로 계산, 최소 1분. */
+export function articleReadingMinutes(article: Article): number {
+  return Math.max(1, Math.round(articleBodyCharCount(article) / 500));
 }
