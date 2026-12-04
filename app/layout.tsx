@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-const siteUrl = "https://voispeech.vercel.app";
+const siteUrl = "https://voispeech.kr";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -38,6 +38,12 @@ export const metadata: Metadata = {
     description:
       "목소리를 알아가는 시간. 5 Voice Check와 1:1 코칭, 코칭 리포트로 남깁니다.",
     images: ["/og.png"],
+  },
+  verification: {
+    google: "c21Bkh59qfiAm__hwyKKcqEEg-oGdmmysVlzBPYPATs",
+    other: {
+      "naver-site-verification": "b3ea562cd5e9eb6f6f92f1c9d7a853e7a051cebb",
+    },
   },
 };
 
