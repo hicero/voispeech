@@ -862,20 +862,26 @@ export default function GuideEditor() {
 
         {mode === "preview" && (
           <div className="mt-6 overflow-hidden rounded-2xl border border-slate-300">
-            <div className="min-h-screen bg-[#122232] text-slate-100">
-              <header className="relative overflow-hidden bg-gradient-to-b from-[#1B3A56] via-[#122232] to-[#122232]">
-                <div className="relative mx-auto max-w-3xl px-5 pb-12 pt-16">
-                  <p className="text-sm text-slate-400">← 가이드 목록</p>
-                  <p className="mt-8 text-xs font-bold tracking-widest text-[#FF6F0F]">
+            <div className="min-h-screen bg-[#F4F6F9] text-[#20394F]">
+              <section
+                className="px-5 py-12"
+                style={{
+                  background:
+                    "linear-gradient(165deg, color-mix(in srgb, #F4F6F9 70%, #E8F0F6) 0%, #E8F0F6 38%, color-mix(in srgb, #EFE7DB 72%, #D8E5E1) 100%)",
+                }}
+              >
+                <div className="mx-auto max-w-[42rem]">
+                  <p className="text-sm text-[#4A5C6E]">← 가이드 목록</p>
+                  <p className="mt-8 text-xs font-bold uppercase tracking-[0.14em] text-[#4A5C6E]">
                     VOISPEECH · GUIDE
                   </p>
-                  <h1 className="mt-3 text-3xl font-bold leading-snug sm:text-4xl">
+                  <h1 className="mt-3 text-3xl font-bold leading-[1.3] tracking-[-0.045em] sm:text-4xl">
                     {article.title || "제목 없음"}
                   </h1>
-                  <p className="mt-4 leading-relaxed text-slate-300">
+                  <p className="mt-4 leading-relaxed text-[#4A5C6E]">
                     {article.description}
                   </p>
-                  <p className="mt-5 text-sm text-slate-400">
+                  <p className="mt-5 text-sm text-[#4A5C6E]">
                     {article.datePublished} · 작성 {article.author} (
                     {article.authorRole})
                   </p>
@@ -884,7 +890,7 @@ export default function GuideEditor() {
                       {article.tags!.map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-xs font-semibold text-slate-200"
+                          className="rounded-full border border-[#d1dfe9] bg-white px-3 py-1 text-xs font-semibold text-[#4A5C6E]"
                         >
                           {tag}
                         </span>
@@ -892,25 +898,28 @@ export default function GuideEditor() {
                     </p>
                   )}
                 </div>
-              </header>
-              <article className="mx-auto max-w-3xl px-5 py-12">
-                <blockquote className="rounded-2xl border-l-4 border-[#FF6F0F] bg-white/[0.04] p-6">
-                  <p className="text-xs font-bold tracking-widest text-[#FF6F0F]">
+              </section>
+              <article className="mx-auto max-w-[42rem] px-5 py-12">
+                <div
+                  className="rounded-lg border border-[#E2E6EB] border-l-4 bg-white p-6"
+                  style={{ borderLeftColor: "#7A5A2E" }}
+                >
+                  <p className="text-xs font-bold tracking-widest text-[#7A5A2E]">
                     결론 먼저
                   </p>
                   <p className="mt-3 text-lg font-semibold leading-relaxed">
                     {article.conclusion}
                   </p>
-                </blockquote>
+                </div>
                 {article.sections.length > 1 && (
-                  <nav className="mt-10 rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-                    <p className="text-sm font-bold tracking-widest text-slate-400">
+                  <nav className="mt-10 rounded-lg border border-[#E2E6EB] bg-white p-6">
+                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#4A5C6E]">
                       이 글의 순서
                     </p>
                     <ol className="mt-3 space-y-2">
                       {article.sections.map((s, i) => (
-                        <li key={s.heading} className="leading-relaxed text-slate-200">
-                          <span className="font-bold text-[#FF6F0F]">
+                        <li key={s.heading} className="leading-relaxed">
+                          <span className="font-bold text-[#7A5A2E]">
                             {String(i + 1).padStart(2, "0")}
                           </span>{" "}
                           {s.heading}
@@ -921,21 +930,21 @@ export default function GuideEditor() {
                 )}
                 {article.sections.map((s, i) => (
                   <section key={s.heading} className="mt-12">
-                    <p className="text-sm font-black tracking-widest text-[#FF6F0F]">
+                    <p className="text-sm font-bold tracking-widest text-[#7A5A2E]">
                       {String(i + 1).padStart(2, "0")}
                     </p>
                     <h2 className="mt-2 text-xl font-bold leading-snug sm:text-2xl">
                       {s.heading}
                     </h2>
                     {s.paragraphs.map((p, j) => (
-                      <p key={j} className="mt-4 leading-relaxed text-slate-200">
+                      <p key={j} className="mt-4 leading-relaxed">
                         {p}
                       </p>
                     ))}
                   </section>
                 ))}
                 <section className="mt-12">
-                  <p className="text-sm font-black tracking-widest text-[#FF6F0F]">
+                  <p className="text-sm font-bold tracking-widest text-[#7A5A2E]">
                     연습
                   </p>
                   <h2 className="mt-2 text-xl font-bold leading-snug sm:text-2xl">
@@ -945,24 +954,24 @@ export default function GuideEditor() {
                     {article.exercises.map((e, i) => (
                       <li
                         key={e.title}
-                        className="rounded-2xl border border-white/10 bg-white/[0.03] p-5"
+                        className="rounded-lg border border-[#E2E6EB] bg-white p-5"
                       >
                         <p className="font-bold leading-snug">
-                          <span className="text-[#FF6F0F]">{i + 1}. </span>
+                          <span className="text-[#7A5A2E]">{i + 1}. </span>
                           {e.title}
                         </p>
-                        <p className="mt-2 leading-relaxed text-slate-200">
+                        <p className="mt-2 leading-relaxed text-[#4A5C6E]">
                           {e.detail}
                         </p>
                       </li>
                     ))}
                   </ol>
-                  <p className="mt-5 leading-relaxed text-slate-200">
+                  <p className="mt-5 leading-relaxed">
                     {article.exerciseFallback}
                   </p>
                 </section>
                 <section className="mt-12">
-                  <p className="text-sm font-black tracking-widest text-[#FF6F0F]">
+                  <p className="text-sm font-bold tracking-widest text-[#7A5A2E]">
                     Q&amp;A
                   </p>
                   <h2 className="mt-2 text-xl font-bold leading-snug sm:text-2xl">
@@ -972,39 +981,47 @@ export default function GuideEditor() {
                     {article.faqs.map((f) => (
                       <div
                         key={f.question}
-                        className="rounded-2xl border border-white/10 bg-white/[0.03] p-5"
+                        className="rounded-lg border border-[#E2E6EB] bg-white p-5"
                       >
                         <h3 className="font-bold leading-snug">
                           Q. {f.question}
                         </h3>
-                        <p className="mt-2 leading-relaxed text-slate-200">
+                        <p className="mt-2 leading-relaxed text-[#4A5C6E]">
                           {f.answer}
                         </p>
                       </div>
                     ))}
                   </div>
                 </section>
-                <section className="mt-12 rounded-2xl bg-[#FF6F0F] p-6 text-white sm:p-8">
-                  <h2 className="text-xl font-bold sm:text-2xl">
+                <section
+                  className="mt-12 rounded-lg p-6 text-white sm:p-8"
+                  style={{ background: "#20394f" }}
+                >
+                  <p className="text-xs font-semibold tracking-[0.12em] text-[#bbd1e3]">
+                    ONE-DAY · 1:1
+                  </p>
+                  <h2 className="mt-4 text-xl font-bold sm:text-2xl">
                     {article.ctaHeading}
                   </h2>
-                  <p className="mt-2 leading-relaxed">{article.ctaBody}</p>
-                  <span className="mt-5 inline-block rounded-full bg-white px-5 py-2.5 font-bold text-[#122232]">
+                  <p className="mt-2 leading-relaxed text-[#d1e0eb]">
+                    {article.ctaBody}
+                  </p>
+                  <span className="mt-5 inline-block rounded-md bg-white px-5 py-2.5 font-bold text-[#20394f]">
                     {article.ctaLabel} →
                   </span>
                 </section>
-                <section className="mt-12 rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-                  <p className="text-sm font-bold tracking-widest text-slate-400">
+                <section className="mt-12 rounded-lg border border-[#E2E6EB] bg-white p-6">
+                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#4A5C6E]">
                     쓴 사람
                   </p>
                   <p className="mt-3 text-lg font-bold leading-snug">
                     {article.author}
                   </p>
-                  <p className="mt-1 text-sm leading-relaxed text-slate-400">
+                  <p className="mt-1 text-sm leading-relaxed text-[#4A5C6E]">
                     {article.authorRole}
                   </p>
                 </section>
-                <footer className="mt-12 border-t border-white/10 pt-6 text-sm leading-relaxed text-slate-400">
+                <footer className="mt-12 border-t border-[#E2E6EB] pt-6 text-sm leading-relaxed text-[#4A5C6E]">
                   <p>
                     작성자: {article.author} ({article.authorRole})
                   </p>

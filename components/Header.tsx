@@ -1,18 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import Menu from "lucide-react/icons/menu";
 import X from "lucide-react/icons/x";
 import Logo from "./Logo";
 import UiIcon from "./UiIcon";
 
 const navLinks = [
-  { href: "#method", label: "코칭 방식" },
-  { href: "#programs", label: "수업" },
-  { href: "#coach", label: "코치" },
-  { href: "#voice-check", label: "5 Voice Check" },
-  { href: "#results", label: "변화" },
-  { href: "#research", label: "연구" },
+  { href: "/#method", label: "코칭 방식" },
+  { href: "/#programs", label: "수업" },
+  { href: "/#coach", label: "코치" },
+  { href: "/#voice-check", label: "5 Voice Check" },
+  { href: "/#results", label: "변화" },
+  { href: "/#research", label: "연구" },
   { href: "/training", label: "온라인 훈련" },
 ];
 
@@ -56,19 +57,19 @@ export default function Header() {
       }`}
     >
       <div className="site-header-inner content-shell">
-        <a className="site-logo-link" href="#top" onClick={() => setOpen(false)}>
+        <Link className="site-logo-link" href="/" onClick={() => setOpen(false)}>
           <Logo compact />
-        </a>
+        </Link>
 
         <nav className="site-nav items-center gap-4" aria-label="주요 메뉴">
           {navLinks.map((link) => (
-            <a key={link.href} href={link.href} className="site-nav-link">
+            <Link key={link.href} href={link.href} className="site-nav-link">
               {link.label}
-            </a>
+            </Link>
           ))}
-          <a href="#booking" className="btn-outline site-nav-cta">
+          <Link href="/#booking" className="btn-outline site-nav-cta">
             원데이 예약
-          </a>
+          </Link>
         </nav>
 
         <button
@@ -93,22 +94,22 @@ export default function Header() {
         <div className="site-mobile-nav-inner">
           <nav className="flex flex-col px-5 py-3" aria-label="모바일 메뉴">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
                 className="site-mobile-link"
                 onClick={() => setOpen(false)}
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
-            <a
-              href="#booking"
+            <Link
+              href="/#booking"
               className="btn-outline mt-2 mb-3 w-full"
               onClick={() => setOpen(false)}
             >
               원데이 예약
-            </a>
+            </Link>
           </nav>
         </div>
       </div>
