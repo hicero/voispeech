@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import GuideEditor from "@/components/GuideEditor";
 
 export const metadata: Metadata = {
-  title: "가이드 글 쓰기 | VoiSpeech",
+  title: "코칭노트 글 쓰기 | VoiSpeech",
   robots: { index: false, follow: false },
 };
 

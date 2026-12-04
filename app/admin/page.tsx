@@ -30,7 +30,7 @@ export default function AdminPage() {
       <nav className="admin-footer-nav" aria-label="관련 이동">
         <Link href="/account/">← 회원 계정</Link>
         <Link href="/training/">온라인 훈련관</Link>
-        <Link href="/admin/write/">가이드 글 쓰기</Link>
+        <Link href="/admin/write/">코칭노트 글 쓰기</Link>
         <Link href="/">보이스피치 홈</Link>
       </nav>
     </main>

@@ -116,10 +116,10 @@ export default async function GuideArticlePage({
             <div className="prose-col" style={{ maxWidth: "56rem" }}>
               <p className="text-sm">
                 <Link href="/guide/" className="text-[color:var(--color-muted)] hover:text-[color:var(--color-navy)]">
-                  ← 가이드 목록
+                  ← 코칭노트 목록
                 </Link>
               </p>
-              <p className="eyebrow mt-8">VOISPEECH · GUIDE</p>
+              <p className="eyebrow mt-8">VOISPEECH · COACHING NOTES</p>
               <h1 className="mt-3 text-[clamp(2rem,5vw,2.75rem)] font-bold leading-[1.3] tracking-[-0.045em]">
                 {article.title}
               </h1>
@@ -321,7 +321,7 @@ export default async function GuideArticlePage({
               <p className="mt-1">{MEDICAL_DISCLAIMER}</p>
               <p className="mt-4">
                 <Link href="/guide/" className="hover:underline">
-                  ← 가이드 목록으로 돌아가기
+                  ← 코칭노트 목록으로 돌아가기
                 </Link>
               </p>
             </footer>

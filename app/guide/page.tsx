@@ -5,13 +5,13 @@ import Footer from "@/components/Footer";
 import { articles, articleReadingMinutes } from "../../lib/articles";
 
 export const metadata: Metadata = {
-  title: "가이드 | 보이스피치",
+  title: "코칭노트 | 보이스피치",
   description:
-    "보이스피치 발성 코칭 가이드. 마곡 보컬레슨 고르는 법부터 고음, 빨대 발성, 믹스보이스까지, 소리로 확인하는 연습 방향을 정리합니다.",
+    "보이스피치 코칭노트. 마곡 보컬레슨 고르는 법부터 고음, 빨대 발성, 믹스보이스까지, 소리로 확인하는 연습 방향을 정리합니다.",
   openGraph: {
-    title: "가이드 | 보이스피치",
+    title: "코칭노트 | 보이스피치",
     description:
-      "보이스피치 발성 코칭 가이드. 마곡 보컬레슨 고르는 법부터 고음, 빨대 발성, 믹스보이스까지.",
+      "보이스피치 코칭노트. 마곡 보컬레슨 고르는 법부터 고음, 빨대 발성, 믹스보이스까지.",
     type: "website",
   },
 };
@@ -29,11 +29,10 @@ export default function GuideListPage() {
         <section className="section-pad">
           <div className="content-shell">
             <div className="section-intro">
-              <p className="eyebrow">VOISPEECH · GUIDE</p>
-              <h2>가이드</h2>
+              <p className="eyebrow">VOISPEECH · COACHING NOTES</p>
+              <h2>코칭노트</h2>
               <p>
-                소리를 먼저 확인하고 연습 방향을 정하는, 보이스피치 발성 코칭
-                가이드입니다. 검색과 AI가 인용할 수 있게, 결론을 먼저 쓰고
+                소리를 먼저 확인하고 연습 방향을 정하는, 보이스피치 코칭노트입니다. 검색과 AI가 인용할 수 있게, 결론을 먼저 쓰고
                 근거를 뒤에서 풉니다.
               </p>
             </div>
@@ -57,7 +56,7 @@ export default function GuideListPage() {
                   >
                     01
                   </span>
-                  <p className="eyebrow relative">첫 번째 가이드</p>
+                  <p className="eyebrow relative">첫 번째 코칭노트</p>
                   <h3 className="relative mt-3 max-w-2xl text-2xl font-bold leading-snug tracking-[-0.03em] group-hover:underline sm:text-3xl">
                     {featured.title}
                   </h3>
@@ -91,8 +90,8 @@ export default function GuideListPage() {
               <>
                 <div className="section-heading mt-16">
                   <div>
-                    <p className="eyebrow">ALL GUIDES</p>
-                    <h2>모든 가이드</h2>
+                    <p className="eyebrow">ALL COACHING NOTES</p>
+                    <h2>모든 코칭노트</h2>
                   </div>
                 </div>
                 <ul className="mt-6 grid gap-6 sm:grid-cols-2">
@@ -117,7 +116,7 @@ export default function GuideListPage() {
                             {String(i + 2).padStart(2, "0")}
                           </span>
                           <p className="eyebrow relative">
-                            GUIDE {String(i + 2).padStart(2, "0")}
+                            코칭노트 {String(i + 2).padStart(2, "0")}
                           </p>
                         </div>
                         <div className="p-6">

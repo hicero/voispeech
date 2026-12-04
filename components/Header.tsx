@@ -14,7 +14,7 @@ const navLinks = [
   { href: "/#voice-check", label: "5 Voice Check" },
   { href: "/#results", label: "변화" },
   { href: "/#research", label: "연구" },
-  { href: "/guide/", label: "가이드" },
+  { href: "/guide/", label: "코칭노트" },
   { href: "/training", label: "온라인 훈련" },
 ];
 

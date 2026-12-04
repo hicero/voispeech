@@ -12,7 +12,7 @@ import {
 } from "@/lib/articles";
 import type { Article } from "@/lib/articles";
 
-// 홈페이지 가이드 글(/guide/) 쓰기 에디터.
+// 홈페이지 코칭노트 글(/guide/) 쓰기 에디터.
 // 정적 사이트라서 글은 코드(lib/articles.ts)로 들어가야 한다.
 // 이 에디터는 글을 쓰고, lib/articles.ts에 넣을 코드 조각을 만들어준다.
 // 쓴 코드를 복사해서 Muse에게 보내면 홈페이지에 넣어주고 배포한다.
@@ -392,11 +392,11 @@ export default function GuideEditor() {
           </Link>
           {" · "}
           <Link href="/guide/" className="text-slate-500 hover:text-slate-800">
-            가이드 목록
+            코칭노트 목록
           </Link>
         </p>
         <h1 className="mt-4 text-2xl font-bold leading-snug">
-          가이드 글 쓰기
+          코칭노트 글 쓰기
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-slate-500">
           글을 쓰고{" "}
@@ -871,9 +871,9 @@ export default function GuideEditor() {
                 }}
               >
                 <div className="mx-auto max-w-[56rem]">
-                  <p className="text-sm text-[#4A5C6E]">← 가이드 목록</p>
+                  <p className="text-sm text-[#4A5C6E]">← 코칭노트 목록</p>
                   <p className="mt-8 text-xs font-bold uppercase tracking-[0.14em] text-[#4A5C6E]">
-                    VOISPEECH · GUIDE
+                    VOISPEECH · COACHING NOTES
                   </p>
                   <h1 className="mt-3 text-3xl font-bold leading-[1.3] tracking-[-0.045em] sm:text-4xl">
                     {article.title || "제목 없음"}
