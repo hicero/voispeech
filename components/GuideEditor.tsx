@@ -870,7 +870,7 @@ export default function GuideEditor() {
                     "linear-gradient(165deg, color-mix(in srgb, #F4F6F9 70%, #E8F0F6) 0%, #E8F0F6 38%, color-mix(in srgb, #EFE7DB 72%, #D8E5E1) 100%)",
                 }}
               >
-                <div className="mx-auto max-w-[42rem]">
+                <div className="mx-auto max-w-[56rem]">
                   <p className="text-sm text-[#4A5C6E]">← 가이드 목록</p>
                   <p className="mt-8 text-xs font-bold uppercase tracking-[0.14em] text-[#4A5C6E]">
                     VOISPEECH · GUIDE
@@ -899,7 +899,7 @@ export default function GuideEditor() {
                   )}
                 </div>
               </section>
-              <article className="mx-auto max-w-[42rem] px-5 py-12">
+              <article className="mx-auto max-w-[56rem] px-5 py-12">
                 <div
                   className="rounded-lg border border-[#E2E6EB] border-l-4 bg-white p-6"
                   style={{ borderLeftColor: "#7A5A2E" }}

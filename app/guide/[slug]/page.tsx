@@ -113,7 +113,7 @@ export default async function GuideArticlePage({
           }}
         >
           <div className="content-shell">
-            <div className="prose-col">
+            <div className="prose-col" style={{ maxWidth: "56rem" }}>
               <p className="text-sm">
                 <Link href="/guide/" className="text-[color:var(--color-muted)] hover:text-[color:var(--color-navy)]">
                   ← 가이드 목록
@@ -147,7 +147,7 @@ export default async function GuideArticlePage({
         </section>
 
         <article className="content-shell">
-          <div className="prose-col py-12">
+          <div className="prose-col py-12" style={{ maxWidth: "56rem" }}>
             {/* 한 줄 결론: 첫 화면에서 결론을 먼저 준다 (전략 5-1) */}
             <div
               className="card p-6"
