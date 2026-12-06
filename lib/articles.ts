@@ -285,6 +285,8 @@ export const articles: Article[] = [
     "2026년 스코핑 리뷰(논문 107편)가 공기 빨대와 물속 빨대를 비교했습니다. 공기 빨대는 안정된 압력으로 목 조임을 바로 풀고 물속 빨대는 물결치는 압력으로 마사지 같은 효과를 냅니다. 목적에 따라 고르는 법을 정리했습니다.",
   datePublished: "2026-12-06",
   dateModified: "2026-12-06",
+  author: AUTHOR_NAME,
+  authorRole: AUTHOR_ROLE,
   excerpt:
     "공기 빨대와 물속 빨대는 둘 다 좋지만 하는 일이 다릅니다. 목이 조여 있을 때는 공기 중에서, 회복이 필요할 때는 얕은 물속에서 하는 게 리뷰의 결론에 가깝습니다.",
   conclusion:
