@@ -290,6 +290,16 @@ export default async function GuideArticlePage({
               >
                 {article.ctaLabel} →
               </a>
+              {article.contactHref && article.contactLabel && (
+                <p className="mt-4 text-sm leading-relaxed">
+                  <a
+                    href={article.contactHref}
+                    className="text-[#bbd1e3] underline hover:text-white"
+                  >
+                    {article.contactLabel} →
+                  </a>
+                </p>
+              )}
             </section>
 
             {/* 저자 카드 */}
