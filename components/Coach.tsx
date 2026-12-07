@@ -109,6 +109,15 @@ export default function Coach() {
       <div className="content-shell">
         <div className="vs-coach-grid">
           <div className="vs-coach-visual">
+            <img
+              src="/coaches/jae-woo.jpg"
+              alt="김재우 코치"
+              width={720}
+              height={900}
+              className="vs-cv-photo"
+              loading="lazy"
+              decoding="async"
+            />
             <div className="vs-cv-label">보이스피치 대표 코치</div>
             <div className="vs-cv-name">김재우</div>
             <p className="vs-cv-role">
