@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import GuideFeed from "@/components/GuideFeed";
 import { articles, articleReadingMinutes } from "../../lib/articles";
 
 export const metadata: Metadata = {
@@ -16,99 +16,42 @@ export const metadata: Metadata = {
   },
 };
 
-// 홈페이지 글 목록 페이지 (/guide/) — w5 디자인: 히어로 + 대표 글 + 2열 카드 + 다크 CTA.
+// 홈페이지 글 목록 페이지 (/guide/) — 토스피드 스타일: 중앙 히어로 + 추천 글 + 카테고리 탭 + 가로형 목록.
+// 글 데이터는 lib/articles.ts 그대로 쓴다. 목록 페이지에서 글을 새로 만들거나 제목·요약을 바꾸지 않는다.
+// 색은 홈페이지 정체성(네이비 #20394F + 브론즈 #7A5A2E) 그대로, 토스 파랑은 쓰지 않는다.
 // 가격은 표시하지 않는다. 다크 CTA에 가격 박스가 없다.
 export default function GuideListPage() {
-  const [featured, ...rest] = articles;
+  const items = articles.map((article) => ({
+    slug: article.slug,
+    title: article.title,
+    excerpt: article.excerpt,
+    datePublished: article.datePublished,
+    readingMinutes: articleReadingMinutes(article),
+    tags: article.tags ?? [],
+  }));
   return (
     <>
       <Header />
       <main id="main-content" className="pt-14 md:pt-[3.75rem]">
         <div className="content-shell">
-          <div className="vs-guide-hero">
-            <h1>코칭노트</h1>
-            <p>
-              소리를 먼저 확인하고 연습 방향을 정하는, 보이스피치
-              코칭노트입니다. 검색과 AI가 인용할 수 있게,{" "}
-              <span className="accent">결론을 먼저 쓰고 근거를 뒤에서 풉니다.</span>
+          <div className="px-6 pb-[72px] pt-[84px] text-center max-sm:px-5 max-sm:pb-12 max-sm:pt-14">
+            <h1 className="text-[34px] font-extrabold leading-[1.25] tracking-[-0.03em] text-navy sm:text-[44px]">
+              모든 코칭노트
+            </h1>
+            <p className="mx-auto mt-[18px] max-w-[560px] break-keep text-base leading-[1.6] text-faint sm:text-[17px]">
+              연습법과 그 근거를 하나씩 정리합니다
             </p>
           </div>
 
-          {featured && (
-            <Link href={`/guide/${featured.slug}/`} className="vs-featured">
-              <span className="vs-kicker">대표 글</span>
-              <h2>{featured.title}</h2>
-              <p>{featured.excerpt}</p>
-              <div className="vs-meta">
-                <span>{featured.datePublished}</span>
-                <span>·</span>
-                <span>약 {articleReadingMinutes(featured)}분 읽기</span>
-              </div>
-              {(featured.tags ?? []).length > 0 && (
-                <div className="vs-tags">
-                  {featured.tags!.map((tag) => (
-                    <span key={tag} className="vs-tag">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              )}
-              <span className="vs-read-link">
-                글 읽기 <span className="arr">→</span>
-              </span>
-            </Link>
-          )}
+          <GuideFeed items={items} />
         </div>
-
-        {rest.length > 0 && (
-          <section className="vs-guide-sec alt">
-            <div className="content-shell">
-              <h2 className="vs-sec-title">모든 코칭노트</h2>
-              <p className="vs-sec-sub">
-                연습법과 그 근거를 하나씩 정리합니다
-              </p>
-              <div className="vs-guide-grid">
-                {rest.map((article) => (
-                  <Link
-                    key={article.slug}
-                    href={`/guide/${article.slug}/`}
-                    className="vs-guide-card"
-                  >
-                    <div className="vs-meta">
-                      <span>{article.datePublished}</span>
-                      <span>·</span>
-                      <span>
-                        약 {articleReadingMinutes(article)}분 읽기
-                      </span>
-                    </div>
-                    <h3>{article.title}</h3>
-                    <p>{article.excerpt}</p>
-                    {(article.tags ?? []).length > 0 && (
-                      <div className="vs-tags" style={{ marginTop: 18 }}>
-                        {article.tags!.map((tag) => (
-                          <span key={tag} className="vs-tag">
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                    <span className="vs-read-link">
-                      글 읽기 <span className="arr">→</span>
-                    </span>
-                  </Link>
-                ))}
-              </div>
-
-              <p className="vs-guide-notice">
-                이 글은 발성 코칭 정보이며 의료 진단이 아닙니다.
-              </p>
-            </div>
-          </section>
-        )}
 
         <section className="vs-guide-sec">
           <div className="content-shell">
-            <div className="vs-cta-dark">
+            <p className="vs-guide-notice">
+              이 글은 발성 코칭 정보이며 의료 진단이 아닙니다.
+            </p>
+            <div className="vs-cta-dark" style={{ marginTop: 56 }}>
               <h2>내 목소리를 확인받고 싶다면</h2>
               <p>
                 원데이 클래스에서 5 VOICE CHECK로 지금 목소리를 확인하고,
