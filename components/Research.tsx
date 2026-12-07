@@ -164,7 +164,7 @@ export default function Research() {
   return (
     <section id="research" className="section-pad">
       <div className="content-shell">
-        <div className="section-intro prose-col" data-reveal>
+        <div className="section-intro prose-col" data-reveal="fade">
           <p className="eyebrow">RESEARCH</p>
           <h2 className="line-rise">
             <span className="line-rise-item">

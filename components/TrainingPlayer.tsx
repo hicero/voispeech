@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import videojs from 'video.js';
+import MorphLoader from './MorphLoader';
 
 type Player = ReturnType<typeof videojs>;
 
@@ -228,6 +229,7 @@ export default function TrainingPlayer({ id, src, tracks = EMPTY_TRACKS }: Train
       </div>
       {isLoading ? (
         <div className="player-loading" role="status" aria-label="영상을 불러오는 중">
+          <MorphLoader />
           <div className="player-loading-track"><div className="player-loading-fill" /></div>
           <span className="player-loading-text">영상을 불러오는 중…</span>
         </div>

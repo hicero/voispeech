@@ -28,7 +28,7 @@ export const REVIEW_PLATFORMS: Record<ReviewPlatformId, ReviewPlatform> = {
 export interface Review {
   id: string;
   platform: ReviewPlatformId;
-  /** 후기가 달린 곳: "마곡 천원 보컬레슨" | "FindYourVoice 비즈프로필" */
+  /** 후기가 달린 곳: "마곡 당근 보컬모임" | "FindYourVoice 비즈프로필" */
   source: string;
   author: string;
   /** 수집 당시 당근에 표시된 날짜 그대로 ("9일 전", "1년 이상 전" 등) */
@@ -42,7 +42,7 @@ export const REVIEWS: Review[] = [
   {
     id: "group-01",
     platform: "daangn",
-    source: "마곡 천원 보컬레슨",
+    source: "마곡 당근 보컬모임",
     author: "그때",
     date: "9일 전",
     text: `처음인데 친절하셔서 좋았어요
@@ -53,7 +53,7 @@ export const REVIEWS: Review[] = [
   {
     id: "group-02",
     platform: "daangn",
-    source: "마곡 천원 보컬레슨",
+    source: "마곡 당근 보컬모임",
     author: "caleb",
     date: "18일 전",
     text: `저에게도 기회가 오기를 기다리고 있었는데.. 너무 친절하시고 열정을 다해 가르쳐 주셔서 감동했어요
@@ -62,7 +62,7 @@ export const REVIEWS: Review[] = [
   {
     id: "group-03",
     platform: "daangn",
-    source: "마곡 천원 보컬레슨",
+    source: "마곡 당근 보컬모임",
     author: "클로드",
     date: "18일 전",
     text: `너무 친절하게 잘 가르쳐주셨어요!
@@ -72,7 +72,7 @@ export const REVIEWS: Review[] = [
   {
     id: "group-04",
     platform: "daangn",
-    source: "마곡 천원 보컬레슨",
+    source: "마곡 당근 보컬모임",
     author: "쥬아나",
     date: "25일 전",
     text: `오늘 보컬레슨 받고 왔습니다
@@ -85,7 +85,7 @@ export const REVIEWS: Review[] = [
   {
     id: "group-05",
     platform: "daangn",
-    source: "마곡 천원 보컬레슨",
+    source: "마곡 당근 보컬모임",
     author: "파란하늘",
     date: "1개월 전",
     text: `열과 성을 다해 레슨해 주셔서 정말 감사해요!
@@ -94,7 +94,7 @@ export const REVIEWS: Review[] = [
   {
     id: "group-06",
     platform: "daangn",
-    source: "마곡 천원 보컬레슨",
+    source: "마곡 당근 보컬모임",
     author: "파우에어",
     date: "1개월 전",
     text: `발성, 레슨, 이런걸 처음 접해봤습니다
@@ -105,7 +105,7 @@ export const REVIEWS: Review[] = [
   {
     id: "group-07",
     platform: "daangn",
-    source: "마곡 천원 보컬레슨",
+    source: "마곡 당근 보컬모임",
     author: "쥬아나",
     date: "1개월 전",
     text: `쌤들이 너무 열심히 가르쳐주셔서 너무 감사했어요~
@@ -117,7 +117,7 @@ export const REVIEWS: Review[] = [
   {
     id: "group-08",
     platform: "daangn",
-    source: "마곡 천원 보컬레슨",
+    source: "마곡 당근 보컬모임",
     author: "하얀목련",
     date: "1개월 전",
     text: `열심히 쉽게 가르쳐 주셔서 감사하고~~
@@ -126,7 +126,7 @@ export const REVIEWS: Review[] = [
   {
     id: "group-09",
     platform: "daangn",
-    source: "마곡 천원 보컬레슨",
+    source: "마곡 당근 보컬모임",
     author: "연청",
     date: "2개월 전",
     text: `그동안 비염과성대결절과 편도염을 달고 살아왔는데
@@ -135,7 +135,7 @@ export const REVIEWS: Review[] = [
   {
     id: "group-10",
     platform: "daangn",
-    source: "마곡 천원 보컬레슨",
+    source: "마곡 당근 보컬모임",
     author: "허상윤",
     date: "2개월 전",
     text: `내가 뭐가 문제였는지 정확히 알게 되었습니다
@@ -144,7 +144,7 @@ export const REVIEWS: Review[] = [
   {
     id: "group-11",
     platform: "daangn",
-    source: "마곡 천원 보컬레슨",
+    source: "마곡 당근 보컬모임",
     author: "리어왕",
     date: "2개월 전",
     text: `친절히 잘 알려주시고 즐거운 즐거운 시간이었어요!`,
@@ -152,7 +152,7 @@ export const REVIEWS: Review[] = [
   {
     id: "group-12",
     platform: "daangn",
-    source: "마곡 천원 보컬레슨",
+    source: "마곡 당근 보컬모임",
     author: "문희주세요",
     date: "2개월 전",
     text: `오늘 처음 배웠는데 너무 친절하고 재미있게 알려주시고 되게 열정적으로 잘 알려주세요!!`,
@@ -160,7 +160,7 @@ export const REVIEWS: Review[] = [
   {
     id: "group-13",
     platform: "daangn",
-    source: "마곡 천원 보컬레슨",
+    source: "마곡 당근 보컬모임",
     author: "토끼 천사",
     date: "2개월 전",
     text: `초면에 처음인데 배우는 나의열정보다 가르키는선생님열정이 강한 시간이 였습니다.
@@ -170,7 +170,7 @@ export const REVIEWS: Review[] = [
   {
     id: "group-14",
     platform: "daangn",
-    source: "마곡 천원 보컬레슨",
+    source: "마곡 당근 보컬모임",
     author: "긴뮤",
     date: "2개월 전",
     text: `엄청 친절하시고 너무 재밌게 잘배웠습니다! 감사합니다:)`,
@@ -178,7 +178,7 @@ export const REVIEWS: Review[] = [
   {
     id: "group-15",
     platform: "daangn",
-    source: "마곡 천원 보컬레슨",
+    source: "마곡 당근 보컬모임",
     author: "하니",
     date: "2개월 전",
     text: `노래 10년전에 잠깐배웠지만 아직부족한것도많고 고민되는것도 많았는데 바로 저의 문제점 잡아주시고 👍 쪽집게 선생님이 여기계셨더라구요
@@ -189,7 +189,7 @@ export const REVIEWS: Review[] = [
   {
     id: "group-16",
     platform: "daangn",
-    source: "마곡 천원 보컬레슨",
+    source: "마곡 당근 보컬모임",
     author: "소리의 질",
     date: "2개월 전",
     text: `저도 다른 사람을 가르치는 쪽의 업을 하고 있지만 긴말 않겠습니다. 그냥 최고엿습니다. 천원짜리?? 짧은 시간의 단기 였음에도 천만원짜리 보다도 값진 시간이었습니다. 감사합니다.🙏🏻`,
@@ -197,7 +197,7 @@ export const REVIEWS: Review[] = [
   {
     id: "group-17",
     platform: "daangn",
-    source: "마곡 천원 보컬레슨",
+    source: "마곡 당근 보컬모임",
     author: "대호",
     date: "2개월 전",
     text: `저에게 맞는 발성법을 찾아주시려고 1시간이라는 시간동안 엄청 집중해서 해주셨어요!
@@ -206,7 +206,7 @@ export const REVIEWS: Review[] = [
   {
     id: "group-18",
     platform: "daangn",
-    source: "마곡 천원 보컬레슨",
+    source: "마곡 당근 보컬모임",
     author: "레인",
     date: "2개월 전",
     text: `재우쌤을 만나고, 한 시간 동안 제가 계속 고민하던 발성과 노래 습관의 문제점을 정확하게 찾아주셔서 정말 속이 시원했어요~~
@@ -216,7 +216,7 @@ export const REVIEWS: Review[] = [
   {
     id: "group-19",
     platform: "daangn",
-    source: "마곡 천원 보컬레슨",
+    source: "마곡 당근 보컬모임",
     author: "bluepiri",
     date: "2개월 전",
     text: `앞에 연속해서 있었던 레슨들에도 불구하고 힘드셨을텐데도 정말 너무 열심히 가르쳐 주셨습니다.
@@ -226,7 +226,7 @@ export const REVIEWS: Review[] = [
   {
     id: "group-20",
     platform: "daangn",
-    source: "마곡 천원 보컬레슨",
+    source: "마곡 당근 보컬모임",
     author: "밥공기",
     date: "2개월 전",
     // 마지막 문장은 당근 원문 그대로 ("감시합니다"는 "감사합니다"의 오타로 보임)
@@ -239,7 +239,7 @@ export const REVIEWS: Review[] = [
   {
     id: "group-21",
     platform: "daangn",
-    source: "마곡 천원 보컬레슨",
+    source: "마곡 당근 보컬모임",
     author: "민초러버",
     date: "2개월 전",
     text: `자세히 가르쳐주셔서 감사합니다
@@ -248,7 +248,7 @@ export const REVIEWS: Review[] = [
   {
     id: "group-22",
     platform: "daangn",
-    source: "마곡 천원 보컬레슨",
+    source: "마곡 당근 보컬모임",
     author: "서PD",
     date: "2개월 전",
     text: `처음 받아보는데 정말 재미있고 유익한 시간이었습니다!!

@@ -28,7 +28,7 @@ export default function ContactForm() {
   return (
     <section id="contact" className="section-pad contact-section">
       <div className="content-shell contact-grid">
-        <div className="contact-copy" data-reveal>
+        <div className="contact-copy" data-reveal="fade">
           <p className="eyebrow">LET’S FIND YOUR VOICE</p>
           <h2 className="line-rise">
             <span className="line-rise-item">

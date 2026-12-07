@@ -16,146 +16,122 @@ export const metadata: Metadata = {
   },
 };
 
-// 홈페이지 글 목록 페이지 (/guide/)
-// 디자인은 홈페이지 메인 그대로: 밝은 페이지(#F4F6F9), 흰 카드(8px, 1px 라인),
-// 네이비 본문(#20394F), .content-shell/.section-pad/.section-intro/.eyebrow/.card.
-// 메인 페이지 본문은 건드리지 않는다. 글 섹션은 이 별도 페이지로만 제공한다.
+// 홈페이지 글 목록 페이지 (/guide/) — w5 디자인: 히어로 + 대표 글 + 2열 카드 + 다크 CTA.
+// 가격은 표시하지 않는다. 다크 CTA에 가격 박스가 없다.
 export default function GuideListPage() {
   const [featured, ...rest] = articles;
   return (
     <>
       <Header />
       <main id="main-content" className="pt-14 md:pt-[3.75rem]">
-        <section className="section-pad">
-          <div className="content-shell">
-            <div className="section-intro">
-              <p className="eyebrow">VOISPEECH · COACHING NOTES</p>
-              <h2>코칭노트</h2>
-              <p>
-                소리를 먼저 확인하고 연습 방향을 정하는, 보이스피치 코칭노트입니다. 검색과 AI가 인용할 수 있게, 결론을 먼저 쓰고
-                근거를 뒤에서 풉니다.
+        <div className="content-shell">
+          <div className="vs-guide-hero">
+            <h1>코칭노트</h1>
+            <p>
+              소리를 먼저 확인하고 연습 방향을 정하는, 보이스피치
+              코칭노트입니다. 검색과 AI가 인용할 수 있게,{" "}
+              <span className="accent">결론을 먼저 쓰고 근거를 뒤에서 풉니다.</span>
+            </p>
+          </div>
+
+          {featured && (
+            <Link href={`/guide/${featured.slug}/`} className="vs-featured">
+              <span className="vs-kicker">대표 글</span>
+              <h2>{featured.title}</h2>
+              <p>{featured.excerpt}</p>
+              <div className="vs-meta">
+                <span>{featured.datePublished}</span>
+                <span>·</span>
+                <span>약 {articleReadingMinutes(featured)}분 읽기</span>
+              </div>
+              {(featured.tags ?? []).length > 0 && (
+                <div className="vs-tags">
+                  {featured.tags!.map((tag) => (
+                    <span key={tag} className="vs-tag">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+              <span className="vs-read-link">
+                글 읽기 <span className="arr">→</span>
+              </span>
+            </Link>
+          )}
+        </div>
+
+        {rest.length > 0 && (
+          <section className="vs-guide-sec alt">
+            <div className="content-shell">
+              <h2 className="vs-sec-title">모든 코칭노트</h2>
+              <p className="vs-sec-sub">
+                연습법과 그 근거를 하나씩 정리합니다
+              </p>
+              <div className="vs-guide-grid">
+                {rest.map((article) => (
+                  <Link
+                    key={article.slug}
+                    href={`/guide/${article.slug}/`}
+                    className="vs-guide-card"
+                  >
+                    <div className="vs-meta">
+                      <span>{article.datePublished}</span>
+                      <span>·</span>
+                      <span>
+                        약 {articleReadingMinutes(article)}분 읽기
+                      </span>
+                    </div>
+                    <h3>{article.title}</h3>
+                    <p>{article.excerpt}</p>
+                    {(article.tags ?? []).length > 0 && (
+                      <div className="vs-tags" style={{ marginTop: 18 }}>
+                        {article.tags!.map((tag) => (
+                          <span key={tag} className="vs-tag">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                    <span className="vs-read-link">
+                      글 읽기 <span className="arr">→</span>
+                    </span>
+                  </Link>
+                ))}
+              </div>
+
+              <p className="vs-guide-notice">
+                이 글은 발성 코칭 정보이며 의료 진단이 아닙니다.
               </p>
             </div>
+          </section>
+        )}
 
-            {featured && (
-              <Link
-                href={`/guide/${featured.slug}/`}
-                className="card group mt-10 block overflow-hidden"
-              >
-                <div
-                  className="relative overflow-hidden px-6 py-10 sm:px-10"
-                  style={{
-                    background:
-                      "linear-gradient(165deg, color-mix(in srgb, var(--color-page) 70%, var(--color-sky-muted)) 0%, var(--color-sky-muted) 38%, color-mix(in srgb, var(--color-warm) 72%, var(--color-mist-soft)) 100%)",
-                  }}
+        <section className="vs-guide-sec">
+          <div className="content-shell">
+            <div className="vs-cta-dark">
+              <h2>내 목소리를 확인받고 싶다면</h2>
+              <p>
+                원데이 클래스에서 5 VOICE CHECK로 지금 목소리를 확인하고,
+                코칭 리포트로 연습 방향을 정리해 드립니다. 수업은 1:1로
+                50분간 진행됩니다.
+              </p>
+              <div className="vs-cta-actions">
+                <a
+                  href="https://voispeech.kr/booking/"
+                  className="vs-btn vs-btn-light vs-btn-cta"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -bottom-6 right-4 select-none text-8xl font-light leading-none"
-                    style={{ color: "color-mix(in srgb, var(--color-navy) 12%, transparent)" }}
-                  >
-                    01
-                  </span>
-                  <p className="eyebrow relative">첫 번째 코칭노트</p>
-                  <h3 className="relative mt-3 max-w-2xl text-2xl font-bold leading-snug tracking-[-0.03em] group-hover:underline sm:text-3xl">
-                    {featured.title}
-                  </h3>
-                  <p className="relative mt-3 max-w-2xl leading-relaxed text-[color:var(--color-muted)]">
-                    {featured.excerpt}
-                  </p>
-                  <p className="relative mt-5 text-sm text-[color:var(--color-muted)]">
-                    {featured.datePublished} · 약{" "}
-                    {articleReadingMinutes(featured)}분 읽기
-                  </p>
-                  {(featured.tags ?? []).length > 0 && (
-                    <p className="relative mt-3 flex flex-wrap gap-2">
-                      {featured.tags!.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-full border border-[#d1dfe9] bg-white px-3 py-1 text-xs font-semibold text-[color:var(--color-muted)]"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </p>
-                  )}
-                  <span className="relative mt-6 inline-block font-semibold text-[color:var(--color-navy)]">
-                    글 읽기 →
-                  </span>
-                </div>
-              </Link>
-            )}
-
-            {rest.length > 0 && (
-              <>
-                <div className="section-heading mt-16">
-                  <div>
-                    <p className="eyebrow">ALL COACHING NOTES</p>
-                    <h2>모든 코칭노트</h2>
-                  </div>
-                </div>
-                <ul className="mt-6 grid gap-6 sm:grid-cols-2">
-                  {rest.map((article, i) => (
-                    <li key={article.slug} className="card overflow-hidden">
-                      <Link
-                        href={`/guide/${article.slug}/`}
-                        className="group block"
-                      >
-                        <div
-                          className="relative overflow-hidden px-6 py-6"
-                          style={{
-                            background:
-                              "linear-gradient(165deg, color-mix(in srgb, var(--color-page) 70%, var(--color-sky-muted)) 0%, var(--color-sky-muted) 60%, color-mix(in srgb, var(--color-warm) 72%, var(--color-mist-soft)) 100%)",
-                          }}
-                        >
-                          <span
-                            aria-hidden="true"
-                            className="pointer-events-none absolute -bottom-3 right-4 select-none text-6xl font-light leading-none"
-                            style={{ color: "color-mix(in srgb, var(--color-navy) 12%, transparent)" }}
-                          >
-                            {String(i + 2).padStart(2, "0")}
-                          </span>
-                          <p className="eyebrow relative">
-                            코칭노트 {String(i + 2).padStart(2, "0")}
-                          </p>
-                        </div>
-                        <div className="p-6">
-                          <h3 className="text-lg font-bold leading-snug tracking-[-0.02em] group-hover:underline">
-                            {article.title}
-                          </h3>
-                          <p className="mt-2 text-sm text-[color:var(--color-muted)]">
-                            {article.datePublished} · 약{" "}
-                            {articleReadingMinutes(article)}분 읽기
-                          </p>
-                          <p className="mt-3 leading-relaxed text-[color:var(--color-muted)]">
-                            {article.excerpt}
-                          </p>
-                          {(article.tags ?? []).length > 0 && (
-                            <p className="mt-4 flex flex-wrap gap-2">
-                              {article.tags!.map((tag) => (
-                                <span
-                                  key={tag}
-                                  className="rounded-full border border-[#d1dfe9] bg-white px-3 py-1 text-xs font-semibold text-[color:var(--color-muted)]"
-                                >
-                                  {tag}
-                                </span>
-                              ))}
-                            </p>
-                          )}
-                          <span className="mt-4 inline-block font-semibold text-[color:var(--color-navy)]">
-                            글 읽기 →
-                          </span>
-                        </div>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </>
-            )}
-
-            <p className="mt-12 text-sm leading-relaxed text-[color:var(--color-muted)]">
-              이 글은 발성 코칭 정보이며 의료 진단이 아닙니다.
-            </p>
+                  원데이 클래스 예약하기
+                </a>
+                <a
+                  href="http://pf.kakao.com/_RxflxmX"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="vs-btn vs-btn-ghost-dark vs-btn-cta"
+                >
+                  카카오채널로 문의
+                </a>
+              </div>
+            </div>
           </div>
         </section>
       </main>

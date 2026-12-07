@@ -27,34 +27,24 @@ const steps = [
 
 export default function Method() {
   return (
-    <section id="method" className="section-pad bg-page">
+    <section id="method" className="section-pad" style={{ background: "#F9FAFB" }}>
       <div className="content-shell">
-        <div className="section-intro prose-col" data-reveal>
-          <p className="eyebrow">METHOD</p>
-          <h2 className="line-rise">
-            <span className="line-rise-item">
-              <span className="line-rise-inner">
-                살펴보고, 바꿔보고,{" "}
-                <span className="phrase-mark">노래하기</span>
-                <span className="text-sky" aria-hidden>
-                  .
-                </span>
-              </span>
-            </span>
+        <div className="vs-sec-head" data-reveal="fade">
+          <p className="vs-eyebrow">METHOD</p>
+          <h2 className="vs-sec-title" style={{ marginTop: 14 }}>
+            살펴보고, 바꿔보고, 노래하기
           </h2>
-          <p>
+          <p className="vs-sec-sub">
             소리만 듣고 원인을 단정하지 않습니다. 조건을 하나씩 바꿔보며 소리가
             어떻게 달라지는지 확인하고 그 변화를 다음 연습으로 이어갑니다.
           </p>
         </div>
 
-        <ol className="method-rail" data-reveal>
+        <ol className="vs-steps" data-reveal="fade">
           {steps.map((step) => (
-            <li key={step.num}>
-              <div className="method-step-top">
-                <span className="method-num">{step.num}</span>
-                <span className="method-en">{step.en}</span>
-              </div>
+            <li className="vs-step" key={step.num}>
+              <span className="vs-step-no">STEP {step.num}</span>
+              <span className="vs-step-en">{step.en}</span>
               <h3>{step.title}</h3>
               <p>{step.text}</p>
             </li>
