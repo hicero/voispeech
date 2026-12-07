@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { ReactNode } from "react";
 import Link from "next/link";
 
 export interface GuideFeedItem {
@@ -15,114 +14,35 @@ export interface GuideFeedItem {
 
 const PER_PAGE = 5;
 
-/* 썸네일: 글에 사진이 없어 색면 + 단순 아이콘으로 표시한다.
-   색은 홈페이지 토큰(스카이·웜·미스트·브론즈 계열) 안에서만 쓰고, 토스 파랑은 쓰지 않는다. */
-const THUMBS: Record<string, { bg: string; icon: string }> = {
-  "magok-vocal-lesson": { bg: "bg-warm", icon: "book" },
-  "straw-phonation-diameter": { bg: "bg-sky-muted", icon: "straw" },
-  "straw-air-vs-water": { bg: "bg-sky-soft", icon: "water" },
-  "loud-sovt-vocal-loading": { bg: "bg-warm", icon: "loud" },
-  "vibrato-muscle-activity": { bg: "bg-mist-soft", icon: "wave" },
-  "twang-narrowing-mri": { bg: "bg-accent-soft", icon: "throat" },
-  "high-note-blocked-two-causes": { bg: "bg-sky-muted", icon: "up" },
-  "mix-voice-yodel": { bg: "bg-mist-soft", icon: "jump" },
-  "falsetto-to-chest-narrowing": { bg: "bg-accent-soft", icon: "hum" },
-  "not-enough-breath-two-causes": { bg: "bg-sky-soft", icon: "down" },
-};
-
-const NAVY = "#20394F";
-const BRONZE = "#7A5A2E";
-
-const ICONS: Record<string, ReactNode> = {
-  straw: (
-    <svg viewBox="0 0 120 80" fill="none" aria-hidden="true">
-      <rect x="52" y="6" width="10" height="52" rx="5" transform="rotate(18 57 32)" fill={NAVY} />
-      <path d="M20 66c10-6 20 4 30-2s20 4 30-2 14 2 20 0" stroke={NAVY} strokeWidth="3" strokeLinecap="round" />
-      <circle cx="30" cy="52" r="4" fill={BRONZE} />
-      <circle cx="88" cy="48" r="5" fill={BRONZE} />
-    </svg>
-  ),
-  wave: (
-    <svg viewBox="0 0 120 80" fill="none" aria-hidden="true">
-      <path d="M8 40h14l6-18 8 36 8-28 6 10h14l6-14 8 22 6-8h28" stroke={NAVY} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  ),
-  mic: (
-    <svg viewBox="0 0 120 80" fill="none" aria-hidden="true">
-      <rect x="52" y="8" width="16" height="34" rx="8" fill={NAVY} />
-      <path d="M38 34a22 22 0 0 0 44 0M60 56v14M44 72h32" stroke={NAVY} strokeWidth="4" strokeLinecap="round" />
-    </svg>
-  ),
-  throat: (
-    <svg viewBox="0 0 120 80" fill="none" aria-hidden="true">
-      <circle cx="60" cy="34" r="20" stroke={NAVY} strokeWidth="4" />
-      <path d="M48 30c4 5 8 5 12 0s8-5 12 0" stroke={BRONZE} strokeWidth="4" strokeLinecap="round" />
-      <path d="M60 54v16" stroke={NAVY} strokeWidth="4" strokeLinecap="round" />
-    </svg>
-  ),
-  up: (
-    <svg viewBox="0 0 120 80" fill="none" aria-hidden="true">
-      <path d="M14 64 44 44l18 10L96 18" stroke={NAVY} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M80 16h18v18" stroke={BRONZE} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  ),
-  water: (
-    <svg viewBox="0 0 120 80" fill="none" aria-hidden="true">
-      <path d="M24 30h72v34a8 8 0 0 1-8 8H32a8 8 0 0 1-8-8V30Z" fill="#B8CDE0" />
-      <path d="M24 44c10-6 18 4 28-2s18 4 28-2 12 2 16 0v20a8 8 0 0 1-8 8H32a8 8 0 0 1-8-8V44Z" fill={NAVY} />
-      <rect x="56" y="6" width="8" height="44" rx="4" transform="rotate(14 60 28)" fill={BRONZE} />
-    </svg>
-  ),
-  hum: (
-    <svg viewBox="0 0 120 80" fill="none" aria-hidden="true">
-      <circle cx="44" cy="38" r="6" fill={NAVY} />
-      <path d="M62 22c10 6 10 26 0 32M76 14c16 10 16 38 0 48" stroke={BRONZE} strokeWidth="4" strokeLinecap="round" />
-    </svg>
-  ),
-  loud: (
-    <svg viewBox="0 0 120 80" fill="none" aria-hidden="true">
-      <path d="M22 32v16h12l20 14V18L34 32H22Z" fill={NAVY} />
-      <path d="M66 28c8 6 8 18 0 24M78 20c12 10 12 30 0 40" stroke={BRONZE} strokeWidth="4" strokeLinecap="round" />
-    </svg>
-  ),
-  jump: (
-    <svg viewBox="0 0 120 80" fill="none" aria-hidden="true">
-      <path d="M12 58h28V30h28v28h40" stroke={NAVY} strokeWidth="4" strokeLinejoin="round" />
-      <path d="M40 44c10-16 18-16 28 0" stroke={BRONZE} strokeWidth="4" strokeLinecap="round" strokeDasharray="2 7" />
-    </svg>
-  ),
-  note: (
-    <svg viewBox="0 0 120 80" fill="none" aria-hidden="true">
-      <circle cx="42" cy="58" r="10" fill={NAVY} />
-      <circle cx="88" cy="50" r="10" fill={BRONZE} />
-      <path d="M52 58V18l46-8v40" stroke={NAVY} strokeWidth="4" strokeLinejoin="round" />
-    </svg>
-  ),
-  down: (
-    <svg viewBox="0 0 120 80" fill="none" aria-hidden="true">
-      <path d="M60 12v36M44 34l16 16 16-16" stroke={NAVY} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M28 66h64" stroke="#5A6B7C" strokeWidth="4" strokeLinecap="round" />
-    </svg>
-  ),
-  book: (
-    <svg viewBox="0 0 120 80" fill="none" aria-hidden="true">
-      <path d="M60 18C50 10 34 10 24 14v48c10-4 26-4 36 4 10-8 26-8 36-4V14c-10-4-26-4-36 4Z" stroke={NAVY} strokeWidth="4" strokeLinejoin="round" />
-      <path d="M60 18v48" stroke={NAVY} strokeWidth="3" />
-    </svg>
-  ),
+/* 썸네일: 제미나이로 만든 납작한 토스피드 스타일 일러스트.
+   파일은 public/guide-thumbnails/<슬러그>.webp (가로 1200px, WebP).
+   추천 카드와 목록에서 같은 이미지를 쓴다. */
+const THUMB_SRC: Record<string, string> = {
+  "magok-vocal-lesson": "/guide-thumbnails/magok-vocal-lesson.webp",
+  "straw-phonation-diameter": "/guide-thumbnails/straw-phonation-diameter.webp",
+  "straw-air-vs-water": "/guide-thumbnails/straw-air-vs-water.webp",
+  "loud-sovt-vocal-loading": "/guide-thumbnails/loud-sovt-vocal-loading.webp",
+  "vibrato-muscle-activity": "/guide-thumbnails/vibrato-muscle-activity.webp",
+  "twang-narrowing-mri": "/guide-thumbnails/twang-narrowing-mri.webp",
+  "high-note-blocked-two-causes": "/guide-thumbnails/high-note-blocked-two-causes.webp",
+  "mix-voice-yodel": "/guide-thumbnails/mix-voice-yodel.webp",
+  "falsetto-to-chest-narrowing": "/guide-thumbnails/falsetto-to-chest-narrowing.webp",
+  "not-enough-breath-two-causes": "/guide-thumbnails/not-enough-breath-two-causes.webp",
 };
 
 function Thumb({ slug, className }: { slug: string; className?: string }) {
-  const t = THUMBS[slug] ?? { bg: "bg-sky-muted", icon: "book" };
+  const src = THUMB_SRC[slug];
+  if (!src) {
+    return <span className={`block bg-sky-muted ${className ?? ""}`} aria-hidden="true" />;
+  }
   return (
-    <span
-      className={`flex items-center justify-center overflow-hidden ${t.bg} ${className ?? ""}`}
+    <img
+      src={src}
+      alt=""
+      loading="lazy"
+      className={`block object-cover ${className ?? ""}`}
       aria-hidden="true"
-    >
-      <span className="block w-[44%] max-w-[150px] [&>svg]:block [&>svg]:h-auto [&>svg]:w-full">
-        {ICONS[t.icon] ?? ICONS.book}
-      </span>
-    </span>
+    />
   );
 }
 
