@@ -1,10 +1,9 @@
-import type { CSSProperties } from "react";
 import Marquee from "./magicui/marquee";
-import { REVIEWS, REVIEW_PLATFORMS } from "./testimonials";
+import { REVIEWS } from "./testimonials";
 
 function Stars({ value, label }: { value: number; label: string }) {
   return (
-    <span className="review-stars" role="img" aria-label={label}>
+    <span className="vs-stars" role="img" aria-label={label}>
       {"★".repeat(value)}
       {"☆".repeat(Math.max(0, 5 - value))}
     </span>
@@ -20,24 +19,11 @@ export default function Testimonials() {
   const cards = REVIEWS.filter(
     (review) => review.text && review.text.trim().length > 0,
   ).map((review) => {
-    const platform = REVIEW_PLATFORMS[review.platform];
+    const isMeetup = review.source.includes("보컬모임");
+    const initial = review.author.trim().charAt(0);
     return (
-      <article
-        key={review.id}
-        className="review-card"
-        style={{ "--platform-color": platform.color } as CSSProperties}
-      >
-        <p className="review-card-source">
-          <img
-            src="/daangn-carrot.svg"
-            alt=""
-            aria-hidden="true"
-            className="review-platform-logo"
-          />
-          <span className="review-platform-name">{platform.label}</span>
-          <span className="review-source">{review.source}</span>
-          <Stars value={5} label="별점 5점" />
-        </p>
+      <article key={review.id} className="vs-review-card">
+        <Stars value={5} label="별점 5점" />
         {review.text ? (
           <p className="review-card-quote">
             {/* 줄바꿈(\n)이 남아 있으면 5줄 클램프가 어긋나 6번째 줄이
@@ -46,7 +32,18 @@ export default function Testimonials() {
             {review.text.replace(/\s*\n\s*/g, " ").trim()}
           </p>
         ) : null}
-        <p className="review-card-meta">{review.author}</p>
+        <div className="vs-review-meta">
+          <span
+            className={`vs-avatar${isMeetup ? " bronze" : ""}`}
+            aria-hidden="true"
+          >
+            {initial}
+          </span>
+          <span className="vs-review-source">{review.author}</span>
+          <span className={`vs-chip${isMeetup ? " vs-chip-bronze" : ""}`}>
+            {review.source}
+          </span>
+        </div>
       </article>
     );
   });
@@ -54,17 +51,13 @@ export default function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="section-pad review-section"
+      className="section-pad vs-reviews"
       aria-label="수강생 후기"
     >
       <div className="content-shell">
-        <div className="section-intro prose-col" data-reveal>
-          <p className="eyebrow">REVIEWS</p>
-          <h2 className="line-rise">
-            <span className="line-rise-item">
-              <span className="line-rise-inner">수강생 후기</span>
-            </span>
-          </h2>
+        <div className="vs-sec-head center" data-reveal>
+          <h2 className="vs-sec-title">먼저 다녀간 분들의 이야기</h2>
+          <p className="vs-sec-sub">당근에 남겨진 실제 수강생 후기입니다</p>
         </div>
 
         <div className="review-viewport">

@@ -25,6 +25,10 @@ const faqs = [
     a: "1:1 원데이 수업은 50분을 기준으로 진행합니다. 정규 수업의 횟수와 일정은 목표와 연습 여건을 함께 살펴 정합니다.",
   },
   {
+    q: "당근 보컬모임 참가비는 어떻게 되나요?",
+    a: "당근 보컬모임은 커뮤니티 모임입니다. 참가비는 장소 대관료를 실비로 나누어 내는 1만원입니다.",
+  },
+  {
     q: "수업 문의는 어떻게 하나요?",
     a: "원데이 수업은 위 레슨 예약 섹션에서 원하는 날짜와 시간을 바로 고르시면 됩니다. 정규 수업 문의는 아래 수업 문의를 이용해 주세요. 기존 정규 수강생의 일정 변경은 코치와 직접 조율합니다.",
   },
@@ -32,25 +36,30 @@ const faqs = [
 
 export default function FAQ() {
   return (
-    <section id="faq" className="section-pad bg-page">
-      <div className="content-shell faq-layout">
-        <div className="faq-intro" data-reveal>
-          <p className="eyebrow">FAQ</p>
-          <h2 className="line-rise">
-            <span className="line-rise-item">
-              <span className="line-rise-inner">자주 묻는 질문</span>
-            </span>
+    <section id="faq" className="section-pad" style={{ background: "#F2F4F7" }}>
+      <div className="content-shell">
+        <div className="vs-sec-head center" data-reveal>
+          <p className="vs-eyebrow">FAQ</p>
+          <h2 className="vs-sec-title" style={{ marginTop: 14 }}>
+            자주 묻는 질문
           </h2>
+          <p className="vs-sec-sub">
+            처음 오시는 분들이 가장 많이 물어보시는 것들입니다
+          </p>
         </div>
 
         <Accordion
           type="single"
           collapsible
           defaultValue="item-0"
-          className="faq-list divide-y divide-line border-y border-line"
+          className="vs-faq-list"
         >
           {faqs.map((item, i) => (
-            <AccordionItem key={item.q} value={`item-${i}`}>
+            <AccordionItem
+              key={item.q}
+              value={`item-${i}`}
+              className="vs-faq-item"
+            >
               <AccordionTrigger>{item.q}</AccordionTrigger>
               <AccordionContent>
                 <p className="faq-a">{item.a}</p>

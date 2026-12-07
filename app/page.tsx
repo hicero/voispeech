@@ -9,8 +9,10 @@ import Programs from "@/components/Programs";
 import BeforeAfter from "@/components/BeforeAfter";
 import Coach from "@/components/Coach";
 import Research from "@/components/Research";
+import NotesPreview from "@/components/NotesPreview";
 import ContactForm from "@/components/ContactForm";
 import Booking from "@/components/Booking";
+import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
 
 const Testimonials = dynamic(() => import("@/components/Testimonials"));
@@ -58,8 +60,10 @@ export default function Home() {
             </div>
           </div>
         </section>
+        <NotesPreview />
         <FAQ />
         <ContactForm />
+        <FinalCTA />
       </main>
       <Footer />
     </>

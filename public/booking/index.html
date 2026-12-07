@@ -10,27 +10,29 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --bg: #f9fafb;
-    --surface: #ffffff;
-    --surface-subtle: #f3f4f6;
-    --surface-hover: #e5e7eb;
-    --border: #e5e7eb;
-    --border-strong: #d1d5db;
-    --text: #111827;
-    --text-secondary: #4b5563;
-    --text-muted: #6b7280;
-    --text-disabled: #9ca3af;
-    --accent: #111827;
-    --accent-hover: #1f2937;
-    --accent-text: #ffffff;
-    --green-bg: #dcfce7;
-    --green-text: #15803d;
-    --green-dot: #16a34a;
-    --red-bg: #fef2f2;
-    --red-text: #b91c1c;
-    --red-border: #fecaca;
-    --radius: 12px;
-    --radius-sm: 8px;
+    /* VoiSpeech tokens (w6, spec-aligned) */
+    --bg: #F4F6F9;
+    --surface: #FFFFFF;
+    --surface-subtle: #E8F0F6;
+    --surface-hover: #D6E4EF;
+    --border: #E2E6EB;
+    --border-strong: #D9DEE4;
+    --text: #20394F;
+    --text-secondary: #4A5C6E;
+    --text-muted: #5A6B7C;
+    --text-disabled: #A8B4C0;
+    --accent: #20394F;
+    --accent-hover: #1A2E40;
+    --accent-text: #FFFFFF;
+    --green-bg: #E9F7EE;
+    --green-text: #2F9E44;
+    --green-dot: #2F9E44;
+    --red-bg: #FDECEC;
+    --red-text: #DC2626;
+    --red-border: #F5C6C6;
+    --radius: 24px;
+    --radius-sm: 16px;
+    --shadow: rgba(3, 31, 63, 0.09) 0 12px 40px -14px;
     --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   }
 
@@ -38,7 +40,7 @@
     font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
     background: var(--bg);
     color: var(--text);
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.5;
     min-height: 100vh;
     display: flex;
@@ -162,6 +164,7 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
+    box-shadow: var(--shadow);
     display: grid;
     grid-template-columns: 280px 1fr 270px;
     overflow: hidden;

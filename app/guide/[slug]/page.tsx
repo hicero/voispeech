@@ -12,11 +12,10 @@ import {
   getRelated,
 } from "../../../lib/articles";
 
-// 홈페이지 글 상세 페이지 틀 (/guide/[slug]/)
+// 홈페이지 글 상세 페이지 틀 (/guide/[slug]/) — w5 디자인.
 // 구조(전략 5-1): 표지·목차·결론 인용구·번호 매긴 본론·연습·FAQ·저자 카드·CTA + Article/FAQPage 구조화 데이터.
-// 디자인은 홈페이지 메인 그대로: 밝은 페이지(#F4F6F9), 흰 카드(8px, 1px 라인),
-// 네이비 본문(#20394F), .content-shell/.section-pad/.eyebrow/.card, 네이비 CTA 패널.
 // 예약 링크는 글 데이터의 CTA에 단 한 번만 나온다. 이 템플릿은 별도의 예약 링크를 추가하지 않는다.
+// 가격은 표시하지 않는다 (CTA에 가격 박스 없음).
 
 export function generateStaticParams() {
   return articles.map((article) => ({ slug: article.slug }));
@@ -104,70 +103,43 @@ export default async function GuideArticlePage({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
         />
 
-        {/* 표지: 홈페이지 히어로와 같은 그라데이션 */}
-        <section
-          className="section-pad"
-          style={{
-            background:
-              "linear-gradient(165deg, color-mix(in srgb, var(--color-page) 70%, var(--color-sky-muted)) 0%, var(--color-sky-muted) 38%, color-mix(in srgb, var(--color-warm) 72%, var(--color-mist-soft)) 100%)",
-          }}
-        >
-          <div className="content-shell">
-            <div className="prose-col" style={{ maxWidth: "56rem" }}>
-              <p className="text-sm">
-                <Link href="/guide/" className="text-[color:var(--color-muted)] hover:text-[color:var(--color-navy)]">
-                  ← 코칭노트 목록
-                </Link>
-              </p>
-              <p className="eyebrow mt-8">VOISPEECH · COACHING NOTES</p>
-              <h1 className="mt-3 text-[clamp(2rem,5vw,2.75rem)] font-bold leading-[1.3] tracking-[-0.045em]">
-                {article.title}
-              </h1>
-              <p className="mt-4 leading-relaxed text-[color:var(--color-muted)]">
-                {article.description}
-              </p>
-              <p className="mt-5 text-sm text-[color:var(--color-muted)]">
-                {article.datePublished} · 약 {minutes}분 읽기 · 작성{" "}
+        <div className="content-shell" style={{ maxWidth: "760px" }}>
+          <div className="vs-article-head">
+            <Link href="/guide/" className="vs-back-link">
+              ← 코칭노트 목록
+            </Link>
+            <h1>{article.title}</h1>
+            <p className="lead">{article.description}</p>
+            <div className="vs-meta">
+              <span>{article.datePublished}</span>
+              <span>·</span>
+              <span>약 {minutes}분 읽기</span>
+              <span>·</span>
+              <span>
                 {article.author} ({article.authorRole})
-              </p>
-              {(article.tags ?? []).length > 0 && (
-                <p className="mt-4 flex flex-wrap gap-2">
-                  {article.tags!.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full border border-[#d1dfe9] bg-white px-3 py-1 text-xs font-semibold text-[color:var(--color-muted)]"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </p>
-              )}
+              </span>
+            </div>
+            {(article.tags ?? []).length > 0 && (
+              <div className="vs-tags">
+                {article.tags!.map((tag) => (
+                  <span key={tag} className="vs-tag">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            )}
+            {/* 한 줄 결론: 첫 화면에서 결론을 먼저 준다 (전략 5-1) */}
+            <div className="vs-conclusion">
+              <p className="label">결론 먼저</p>
+              <p>{article.conclusion}</p>
             </div>
           </div>
-        </section>
 
-        <article className="content-shell">
-          <div className="prose-col py-12" style={{ maxWidth: "56rem" }}>
-            {/* 한 줄 결론: 첫 화면에서 결론을 먼저 준다 (전략 5-1) */}
-            <div
-              className="card p-6"
-              style={{ borderLeft: "4px solid var(--color-accent)" }}
-            >
-              <p className="text-xs font-bold tracking-widest text-[color:var(--color-accent)]">
-                결론 먼저
-              </p>
-              <p className="mt-3 text-lg font-semibold leading-relaxed">
-                {article.conclusion}
-              </p>
-            </div>
-
+          <article className="vs-prose">
             {/* 목차 */}
             {article.sections.length > 1 && (
-              <nav
-                aria-label="이 글의 순서"
-                className="card mt-10 p-6"
-              >
-                <p className="eyebrow">이 글의 순서</p>
+              <nav aria-label="이 글의 순서" className="card p-6">
+                <p className="vs-eyebrow">이 글의 순서</p>
                 <ol className="mt-3 space-y-2">
                   {article.sections.map((section, i) => (
                     <li key={section.heading}>
@@ -190,23 +162,17 @@ export default async function GuideArticlePage({
               <section
                 key={section.heading}
                 id={`section-${i + 1}`}
-                className="mt-12 scroll-mt-28"
+                className="scroll-mt-28"
               >
-                <p className="text-sm font-bold tracking-widest text-[color:var(--color-accent)]">
-                  {String(i + 1).padStart(2, "0")}
-                </p>
-                <h2 className="mt-2 text-xl font-bold leading-snug tracking-[-0.02em] sm:text-2xl">
-                  {section.heading}
-                </h2>
+                <span className="num">{String(i + 1).padStart(2, "0")}</span>
+                <h2>{section.heading}</h2>
                 {section.paragraphs.map((paragraph, j) => (
-                  <p key={j} className="mt-4 leading-relaxed">
-                    {paragraph}
-                  </p>
+                  <p key={j}>{paragraph}</p>
                 ))}
                 {(article.figures ?? [])
                   .filter((figure) => figure.afterSection === i)
                   .map((figure) => (
-                    <figure key={figure.src} className="card mt-8 overflow-hidden p-0">
+                    <figure key={figure.src} className="vs-diagram">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={figure.src}
@@ -214,145 +180,138 @@ export default async function GuideArticlePage({
                         className="w-full"
                         loading="lazy"
                       />
-                      <figcaption className="px-5 py-4 text-sm leading-relaxed text-[color:var(--color-muted)]">
-                        {figure.caption}
-                      </figcaption>
+                      <figcaption>{figure.caption}</figcaption>
                     </figure>
                   ))}
               </section>
             ))}
 
-            <section className="mt-12">
-              <p className="text-sm font-bold tracking-widest text-[color:var(--color-accent)]">
-                연습
-              </p>
-              <h2 className="mt-2 text-xl font-bold leading-snug tracking-[-0.02em] sm:text-2xl">
-                집에서 해볼 연습
-              </h2>
-              <ol className="mt-6 space-y-4">
+            <section>
+              <h2 style={{ marginBottom: 22 }}>집에서 해볼 연습</h2>
+              <div className="vs-ex-steps">
                 {article.exercises.map((exercise, i) => (
-                  <li key={exercise.title} className="card p-5">
-                    <p className="font-bold leading-snug">
-                      <span className="text-[color:var(--color-accent)]">
-                        {i + 1}.{" "}
-                      </span>
-                      {exercise.title}
-                    </p>
-                    <p className="mt-2 leading-relaxed text-[color:var(--color-muted)]">
-                      {exercise.detail}
-                    </p>
-                  </li>
+                  <div key={exercise.title} className="vs-ex-step">
+                    <span className="n">{i + 1}</span>
+                    <div>
+                      <h3>{exercise.title}</h3>
+                      <p>{exercise.detail}</p>
+                    </div>
+                  </div>
                 ))}
-              </ol>
-              <p className="mt-5 leading-relaxed">
-                {article.exerciseFallback}
-              </p>
+              </div>
+              <p style={{ marginTop: 22 }}>{article.exerciseFallback}</p>
             </section>
 
-            <section className="mt-12">
-              <p className="text-sm font-bold tracking-widest text-[color:var(--color-accent)]">
-                Q&amp;A
-              </p>
-              <h2 className="mt-2 text-xl font-bold leading-snug tracking-[-0.02em] sm:text-2xl">
-                자주 묻는 질문
-              </h2>
-              <div className="mt-6 space-y-5">
+            <section>
+              <h2 style={{ marginBottom: 22 }}>자주 묻는 질문</h2>
+              <div className="vs-article-faq">
                 {article.faqs.map((faq) => (
-                  <div key={faq.question} className="card p-5">
-                    <h3 className="font-bold leading-snug">
-                      Q. {faq.question}
-                    </h3>
-                    <p className="mt-2 leading-relaxed text-[color:var(--color-muted)]">
-                      {faq.answer}
-                    </p>
+                  <div key={faq.question} className="faq-card">
+                    <h3>Q. {faq.question}</h3>
+                    <p>{faq.answer}</p>
                   </div>
                 ))}
               </div>
             </section>
+          </article>
 
-            {/* 전환: 5 VOICE CHECK → 코칭 리포트 → 예약. 예약 링크는 이 글에서 단 한 번, 글 끝에서만. */}
-            <section
-              className="mt-12 rounded-lg p-6 text-white sm:p-8"
-              style={{ background: "var(--color-navy)" }}
+          {/* 전환: 5 VOICE CHECK → 코칭 리포트 → 예약. 예약 링크는 이 글에서 단 한 번, 글 끝에서만. */}
+          <div className="vs-cta-dark" style={{ marginTop: 72 }}>
+            <p
+              style={{
+                margin: "0 0 10px",
+                fontSize: 13.5,
+                fontWeight: 700,
+                color: "#E5C98C",
+                letterSpacing: ".04em",
+              }}
             >
-              <p className="text-xs font-semibold tracking-[0.12em] text-[#bbd1e3]">
-                ONE-DAY · 1:1
-              </p>
-              <h2 className="mt-4 text-xl font-bold leading-snug sm:text-2xl">
-                {article.ctaHeading}
-              </h2>
-              <p className="mt-2 leading-relaxed text-[#d1e0eb]">
-                {article.ctaBody}
-              </p>
+              ONE-DAY · 1:1
+            </p>
+            <h2>{article.ctaHeading}</h2>
+            <p>{article.ctaBody}</p>
+            <div className="vs-cta-actions">
               <a
                 href={article.ctaHref}
-                className="btn-primary mt-5 !bg-white !text-[#20394f]"
+                className="vs-btn vs-btn-light vs-btn-cta"
               >
                 {article.ctaLabel} →
               </a>
-              {article.contactHref && article.contactLabel && (
-                <p className="mt-4 text-sm leading-relaxed">
-                  <a
-                    href={article.contactHref}
-                    className="text-[#bbd1e3] underline hover:text-white"
-                  >
-                    {article.contactLabel} →
-                  </a>
-                </p>
-              )}
-            </section>
-
-            {/* 저자 카드 */}
-            <section className="card mt-12 p-6">
-              <p className="eyebrow">쓴 사람</p>
-              <p className="mt-3 text-lg font-bold leading-snug">
-                {article.author}
+            </div>
+            {article.contactHref && article.contactLabel && (
+              <p style={{ marginTop: 16, fontSize: 14 }}>
+                <a
+                  href={article.contactHref}
+                  style={{
+                    color: "#B8CDE0",
+                    textDecoration: "underline",
+                  }}
+                >
+                  {article.contactLabel} →
+                </a>
               </p>
-              <p className="mt-1 text-sm leading-relaxed text-[color:var(--color-muted)]">
-                {article.authorRole}
-              </p>
-              <p className="mt-3 leading-relaxed">
-                소리를 먼저 확인하고 연습 방향을 정하는 보컬 코칭을 합니다. 1:1
-                수업과 원데이 클래스에서 5 VOICE CHECK로 지금 목소리를 확인하고,
-                수업 뒤에는 코칭 리포트로 연습 방향을 남깁니다.
-              </p>
-            </section>
-
-            {related.length > 0 && (
-              <section className="mt-12">
-                <h2 className="text-xl font-bold leading-snug">관련 글</h2>
-                <ul className="mt-4 space-y-3">
-                  {related.map((item) => (
-                    <li key={item.slug}>
-                      <Link
-                        href={`/guide/${item.slug}/`}
-                        className="font-semibold text-[color:var(--color-navy)] hover:underline"
-                      >
-                        {item.title} →
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </section>
             )}
-
-            <footer className="mt-12 border-t border-[color:var(--color-line)] pt-6 text-sm leading-relaxed text-[color:var(--color-muted)]">
-              <p>
-                작성자: {article.author} ({article.authorRole})
-              </p>
-              <p className="mt-1">
-                작성일 {article.datePublished} · 최종 수정일{" "}
-                {article.dateModified}
-              </p>
-              <p className="mt-1">{MEDICAL_DISCLAIMER}</p>
-              <p className="mt-4">
-                <Link href="/guide/" className="hover:underline">
-                  ← 코칭노트 목록으로 돌아가기
-                </Link>
-              </p>
-            </footer>
           </div>
-        </article>
+
+          {/* 저자 카드 */}
+          <div className="vs-author">
+            <div className="avatar" aria-hidden="true">
+              김
+            </div>
+            <div>
+              <div className="who">쓴 사람</div>
+              <h3>{article.author}</h3>
+              <div className="role">{article.authorRole}</div>
+              <p>
+                소리를 먼저 확인하고 연습 방향을 정하는 보컬 코칭을 합니다.
+                1:1 수업과 원데이 클래스에서 5 VOICE CHECK로 지금 목소리를
+                확인하고, 수업 뒤에는 코칭 리포트로 연습 방향을 남깁니다.
+              </p>
+            </div>
+          </div>
+
+          {related.length > 0 && (
+            <div className="vs-related">
+              <h2>관련 글</h2>
+              {related.map((item) => (
+                <Link
+                  key={item.slug}
+                  href={`/guide/${item.slug}/`}
+                  style={{ marginBottom: 12 }}
+                >
+                  <span>{item.title}</span>
+                  <span>→</span>
+                </Link>
+              ))}
+            </div>
+          )}
+
+          <footer
+            style={{
+              marginTop: 48,
+              borderTop: "1px solid var(--color-line)",
+              paddingTop: 24,
+              paddingBottom: 8,
+              fontSize: 14,
+              lineHeight: 1.7,
+              color: "var(--color-faint)",
+            }}
+          >
+            <p>
+              작성자: {article.author} ({article.authorRole})
+            </p>
+            <p style={{ marginTop: 4 }}>
+              작성일 {article.datePublished} · 최종 수정일{" "}
+              {article.dateModified}
+            </p>
+            <p style={{ marginTop: 4 }}>{MEDICAL_DISCLAIMER}</p>
+            <p style={{ marginTop: 16 }}>
+              <Link href="/guide/" className="hover:underline">
+                ← 코칭노트 목록으로 돌아가기
+              </Link>
+            </p>
+          </footer>
+        </div>
       </main>
       <Footer />
     </>
