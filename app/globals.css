@@ -4447,57 +4447,12 @@ section[aria-label="핵심 차별점"],
 }
 
 
-/* Desktop-only sticky left heading in Method. Static at 900px and below.
-   (Coach no longer uses this two-column section grid: the rebuilt Coach
-   component has no .section-intro, so the grid misplaced its three blocks
-   — the coach grid was squeezed into the narrow left column on desktop.) */
-@media (min-width: 901px) {
-  #method .content-shell {
-    display: grid;
-    grid-template-columns: minmax(16.5rem, 0.82fr) minmax(0, 1.18fr);
-    column-gap: 3.25rem;
-    align-items: start;
-  }
-  #method .section-intro {
-    position: sticky;
-    top: 5.25rem;
-    align-self: start;
-  }
-  #method .method-rail {
-    margin-top: 0;
-  }
-  #method .method-rail {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  #method .method-rail > li {
-    border-bottom: 1px solid #dce4eb;
-    border-right: 1px solid #dce4eb;
-  }
-  #method .method-rail > li:nth-child(2n) {
-    border-right: 0;
-  }
-  #method .method-rail > li:nth-child(n + 3) {
-    border-bottom: 0;
-  }
-}
-@media (max-width: 900px) {
-  #method .section-intro {
-    position: static;
-  }
-}
+/* Method is a stacked layout (.vs-sec-head on top, .vs-steps full-width row
+   below). Do NOT put #method .content-shell into a two-column grid: the
+   rebuilt Method component has no .section-intro / .method-rail, so the old
+   desktop two-column grid squeezed the 4 step cards into the narrow right
+   column and made them tall and narrow on desktop (same bug as Coach). */
 
-
-/* Remove the brass connector line across Method step numbers. Keep the grid. */
-#method .method-rail::before,
-.method-rail::before,
-.js-motion .method-rail::before,
-.js-motion .method-rail.is-inview::before {
-  content: none;
-  display: none;
-  background: none;
-  transform: none;
-  transition: none;
-}
 
 
 /* Calendar fills the booking panel edge to edge. */
@@ -5209,7 +5164,7 @@ li.dot-label {
 .vs-steps::before { content:""; position:absolute; top:47px; left:10%; right:10%; height:1px; background:var(--color-accent-line); opacity:.55; }
 .vs-step { background:#fff; border-radius:24px; box-shadow:var(--shadow-sm); padding:34px 26px 32px; position:relative; z-index:1; }
 .vs-step-no { font-size:14px; font-weight:800; letter-spacing:.14em; color:var(--color-accent); display:block; margin-bottom:44px; }
-.vs-step-en { font-size:13px; font-weight:800; letter-spacing:.16em; color:var(--color-faint); display:block; margin-bottom:8px; }
+.vs-step-en { font-size:13px; font-weight:800; letter-spacing:.16em; color:var(--color-faint); display:block; margin-bottom:8px; white-space:nowrap; }
 .vs-step h3 { margin:0 0 12px; font-size:20px; font-weight:700; color:var(--color-navy); line-height:1.4; word-break:keep-all; }
 .vs-step p { margin:0; font-size:15px; line-height:1.65; color:var(--color-muted); word-break:keep-all; }
 .vs-step::after { content:""; position:absolute; top:38px; right:26px; width:8px; height:8px; border-radius:50%; background:var(--color-sky-soft); }
