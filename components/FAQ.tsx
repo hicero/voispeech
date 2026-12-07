@@ -38,7 +38,7 @@ export default function FAQ() {
   return (
     <section id="faq" className="section-pad" style={{ background: "#F2F4F7" }}>
       <div className="content-shell">
-        <div className="vs-sec-head center" data-reveal>
+        <div className="vs-sec-head center" data-reveal="fade">
           <p className="vs-eyebrow">FAQ</p>
           <h2 className="vs-sec-title" style={{ marginTop: 14 }}>
             자주 묻는 질문

@@ -1,0 +1,365 @@
+/* ============================================================
+   VoiSpeech motion layer — Prompt Motion adaptations (preview)
+   7 motions, adapted into the site's own code (CSS/JS/SVG only).
+   No Prompt Motion videos are embedded. No copy/price changes.
+   Tokens: navy #20394F, bronze #7A5A2E, page #F4F6F9.
+   ============================================================ */
+
+/* ---- 6. Swiss motion language: one precise easing for the site ---- */
+:root {
+  --ease-swiss: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-swiss-soft: cubic-bezier(0.33, 1, 0.68, 1);
+  --dur-quick: 0.18s;
+  --dur-base: 0.35s;
+  --dur-slow: 0.7s;
+}
+
+.vs-btn,
+.vs-program,
+.vs-note-card,
+.vs-chip,
+.vs-hero-chips li,
+.vs-check-row,
+.hero-link,
+.vs-scroll-cue {
+  transition-timing-function: var(--ease-swiss);
+}
+
+/* ---- 4. Scroll-based sections: distinct enter directions ----
+   The existing [data-reveal] system (IntersectionObserver in layout.tsx)
+   already handles is-inview. These variants only change HOW each
+   section enters, so scrolling feels like distinct transitions. */
+@media (prefers-reduced-motion: no-preference) {
+  .js-motion [data-reveal="left"] {
+    transform: translateX(-1.5rem);
+  }
+  .js-motion [data-reveal="right"] {
+    transform: translateX(1.5rem);
+  }
+  .js-motion [data-reveal="scale"] {
+    transform: scale(0.96) translateY(0.4rem);
+  }
+  .js-motion [data-reveal="fade"] {
+    transform: none;
+  }
+}
+
+/* ---- 3. Kinetic typography: hero headline builds word by word ----
+   Uses the site's own headline copy. Words rise in sequence; the
+   accent word ("방향") draws a bronze underline as it lands. */
+@media (prefers-reduced-motion: no-preference) {
+  .vs-hero h1 .kw {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(0.35em);
+    animation: kw-rise 0.7s var(--ease-swiss) var(--kw-d, 0s) forwards;
+  }
+  .vs-hero h1 .kw-accent {
+    color: var(--color-accent);
+    background-image: linear-gradient(var(--color-accent), var(--color-accent));
+    background-repeat: no-repeat;
+    background-position: 0 96%;
+    background-size: 0% 3px;
+    animation:
+      kw-rise 0.7s var(--ease-swiss) var(--kw-d, 0s) forwards,
+      kw-underline 0.5s var(--ease-swiss) calc(var(--kw-d, 0s) + 0.45s) forwards;
+  }
+}
+
+@keyframes kw-rise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kw-underline {
+  to {
+    background-size: 100% 3px;
+  }
+}
+
+/* ---- 1. Oscilloscope: bronze waveform on the dark metrics strip ----
+   An SVG oscilloscope trace (bronze line on navy/dark) flowing behind
+   the hero metrics. Decorative only; metrics text stays on top. */
+.vs-metrics {
+  position: relative;
+  overflow: hidden;
+}
+
+.oscillo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.oscillo .oscillo-grid {
+  stroke: rgba(255, 255, 255, 0.07);
+  stroke-width: 1;
+}
+
+.oscillo .oscillo-trace {
+  fill: none;
+  stroke: #c4a36a;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px rgba(196, 163, 106, 0.55));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .oscillo .oscillo-trace {
+    stroke-dasharray: 420 1180;
+    animation: oscillo-flow 9s linear infinite;
+  }
+  .oscillo .oscillo-trace-ghost {
+    stroke-dasharray: 300 1300;
+    animation: oscillo-flow 13s linear infinite reverse;
+  }
+}
+
+@keyframes oscillo-flow {
+  to {
+    stroke-dashoffset: -1600;
+  }
+}
+
+.vs-metrics .content-shell {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- 2. Synced lyrics: featured review line, words light up in sequence ----
+   Real review text (허상윤, 마곡 당근 보컬모임). Elegant serif italic;
+   each word highlights in bronze in turn, then the line loops. */
+.lyrics-line {
+  max-width: 720px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.lyrics-line blockquote {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: clamp(1.35rem, 3.2vw, 1.9rem);
+  line-height: 1.7;
+  letter-spacing: -0.01em;
+  color: var(--color-navy);
+}
+
+.lyrics-line .lw {
+  color: var(--color-faint);
+  opacity: 0.6;
+  box-shadow: inset 0 -2px transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lyrics-line .lw {
+    animation: lw-glow 8s linear infinite;
+    animation-delay: calc(var(--i) * -0.9s);
+  }
+}
+
+@keyframes lw-glow {
+  0%,
+  5% {
+    color: var(--color-faint);
+    opacity: 0.6;
+    box-shadow: inset 0 -2px transparent;
+  }
+  7%,
+  15% {
+    color: var(--color-navy);
+    opacity: 1;
+    box-shadow: inset 0 -2px var(--color-accent);
+  }
+  18%,
+  100% {
+    color: var(--color-faint);
+    opacity: 0.6;
+    box-shadow: inset 0 -2px transparent;
+  }
+}
+
+.lyrics-line figcaption {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+/* ---- 5. Morphing UI states: lesson-player loader morphs
+   loading ring -> play -> check, one shape, navy/bronze only. ---- */
+.morph {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 14px;
+  background: var(--color-navy);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.morph .m-icon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+.morph .m-ring {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #fff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .morph {
+    animation: morph-shape 3.6s var(--ease-swiss) infinite;
+  }
+  .morph .m-icon-1 {
+    animation: morph-show-1 3.6s var(--ease-swiss) infinite;
+  }
+  .morph .m-icon-2 {
+    animation: morph-show-2 3.6s var(--ease-swiss) infinite;
+  }
+  .morph .m-icon-3 {
+    animation: morph-show-3 3.6s var(--ease-swiss) infinite;
+  }
+  .morph .m-ring {
+    animation: morph-spin 0.9s linear infinite;
+  }
+}
+
+@keyframes morph-shape {
+  0%,
+  30% {
+    border-radius: 50%;
+  }
+  36%,
+  60% {
+    border-radius: 26%;
+  }
+  66%,
+  100% {
+    border-radius: 50%;
+  }
+}
+
+@keyframes morph-show-1 {
+  0%,
+  28% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  33%,
+  100% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes morph-show-2 {
+  0%,
+  28% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  33%,
+  61% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  66%,
+  100% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes morph-show-3 {
+  0%,
+  61% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  66%,
+  94% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  99%,
+  100% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes morph-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---- 7. Hero parallax: layered depth on scroll (lightweight) ----
+   HeroParallax sets --hero-y (0..1) on .vs-hero as it scrolls away.
+   The check card drifts down a touch, the straw card drifts up — the
+   two hero layers move at different rates, giving depth. Calm, small. */
+@media (prefers-reduced-motion: no-preference) {
+  .vs-hero .vs-check-card-wrap {
+    transform: translateY(calc(var(--hero-y, 0) * 10px));
+    will-change: transform;
+  }
+  .vs-hero .vs-straw-card {
+    transform: translateY(calc(var(--hero-y, 0) * -14px));
+    will-change: transform;
+  }
+}
+
+/* ---- Reduced motion: everything still, everything visible ---- */
+@media (prefers-reduced-motion: reduce) {
+  .vs-hero h1 .kw,
+  .vs-hero h1 .kw-accent {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  .vs-hero h1 .kw-accent {
+    background-size: 100% 3px;
+  }
+  .lyrics-line .lw {
+    animation: none;
+    color: var(--color-navy);
+    opacity: 1;
+    box-shadow: none;
+  }
+  .morph,
+  .morph .m-icon,
+  .morph .m-ring {
+    animation: none;
+  }
+  .morph {
+    border-radius: 50%;
+  }
+  .morph .m-icon-1 {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .oscillo .oscillo-trace,
+  .oscillo .oscillo-trace-ghost {
+    animation: none;
+  }
+  .vs-hero .vs-check-card-wrap,
+  .vs-hero .vs-straw-card {
+    transform: none;
+  }
+}

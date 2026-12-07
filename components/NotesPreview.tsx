@@ -6,7 +6,7 @@ export default function NotesPreview() {
   return (
     <section id="notes" className="section-pad" style={{ background: "#fff" }}>
       <div className="content-shell">
-        <div className="vs-sec-head" data-reveal>
+        <div className="vs-sec-head" data-reveal="fade">
           <p className="vs-eyebrow">COACHING NOTES</p>
           <h2 className="vs-sec-title" style={{ marginTop: 14 }}>
             코칭노트
@@ -17,7 +17,7 @@ export default function NotesPreview() {
         </div>
         <div className="vs-note-grid">
           {preview.map((article, i) => (
-            <article className="vs-note-card" data-reveal key={article.slug}>
+            <article className="vs-note-card" data-reveal="left" key={article.slug}>
               <div className="vs-note-top">
                 <span className="vs-chip">
                   {(article.tags ?? ["코칭노트"])[0]}

@@ -55,7 +55,7 @@ export default function Programs() {
   return (
     <section id="programs" className="section-pad" style={{ background: "#fff" }}>
       <div className="content-shell">
-        <div className="vs-sec-head" data-reveal>
+        <div className="vs-sec-head" data-reveal="fade">
           <p className="vs-eyebrow">PROGRAMS</p>
           <h2 className="vs-sec-title" style={{ marginTop: 14 }}>
             One-Day, Private, Online.

@@ -1,4 +1,5 @@
 import Marquee from "./magicui/marquee";
+import LyricsLine from "./LyricsLine";
 import { REVIEWS } from "./testimonials";
 
 function Stars({ value, label }: { value: number; label: string }) {
@@ -55,10 +56,16 @@ export default function Testimonials() {
       aria-label="수강생 후기"
     >
       <div className="content-shell">
-        <div className="vs-sec-head center" data-reveal>
+        <div className="vs-sec-head center" data-reveal="fade">
           <h2 className="vs-sec-title">먼저 다녀간 분들의 이야기</h2>
           <p className="vs-sec-sub">당근에 남겨진 실제 수강생 후기입니다</p>
         </div>
+
+        <LyricsLine
+          words={["내가", "뭐가", "문제였는지", "정확히", "알게", "되었습니다", "감사해요!!"]}
+          author="허상윤"
+          source="마곡 당근 보컬모임"
+        />
 
         <div className="review-viewport">
           <Marquee pauseOnHover className="review-marquee" repeat={2}>

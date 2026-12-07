@@ -28,7 +28,7 @@ export default function BeforeAfter() {
   return (
     <section id="results" className="section-pad bg-surface">
       <div className="content-shell">
-        <div className="section-intro prose-col" data-reveal>
+        <div className="section-intro prose-col" data-reveal="left">
           <p className="eyebrow">BEFORE &amp; AFTER</p>
           <h2 className="line-rise">
             <span className="line-rise-item">
@@ -48,7 +48,7 @@ export default function BeforeAfter() {
 
         <div className="case-notes">
           {cases.map((item) => (
-            <article key={item.label} className="case-note" data-reveal>
+            <article key={item.label} className="case-note" data-reveal="scale">
               <header className="case-note-head">
                 <span className="case-note-label">{item.label}</span>
                 <h3>{item.title}</h3>

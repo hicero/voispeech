@@ -50,7 +50,7 @@ export default function Booking() {
   return (
     <section id="booking" className="section-pad booking-section">
       <div className="content-shell">
-        <div className="section-heading" data-reveal>
+        <div className="section-heading" data-reveal="fade">
           <div>
             <p className="eyebrow">BOOK YOUR LESSON</p>
             <h2 className="line-rise">

@@ -29,7 +29,7 @@ export default function Method() {
   return (
     <section id="method" className="section-pad" style={{ background: "#F9FAFB" }}>
       <div className="content-shell">
-        <div className="vs-sec-head" data-reveal>
+        <div className="vs-sec-head" data-reveal="fade">
           <p className="vs-eyebrow">METHOD</p>
           <h2 className="vs-sec-title" style={{ marginTop: 14 }}>
             살펴보고, 바꿔보고, 노래하기
@@ -40,7 +40,7 @@ export default function Method() {
           </p>
         </div>
 
-        <ol className="vs-steps" data-reveal>
+        <ol className="vs-steps" data-reveal="left">
           {steps.map((step) => (
             <li className="vs-step" key={step.num}>
               <span className="vs-step-no">STEP {step.num}</span>
