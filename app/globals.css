@@ -4447,23 +4447,23 @@ section[aria-label="핵심 차별점"],
 }
 
 
-/* Desktop-only sticky left headings in Method / Coach. Static at 900px and below. */
+/* Desktop-only sticky left heading in Method. Static at 900px and below.
+   (Coach no longer uses this two-column section grid: the rebuilt Coach
+   component has no .section-intro, so the grid misplaced its three blocks
+   — the coach grid was squeezed into the narrow left column on desktop.) */
 @media (min-width: 901px) {
-  #method .content-shell,
-  #coach .content-shell {
+  #method .content-shell {
     display: grid;
     grid-template-columns: minmax(16.5rem, 0.82fr) minmax(0, 1.18fr);
     column-gap: 3.25rem;
     align-items: start;
   }
-  #method .section-intro,
-  #coach .section-intro {
+  #method .section-intro {
     position: sticky;
     top: 5.25rem;
     align-self: start;
   }
-  #method .method-rail,
-  #coach .coach-grid {
+  #method .method-rail {
     margin-top: 0;
   }
   #method .method-rail {
@@ -4479,18 +4479,9 @@ section[aria-label="핵심 차별점"],
   #method .method-rail > li:nth-child(n + 3) {
     border-bottom: 0;
   }
-  #coach .coach-grid {
-    grid-template-columns: 1fr;
-  }
-}
-@media (min-width: 1200px) {
-  #coach .coach-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 @media (max-width: 900px) {
-  #method .section-intro,
-  #coach .section-intro {
+  #method .section-intro {
     position: static;
   }
 }
@@ -5255,8 +5246,9 @@ li.dot-label {
 
 /* --- coach (w3) --- */
 .vs-coach-grid { display:grid; grid-template-columns:400px 1fr; gap:64px; align-items:center; }
+.vs-coach-grid > * { min-width:0; }
 .vs-coach-visual { background:var(--color-navy); border-radius:24px; box-shadow:var(--shadow-card); padding:44px 40px; color:#fff; position:relative; overflow:hidden; }
-.vs-cv-photo { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; object-position:center 18%; border-radius:16px; margin-bottom:28px; position:relative; z-index:1; }
+.vs-cv-photo { display:block; width:100%; aspect-ratio:4/5; object-fit:cover; object-position:center 18%; border-radius:16px; margin-bottom:28px; position:relative; z-index:1; }
 .vs-coach-visual::after { content:""; position:absolute; right:-70px; bottom:-70px; width:230px; height:230px; border-radius:50%; border:44px solid rgba(184,205,224,.16); }
 .vs-cv-label { font-size:14px; font-weight:600; color:var(--color-sky); letter-spacing:.02em; }
 .vs-cv-name { margin-top:10px; font-size:52px; font-weight:800; line-height:1.15; letter-spacing:-.02em; }
