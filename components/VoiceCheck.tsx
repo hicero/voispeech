@@ -52,7 +52,7 @@ export default function VoiceCheck() {
             </p>
           </div>
 
-          <ol className="voice-rows" data-reveal="right">
+          <ol className="voice-rows" data-reveal="fade">
             {areas.map((a) => (
               <li key={a.num}>
                 <span className="voice-number">{a.num}</span>

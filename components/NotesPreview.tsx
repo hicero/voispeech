@@ -17,7 +17,7 @@ export default function NotesPreview() {
         </div>
         <div className="vs-note-grid">
           {preview.map((article, i) => (
-            <article className="vs-note-card" data-reveal="left" key={article.slug}>
+            <article className="vs-note-card" data-reveal="fade" key={article.slug}>
               <div className="vs-note-top">
                 <span className="vs-chip">
                   {(article.tags ?? ["코칭노트"])[0]}

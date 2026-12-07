@@ -40,7 +40,7 @@ export default function Method() {
           </p>
         </div>
 
-        <ol className="vs-steps" data-reveal="left">
+        <ol className="vs-steps" data-reveal="fade">
           {steps.map((step) => (
             <li className="vs-step" key={step.num}>
               <span className="vs-step-no">STEP {step.num}</span>

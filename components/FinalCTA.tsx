@@ -1,6 +1,6 @@
 export default function FinalCTA() {
   return (
-    <section className="section-pad vs-final-cta" aria-label="수업 예약 안내" data-reveal="scale">
+    <section className="section-pad vs-final-cta" aria-label="수업 예약 안내" data-reveal="fade">
       <div className="content-shell">
         <h2 className="cta-title">
           내 목소리, 한 번은
