@@ -2,8 +2,9 @@
    VoiSpeech motion layer — Prompt Motion adaptations (preview)
    3 motions kept (Swiss easing, unified scroll reveal, morphing
    loader), adapted into the site's own code (CSS/JS/SVG only).
-   Removed: oscilloscope flow, synced-lyrics highlight loop,
-   kinetic hero headline, hero parallax.
+   Removed: hero background line motion (fully removed — component
+   and CSS), synced-lyrics highlight loop, kinetic hero headline,
+   hero parallax.
    No Prompt Motion videos are embedded. No copy/price changes.
    Tokens: navy #20394F, bronze #7A5A2E, page #F4F6F9.
    ============================================================ */
@@ -36,42 +37,6 @@
 /* ---- 3. Hero headline: calm, no word-by-word animation ----
    The headline renders as plain text (copy unchanged). */
 
-/* ---- 1. Oscilloscope: STATIC bronze waveform line on the dark metrics strip ----
-   An SVG oscilloscope trace (bronze line on navy/dark) behind
-   the hero metrics. Static — no flowing animation. Decorative
-   only; metrics text stays on top. */
-.vs-metrics {
-  position: relative;
-  overflow: hidden;
-}
-
-.oscillo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  opacity: 0.55;
-}
-
-.oscillo .oscillo-grid {
-  stroke: rgba(255, 255, 255, 0.07);
-  stroke-width: 1;
-}
-
-.oscillo .oscillo-trace {
-  fill: none;
-  stroke: #c4a36a;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  filter: drop-shadow(0 0 6px rgba(196, 163, 106, 0.55));
-}
-
-.vs-metrics .content-shell {
-  position: relative;
-  z-index: 1;
-}
 
 /* ---- 2. Featured review line: static serif-italic quote ----
    Real review text (허상윤, 마곡 당근 보컬모임). Elegant serif italic,
