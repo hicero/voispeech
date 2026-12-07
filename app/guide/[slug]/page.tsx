@@ -108,6 +108,15 @@ export default async function GuideArticlePage({
             <Link href="/guide/" className="vs-back-link">
               ← 코칭노트 목록
             </Link>
+            {/* 히어로 썸네일: 토스피드 상세처럼 글 맨 위에 큰 그림 (목록과 같은 이미지) */}
+            <figure style={{ margin: "6px 0 0" }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={`/guide-thumbnails/${article.slug}.webp`}
+                alt={article.title}
+                className="aspect-[16/10] w-full rounded-2xl object-cover"
+              />
+            </figure>
             <h1>{article.title}</h1>
             <p className="lead">{article.description}</p>
             <div className="vs-meta">
