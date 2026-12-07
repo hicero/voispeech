@@ -93,7 +93,7 @@ export default async function GuideArticlePage({
   return (
     <>
       <Header />
-      <main id="main-content" className="pt-14 md:pt-[3.75rem]">
+      <main id="main-content" className="overflow-x-clip pt-14 md:pt-[3.75rem]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
@@ -108,13 +108,15 @@ export default async function GuideArticlePage({
             <Link href="/guide/" className="vs-back-link">
               ← 코칭노트 목록
             </Link>
-            {/* 히어로 썸네일: 토스피드 상세처럼 글 맨 위에 큰 그림 (목록과 같은 이미지) */}
-            <figure style={{ margin: "6px 0 0" }}>
+            {/* 히어로 썸네일: 토스피드 상세처럼 화면 끝까지 꽉 차게 (full-bleed, 모서리 없음).
+                본문 폭(760px) 밖으로 빼는 방식: width 100vw + 좌우 마진 calc(50% - 50vw).
+                100vw는 스크롤바 폭만큼 넘칠 수 있어 main에 overflow-x-clip을 둠. */}
+            <figure style={{ margin: "6px calc(50% - 50vw) 0", width: "100vw" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={`/guide-thumbnails/${article.slug}.webp`}
                 alt={article.title}
-                className="aspect-[16/10] w-full rounded-2xl object-cover"
+                className="aspect-[16/10] w-full object-cover md:aspect-auto md:h-[480px]"
               />
             </figure>
             <h1>{article.title}</h1>
