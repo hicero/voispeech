@@ -64,6 +64,8 @@ export interface Article {
   relatedSlugs: string[];
   /** 목록·상세에 보여줄 키워드 태그 (2~3개). */
   tags?: string[];
+  /** 형광펜: 본문에서 토스처럼 연한 민트색으로 칠할 핵심 문장 (1~3개, 본문에 이미 있는 문장만). */
+  highlights?: string[];
   /** 본론 중간에 넣는 그림. afterSection번 본론 뒤에 표시한다. */
   figures?: ArticleFigure[];
 }
@@ -163,6 +165,10 @@ export const articles: Article[] = [
     ctaLabel: "원데이 클래스 예약하기",
     relatedSlugs: [],
     tags: ["마곡 보컬레슨", "레슨 고르기", "1:1 코칭"],
+    highlights: [
+      "체험 수업이나 상담에서 노래를 한 소절만 듣고도, 소리가 새는 쪽인지 조이는 쪽인지 가르는지 본다.",
+      "이 다섯 가지를 확인한 뒤에 가격을 비교해도 늦지 않다.",
+    ],
   },
   {
     slug: "straw-phonation-diameter",
@@ -264,6 +270,11 @@ export const articles: Article[] = [
     ctaLabel: "원데이 클래스 예약하기",
     relatedSlugs: ["magok-vocal-lesson"],
     tags: ["빨대 발성", "SOVT", "빨대 굵기"],
+    highlights: [
+      "빨대를 물면 출구가 좁아져 공기가 느려지고, 느려진 공기가 성대 쪽으로 압력을 돌려줍니다.",
+      "다만 빨대가 성대를 대신 붙여주는 건 아닙니다.",
+      "3mm는 흔한 출발점이지만, 꼭 3mm부터 시작해야 하는 건 아닙니다.",
+    ],
     figures: [
       {
         src: ARTICLE_FIGURES["sovt-diagram"],
@@ -355,6 +366,11 @@ export const articles: Article[] = [
   ctaLabel: "원데이 클래스 예약하기",
   relatedSlugs: ["magok-vocal-lesson", "straw-phonation-diameter"],
   tags: ["빨대 발성", "물속 빨대", "SOVT"],
+  highlights: [
+    "공기 빨대와 물속 빨대는 둘 다 좋지만 하는 일이 다릅니다.",
+    "그래서 목이 조이고 소리가 막히는 쪽이라면, 물속부터가 아니라 공기 중부터 시작하는 게 맞습니다.",
+    "물속 빨대는 진동 진폭을 줄이고 호흡 조절을 돕습니다.",
+  ],
   figures: [
     {
       src: ARTICLE_FIGURES["straw-pressure-waveform"],
@@ -450,6 +466,10 @@ export const articles: Article[] = [
     contactLabel: "카카오채널 보이스피치에서 문의하기",
     relatedSlugs: ["straw-phonation-diameter", "straw-air-vs-water"],
     tags: ["빨대 발성", "SOVT", "성대 충돌"],
+    highlights: [
+      "큰 소리로 불어도 좁은 빨대(2.5mm)는 성대를 큰 소리 모음보다 덜 때립니다.",
+      "그래서 세게 불 때는 좁은 빨대(2.5~3mm)로, 공기 중에서, 짧게 하는 게 안전합니다.",
+    ],
     figures: [
       {
         src: ARTICLE_FIGURES["loud-sovt-boxplots"],
@@ -538,6 +558,10 @@ export const articles: Article[] = [
     contactLabel: "카카오채널 보이스피치에서 문의하기",
     relatedSlugs: ["straw-phonation-diameter", "straw-air-vs-water"],
     tags: ["비브라토", "발성 경제성", "목 근육"],
+    highlights: [
+      "비브라토는 목 주변 근육을 더 쓰게 하고 소리를 더 크게 만들지만, 성대 접촉과 경제성을 나쁘게 하지는 않았습니다.",
+      "비브라토는 균형이 깨졌다는 신호가 아니라, 잘 조율된 소리에 자연히 따라오는 것일 수 있습니다.",
+    ],
     figures: [
       {
         src: ARTICLE_FIGURES["vibrato-spl-cq-qocr"],
@@ -626,6 +650,11 @@ export const articles: Article[] = [
     contactLabel: "카카오채널 보이스피치에서 문의하기",
     relatedSlugs: ["straw-phonation-diameter", "straw-air-vs-water"],
     tags: ["트웽", "링", "성도 좁힘"],
+    highlights: [
+      "트웽 때 위쪽이 좁아진다는 건 확인된 것입니다.",
+      "그래서 '앞뒤로 좁혀야 트웽'이라는 단정은 이 연구와 맞지 않습니다.",
+      "좁히는 방향을 정해놓고 억지로 맞추기보다, 소리가 모이는 느낌을 먼저 찾는 게 맞습니다.",
+    ],
     figures: [
       {
         src: ARTICLE_FIGURES["twang-mri-levels"],
@@ -718,6 +747,11 @@ export const articles: Article[] = [
     ctaLabel: "원데이 클래스 예약하기",
     relatedSlugs: ["straw-phonation-diameter", "straw-air-vs-water", "falsetto-to-chest-narrowing"],
     tags: ["고음", "목 조임", "성대 강성"],
+    highlights: [
+      "높은 음은 성대를 당기는 근육이 성대를 길게 늘릴 때 납니다.",
+      "그런데 이미 늘어난 상태에서 안쪽 근육을 세게 쓰면 늘어난 것이 되돌아가 음이 떨어집니다.",
+      "두 쪽 모두 '세게'가 답이 아닙니다.",
+    ],
   },
   {
     slug: "mix-voice-yodel",
@@ -800,6 +834,11 @@ export const articles: Article[] = [
     ctaLabel: "원데이 클래스 예약하기",
     relatedSlugs: ["falsetto-to-chest-narrowing", "straw-phonation-diameter"],
     tags: ["믹스보이스", "요들", "레지스터"],
+    highlights: [
+      "요들은 그 지점을 뛰어넘는 것이고, 믹스는 그 지점에 머무르려는 것입니다.",
+      "그래서 세게 불면 갑자기 가성으로 넘어가거나, 반대로 떨어지기도 합니다.",
+      "그래서 믹스는 '버티는' 연습입니다.",
+    ],
   },
   {
     slug: "falsetto-to-chest-narrowing",
@@ -897,6 +936,11 @@ export const articles: Article[] = [
     ctaLabel: "원데이 클래스 예약하기",
     relatedSlugs: ["magok-vocal-lesson", "straw-phonation-diameter", "mix-voice-yodel"],
     tags: ["가성", "진성", "버징"],
+    highlights: [
+      "가성을 진성으로 바꾸려면 위쪽을 좁혀 배음을 모아야 합니다.",
+      "버징은 두 가지가 맞아야 생깁니다.",
+      "붙지 않으면 만들 배음이 없고, 좁히지 않으면 배음이 흩어집니다.",
+    ],
   },
   {
     slug: "not-enough-breath-two-causes",
@@ -980,6 +1024,11 @@ export const articles: Article[] = [
     ctaLabel: "원데이 클래스 예약하기",
     relatedSlugs: ["straw-phonation-diameter", "high-note-blocked-two-causes"],
     tags: ["호흡", "숨 부족", "발성 시작 압력"],
+    highlights: [
+      "숨을 더 들이마시는 게 답이 아닐 수 있습니다.",
+      "성대가 뻣뻣하면 더 큰 압력이 필요하고, 너무 물렁하면 압력이 새서 소리가 안 모입니다.",
+      "시작이 답입니다.",
+    ],
   },];
 
 export function getArticle(slug: string): Article | undefined {
