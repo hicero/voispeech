@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Header from "@/components/Header";
+import GuideDetailBar from "@/components/GuideDetailBar";
 import Footer from "@/components/Footer";
 import {
   SITE_URL,
@@ -12,10 +13,16 @@ import {
   getRelated,
 } from "../../../lib/articles";
 
-// 홈페이지 글 상세 페이지 틀 (/guide/[slug]/) — w5 디자인.
-// 구조(전략 5-1): 표지·목차·결론 인용구·번호 매긴 본론·연습·FAQ·저자 카드·CTA + Article/FAQPage 구조화 데이터.
-// 예약 링크는 글 데이터의 CTA에 단 한 번만 나온다. 이 템플릿은 별도의 예약 링크를 추가하지 않는다.
-// 가격은 표시하지 않는다 (CTA에 가격 박스 없음).
+// 홈페이지 글 상세 페이지 (/guide/[slug]/) — 토스피드 글 상세와 같은 배치.
+// 토스 글(https://toss.im/tossfeed/article/fandustry-06) 모바일·데스크톱 직접 관찰 기준.
+// 모바일: 히어로 맨 위부터(16:10, 화면 높이 약 1/4~1/3), 제목은 히어로 아래 가운데 정렬,
+//   메타는 아이콘과 함께 가운데 세 줄로 쌓고, 본문은 좌우 여백 약 6%.
+// 데스크톱: 히어로 높이 92vh, 제목은 히어로 하단부에 겹쳐 흰색 굵은 글씨 가운데 정렬(약 50px),
+//   메타는 제목 아래 한 줄 가운데 정렬, 본문은 가운데 칼럼 680px.
+// 상단 바는 토스식: 처음엔 히어로 위 투명 바, 스크롤하면 흰색 불투명 + 읽기 진행줄.
+// 토스와 다른 점: 히어로가 밝은 납작 일러스트라 흰 제목이 읽히게 하단 스크림을 깔고,
+// 상단 바 글씨는 흰색이 아니라 네이비로 한다. 좋아요·댓글·공유·목차는 기능이 없어 만들지 않는다.
+// 글 제목·요약·본문 문구는 바꾸지 않는다. 형광펜은 본문에 이미 있는 핵심 문장에만 칠한다.
 
 export function generateStaticParams() {
   return articles.map((article) => ({ slug: article.slug }));
@@ -45,6 +52,41 @@ export async function generateMetadata({
   };
 }
 
+/** 본문 속 형광펜 문장을 <mark class="vs-hl">로 감싼다. 문장은 새로 만들지 않고
+    lib/articles.ts의 highlights(본문에 이미 있는 문장)만 쓴다. */
+function renderWithHighlights(
+  text: string,
+  highlights: string[],
+): ReactNode {
+  if (highlights.length === 0) return text;
+  const parts: ReactNode[] = [];
+  let rest = text;
+  let key = 0;
+  while (rest.length > 0) {
+    let bestIdx = -1;
+    let bestHl = "";
+    for (const hl of highlights) {
+      const idx = rest.indexOf(hl);
+      if (idx !== -1 && (bestIdx === -1 || idx < bestIdx)) {
+        bestIdx = idx;
+        bestHl = hl;
+      }
+    }
+    if (bestIdx === -1) {
+      parts.push(rest);
+      break;
+    }
+    if (bestIdx > 0) parts.push(rest.slice(0, bestIdx));
+    parts.push(
+      <mark key={key++} className="vs-hl">
+        {bestHl}
+      </mark>,
+    );
+    rest = rest.slice(bestIdx + bestHl.length);
+  }
+  return parts;
+}
+
 export default async function GuideArticlePage({
   params,
 }: {
@@ -56,6 +98,8 @@ export default async function GuideArticlePage({
   const related = getRelated(article);
   const url = `${SITE_URL}/guide/${article.slug}/`;
   const minutes = articleReadingMinutes(article);
+  const highlights = article.highlights ?? [];
+  const dateDots = article.datePublished.replaceAll("-", ".");
 
   // Article 구조화 데이터 (전략 5-3)
   const articleJsonLd = {
@@ -92,8 +136,11 @@ export default async function GuideArticlePage({
 
   return (
     <>
-      <Header />
-      <main id="main-content" className="overflow-x-clip pt-14 md:pt-[3.75rem]">
+      <GuideDetailBar />
+      <main
+        id="main-content"
+        className="guide-tps guide-detail overflow-x-clip"
+      >
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
@@ -103,33 +150,80 @@ export default async function GuideArticlePage({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
         />
 
-        <div className="content-shell" style={{ maxWidth: "760px" }}>
-          <div className="vs-article-head">
-            <Link href="/guide/" className="vs-back-link">
-              ← 코칭노트 목록
-            </Link>
-            {/* 히어로 썸네일: 토스피드 상세처럼 화면 끝까지 꽉 차게 (full-bleed, 모서리 없음).
-                본문 폭(760px) 밖으로 빼는 방식: width 100vw + 좌우 마진 calc(50% - 50vw).
-                100vw는 스크롤바 폭만큼 넘칠 수 있어 main에 overflow-x-clip을 둠. */}
-            <figure style={{ margin: "6px calc(50% - 50vw) 0", width: "100vw" }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={`/guide-thumbnails/${article.slug}.webp`}
-                alt={article.title}
-                className="aspect-[16/10] w-full object-cover md:aspect-auto md:h-[480px]"
-              />
-            </figure>
+        {/* 히어로: 화면 맨 위부터 좌우 끝까지. 제목+메타는 모바일은 아래, 데스크톱은 하단부에 겹침. */}
+        <div className="gd-hero" id="gd-hero">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`/guide-thumbnails/${article.slug}.webp`}
+            alt={article.title}
+            className="gd-hero-img"
+          />
+          <div className="gd-hero-scrim" aria-hidden="true" />
+          <div className="gd-hero-head">
             <h1>{article.title}</h1>
-            <p className="lead">{article.description}</p>
-            <div className="vs-meta">
-              <span>{article.datePublished}</span>
-              <span>·</span>
-              <span>약 {minutes}분 읽기</span>
-              <span>·</span>
-              <span>
-                {article.author} ({article.authorRole})
+            <div className="gd-meta">
+              <span className="gd-meta-item">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+                {dateDots}
+              </span>
+              <span className="gd-sep" aria-hidden="true">
+                ·
+              </span>
+              <span className="gd-meta-item">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+                </svg>
+                <Link href="/#coach">{article.author}</Link>
+              </span>
+              <span className="gd-sep" aria-hidden="true">
+                ·
+              </span>
+              <span className="gd-meta-item">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 22h14" />
+                  <path d="M5 2h14" />
+                  <path d="M17 22v-4.2a2 2 0 0 0-.6-1.4L12 12l-4.4 4.4A2 2 0 0 0 7 17.8V22" />
+                  <path d="M7 2v4.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4A2 2 0 0 0 17 6.2V2" />
+                </svg>
+                <span className="gd-meta-min-mobile">
+                  약 {minutes}분 읽기
+                </span>
+                <span className="gd-meta-min-desktop">약 {minutes}분</span>
               </span>
             </div>
+          </div>
+        </div>
+
+        <div className="content-shell gd-body" style={{ maxWidth: "680px" }}>
+          <div className="vs-article-head" style={{ paddingTop: 8 }}>
+            <p className="lead">{article.description}</p>
             {(article.tags ?? []).length > 0 && (
               <div className="vs-tags">
                 {article.tags!.map((tag) => (
@@ -142,7 +236,7 @@ export default async function GuideArticlePage({
             {/* 한 줄 결론: 첫 화면에서 결론을 먼저 준다 (전략 5-1) */}
             <div className="vs-conclusion">
               <p className="label">결론 먼저</p>
-              <p>{article.conclusion}</p>
+              <p>{renderWithHighlights(article.conclusion, highlights)}</p>
             </div>
           </div>
 
@@ -178,7 +272,7 @@ export default async function GuideArticlePage({
                 <span className="num">{String(i + 1).padStart(2, "0")}</span>
                 <h2>{section.heading}</h2>
                 {section.paragraphs.map((paragraph, j) => (
-                  <p key={j}>{paragraph}</p>
+                  <p key={j}>{renderWithHighlights(paragraph, highlights)}</p>
                 ))}
                 {(article.figures ?? [])
                   .filter((figure) => figure.afterSection === i)
@@ -316,11 +410,6 @@ export default async function GuideArticlePage({
               {article.dateModified}
             </p>
             <p style={{ marginTop: 4 }}>{MEDICAL_DISCLAIMER}</p>
-            <p style={{ marginTop: 16 }}>
-              <Link href="/guide/" className="hover:underline">
-                ← 코칭노트 목록으로 돌아가기
-              </Link>
-            </p>
           </footer>
         </div>
       </main>

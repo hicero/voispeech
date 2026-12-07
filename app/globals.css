@@ -1,3 +1,5 @@
+@import url("https://static.toss.im/tps/main.css");
+@import url("https://static.toss.im/tps/others.css");
 @import "tailwindcss";
 @import "video.js/dist/video-js.css";
 
@@ -5339,3 +5341,87 @@ li.dot-label {
 .vs-related { margin-top:56px; }
 .vs-related h2 { margin:0 0 18px; color:var(--color-navy); font-size:24px; font-weight:800; }
 .vs-related a { display:flex; justify-content:space-between; align-items:center; gap:16px; background:#fff; border-radius:20px; box-shadow:var(--shadow-card); padding:24px 28px; font-weight:700; color:var(--color-navy); font-size:17px; min-height:44px; }
+
+/* ——— 코칭노트 토스피드 상세 (2026-12-08): 토스 글 상세와 같은 배치 ——— */
+/* 토스 글(https://toss.im/tossfeed/article/fandustry-06) 모바일·데스크톱 직접 관찰 기준.
+   토스와 다른 점: ① 우리 히어로는 밝은 납작 일러스트라 데스크톱 흰 제목이 읽히게 하단 스크림을 깜
+   ② 상단 바 글씨는 흰색이 아니라 네이비(밝은 일러스트 위에서 흰 글씨는 안 보임)
+   ③ 좋아요·댓글·공유·목차는 우리에게 기능이 없어 만들지 않음 */
+
+/* 토스 폰트: 코칭노트 섹션(목록 + 상세)에만 적용. 홈페이지 전체는 Pretendard 그대로. */
+.guide-tps {
+  font-family: "Toss Product Sans", "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+}
+
+/* 형광펜: 토스처럼 연한 민트색 직사각형 배경. 줄이 넘어가면 줄마다 별도 박스로 나뉨. */
+.vs-hl {
+  background-color: #c6efda;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0;
+  color: inherit;
+}
+
+/* 상세 히어로: 화면 맨 위부터, 좌우 끝까지, 직각 모서리 */
+.gd-hero { position: relative; width: 100%; }
+.gd-hero-img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+@media (min-width: 768px) {
+  .gd-hero-img { aspect-ratio: auto; height: 92vh; }
+}
+/* 히어로 하단 스크림: 데스크톱에서만, 흰 제목 가독성용 (토스와 다른 점) */
+.gd-hero-scrim { display: none; }
+@media (min-width: 768px) {
+  .gd-hero-scrim {
+    display: block; position: absolute; inset-inline: 0; bottom: 0; height: 58%;
+    background: linear-gradient(to top, rgba(8, 24, 38, 0.78) 0%, rgba(8, 24, 38, 0.38) 55%, rgba(8, 24, 38, 0) 100%);
+    pointer-events: none;
+  }
+}
+/* 제목+메타: 모바일은 히어로 아래 가운데 정렬(네이비 글씨),
+   데스크톱은 히어로 하단부에 겹쳐 흰 글씨 가운데 정렬 */
+.gd-hero-head { padding: 30px 6% 28px; text-align: center; }
+.gd-hero-head h1 {
+  margin: 0 0 16px; color: var(--color-navy);
+  font-size: clamp(1.75rem, 7vw, 2.5rem); font-weight: 800; line-height: 1.3; letter-spacing: -0.025em;
+  overflow-wrap: break-word;
+}
+.gd-meta { display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 14.5px; color: var(--color-faint); }
+.gd-meta .gd-meta-item { display: inline-flex; align-items: center; gap: 6px; }
+.gd-meta .gd-meta-item svg { width: 15px; height: 15px; flex: none; }
+.gd-meta .gd-sep { display: none; }
+.gd-meta .gd-meta-min-desktop { display: none; }
+@media (min-width: 768px) {
+  .gd-meta .gd-meta-min-mobile { display: none; }
+  .gd-meta .gd-meta-min-desktop { display: inline; }
+}
+.gd-meta a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+@media (min-width: 768px) {
+  .gd-hero-head { position: absolute; inset-inline: 0; bottom: 0; padding: 0 24px 56px; }
+  .gd-hero-head h1 { color: #fff; font-size: clamp(2.25rem, 4.2vw, 3.125rem); margin-bottom: 18px; }
+  .gd-meta { flex-direction: row; justify-content: center; gap: 10px; color: rgba(255, 255, 255, 0.92); }
+  .gd-meta .gd-meta-item svg { display: none; }
+  .gd-meta .gd-sep { display: inline; color: rgba(255, 255, 255, 0.6); }
+}
+/* 본문 칼럼: 모바일 좌우 여백 약 6%, 데스크톱 680px */
+.gd-body { padding-inline: 6%; }
+@media (min-width: 768px) {
+  .gd-body { padding-inline: 2rem; }
+}
+/* 상세 상단 바: 처음엔 히어로 위에 겹친 투명 바, 스크롤하면 흰색 불투명 + 읽기 진행줄 */
+.gd-bar { position: fixed; inset-inline: 0; top: 0; z-index: 50; }
+.gd-bar-inner { display: flex; align-items: center; gap: 20px; height: 60px; max-width: 1120px; margin-inline: auto; padding-inline: 20px; }
+.gd-bar.is-scrolled { background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(10px); box-shadow: var(--shadow-sm); }
+.gd-bar-nav { display: none; align-items: center; gap: 4px; margin-left: auto; }
+@media (min-width: 1024px) {
+  .gd-bar-nav { display: flex; }
+}
+.gd-bar-link { padding: 8px 10px; font-size: 15px; font-weight: 600; color: var(--color-navy); white-space: nowrap; border-radius: 8px; }
+.gd-bar-link:hover { background: rgba(32, 57, 79, 0.06); }
+.gd-bar-cta { flex: none; }
+.gd-bar-menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: auto; color: var(--color-navy); border-radius: 10px; }
+@media (min-width: 1024px) {
+  .gd-bar-menu-btn { display: none; }
+}
+.gd-bar-mobile-nav { background: rgba(255, 255, 255, 0.97); box-shadow: var(--shadow-sm); }
+.gd-bar-mobile-nav a { display: block; padding: 13px 20px; font-size: 15.5px; font-weight: 600; color: var(--color-navy); }
+.gd-bar-progress { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--color-navy); transition: width 0.1s linear; }
