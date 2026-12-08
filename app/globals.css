@@ -5436,21 +5436,23 @@ li.dot-label {
    햄버거 메뉴 안으로 옮기지 않고 상단바에 그대로 둔다. */
 .gd-bar-cta-short { display: none; }
 @media (max-width: 1023px) {
-  .gd-bar-search-btn { margin-left: auto; }
-  /* 모바일에서 로고+검색+예약+햄버거가 390px 안에 들어가게 여백을 좁힌다 */
-  .gd-bar-inner { gap: 8px; padding-inline: 16px; }
+  /* 모바일 오른쪽 묶음 순서: 예약 → 검색 → 햄버거, 틈 없이 붙인다.
+     DOM 순서는 그대로 두고 order만 바꾼다 (데스크톱 순서는 그대로 유지). */
+  .gd-bar-inner { gap: 0; padding-inline: 16px; }
+  .gd-bar-cta { order: 1; margin-left: auto; min-height: 0; padding: 8px 13px; font-size: 13.5px; }
+  .gd-bar-search-btn { order: 2; margin-left: 0; width: 40px; height: 40px; }
+  .gd-bar-menu-btn { order: 3; margin-left: 0; width: 40px; height: 40px; }
   /* 로고는 절대 찌그러지지 않게 고정(줄바꿈 금지). 안 그러면 좁은 화면에서
      VoiSpeech 글씨가 'VoiSpee'/'ch' 두 줄로 꺾인다. */
   .gd-bar .site-logo-link { flex: none; }
-  .gd-bar-cta { min-height: 0; padding: 8px 13px; font-size: 13.5px; }
   .gd-bar-cta-full { display: none; }
   .gd-bar-cta-short { display: inline; }
 }
 @media (max-width: 480px) {
   /* 아주 좁은 화면에서는 로고의 한글 부기만 숨긴다 */
   .gd-bar .site-logo-ko { display: none; }
-  /* 360px에서도 4개가 한 줄에 들어가게 간격·여백을 더 좁힌다 */
-  .gd-bar-inner { gap: 6px; padding-inline: 12px; }
+  /* 360px에서도 4개가 한 줄에 들어가게 여백을 더 좁힌다 */
+  .gd-bar-inner { gap: 0; padding-inline: 12px; }
 }
 /* 모바일 메뉴: 항상 렌더링하고 grid-template-rows transition으로 부드럽게 펼친다 (약 250ms).
    조건부 렌더링이면 transition이 안 돼 뚝 끊긴다. */
