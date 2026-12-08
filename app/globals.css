@@ -825,6 +825,7 @@ section[aria-label="핵심 차별점"] {
   font-weight: 650;
   letter-spacing: -0.03em;
   line-height: 1.05;
+  white-space: nowrap;
   color: var(--color-navy);
 }
 .site-logo-ko {
@@ -5431,14 +5432,25 @@ li.dot-label {
    데스크톱에서는 메뉴 뒤에 붙는다. */
 .gd-bar-search-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; flex: none; color: var(--color-navy); border-radius: 10px; }
 .gd-bar-search-btn:hover { background: rgba(32, 57, 79, 0.06); }
+/* 예약 버튼: 데스크톱은 '원데이 예약' 그대로, 모바일은 '예약' 2글자로 축소.
+   햄버거 메뉴 안으로 옮기지 않고 상단바에 그대로 둔다. */
+.gd-bar-cta-short { display: none; }
 @media (max-width: 1023px) {
   .gd-bar-search-btn { margin-left: auto; }
   /* 모바일에서 로고+검색+예약+햄버거가 390px 안에 들어가게 여백을 좁힌다 */
   .gd-bar-inner { gap: 8px; padding-inline: 16px; }
+  /* 로고는 절대 찌그러지지 않게 고정(줄바꿈 금지). 안 그러면 좁은 화면에서
+     VoiSpeech 글씨가 'VoiSpee'/'ch' 두 줄로 꺾인다. */
+  .gd-bar .site-logo-link { flex: none; }
+  .gd-bar-cta { min-height: 0; padding: 8px 13px; font-size: 13.5px; }
+  .gd-bar-cta-full { display: none; }
+  .gd-bar-cta-short { display: inline; }
 }
 @media (max-width: 480px) {
   /* 아주 좁은 화면에서는 로고의 한글 부기만 숨긴다 */
   .gd-bar .site-logo-ko { display: none; }
+  /* 360px에서도 4개가 한 줄에 들어가게 간격·여백을 더 좁힌다 */
+  .gd-bar-inner { gap: 6px; padding-inline: 12px; }
 }
 /* 모바일 메뉴: 항상 렌더링하고 grid-template-rows transition으로 부드럽게 펼친다 (약 250ms).
    조건부 렌더링이면 transition이 안 돼 뚝 끊긴다. */
@@ -5450,6 +5462,34 @@ li.dot-label {
 .gd-bar-mobile-cats-list { display: flex; flex-wrap: wrap; gap: 8px; }
 .gd-bar-mobile-cats-list button { padding: 8px 14px; border: 1px solid var(--color-line); border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--color-navy); background: #fff; }
 .gd-bar-mobile-cats-list button:hover { background: #f2f4f6; }
+
+/* 상세 데스크톱 오른쪽 목차(TOC): 토스피드처럼 본문 오른쪽 바깥에 세로 목록만.
+   '목차' 제목·카드 배경 없음. 지금 읽는 항목은 네이비 글씨 + 네이비 세로 선,
+   나머지는 회색 글씨 + 옅은 회색 선. 본문 구간 안에서만 보임(GuideToc이 is-visible 토글).
+   1280px 미만(모바일·태블릿)에서는 표시하지 않음.
+   간격: 1920px 기준 본문 오른쪽 끝에서 175px(토스 실측값). 1280~1599px에서는
+   화면에 맞게 48px로 줄임(175px 간격은 1280px 화면에 안 들어감). */
+.gd-toc { display: none; }
+@media (min-width: 1280px) {
+  .gd-toc {
+    display: block; position: fixed; top: 135px; z-index: 10;
+    left: calc(50% + 340px + 48px); width: 190px;
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+  }
+  .gd-toc.is-visible { opacity: 1; visibility: visible; pointer-events: auto; }
+}
+@media (min-width: 1600px) {
+  .gd-toc { left: calc(50% + 340px + 175px); }
+}
+.gd-toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.gd-toc a {
+  display: block; padding-left: 12px; border-left: 2px solid var(--color-line);
+  font-size: 14px; line-height: 1.55; color: var(--color-faint); text-decoration: none;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.gd-toc a:hover { color: var(--color-navy); }
+.gd-toc a.is-active { color: var(--color-navy); font-weight: 700; border-color: var(--color-navy); }
 
 /* 검색 오버레이: 화면 전체를 덮는 흰색 오버레이. 부드럽게 열리고 닫힌다. */
 .gd-search { position: fixed; inset: 0; z-index: 60; background: #fff; overflow-y: auto; opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s; }

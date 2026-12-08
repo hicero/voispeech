@@ -130,7 +130,8 @@ export default function GuideTopBar({ variant }: { variant: "list" | "detail" })
         </button>
 
         <Link href="/#booking" className="btn-outline gd-bar-cta">
-          원데이 예약
+          <span className="gd-bar-cta-full">원데이 예약</span>
+          <span className="gd-bar-cta-short">예약</span>
         </Link>
 
         <button
