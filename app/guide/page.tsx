@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Header from "@/components/Header";
+import GuideTopBar from "@/components/GuideTopBar";
 import Footer from "@/components/Footer";
 import GuideFeed from "@/components/GuideFeed";
 import { articles, articleReadingMinutes } from "../../lib/articles";
@@ -31,8 +31,8 @@ export default function GuideListPage() {
   }));
   return (
     <>
-      <Header />
-      <main id="main-content" className="guide-tps pt-14 md:pt-[3.75rem]">
+      <GuideTopBar variant="list" />
+      <main id="main-content" className="guide-tps pt-[60px]">
         <div className="content-shell">
           <div className="px-6 pb-[72px] pt-[84px] text-center max-sm:px-5 max-sm:pb-12 max-sm:pt-14">
             <h1 className="text-[34px] font-extrabold leading-[1.25] tracking-[-0.03em] text-navy sm:text-[44px]">
