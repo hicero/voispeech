@@ -1,7 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import Hourglass from "lucide-react/icons/hourglass";
+import UiIcon from "./UiIcon";
 
 export interface GuideFeedItem {
   slug: string;
@@ -16,8 +18,8 @@ const PER_PAGE = 5;
 
 /* 썸네일: 제미나이로 만든 납작한 토스피드 스타일 일러스트.
    파일은 public/guide-thumbnails/<슬러그>.webp (가로 1200px, WebP).
-   추천 카드와 목록에서 같은 이미지를 쓴다. */
-const THUMB_SRC: Record<string, string> = {
+   추천 카드·목록 카드·검색 오버레이에서 같은 이미지를 쓴다. */
+export const GUIDE_THUMB_SRC: Record<string, string> = {
   "magok-vocal-lesson": "/guide-thumbnails/magok-vocal-lesson.webp",
   "straw-phonation-diameter": "/guide-thumbnails/straw-phonation-diameter.webp",
   "straw-air-vs-water": "/guide-thumbnails/straw-air-vs-water.webp",
@@ -31,7 +33,7 @@ const THUMB_SRC: Record<string, string> = {
 };
 
 function Thumb({ slug, className }: { slug: string; className?: string }) {
-  const src = THUMB_SRC[slug];
+  const src = GUIDE_THUMB_SRC[slug];
   if (!src) {
     return <span className={`block bg-sky-muted ${className ?? ""}`} aria-hidden="true" />;
   }
@@ -43,14 +45,6 @@ function Thumb({ slug, className }: { slug: string; className?: string }) {
       className={`block object-cover ${className ?? ""}`}
       aria-hidden="true"
     />
-  );
-}
-
-function Meta({ item }: { item: GuideFeedItem }) {
-  return (
-    <span className="block text-sm text-faint">
-      {item.datePublished} · 약 {item.readingMinutes}분 읽기
-    </span>
   );
 }
 
@@ -83,6 +77,30 @@ export default function GuideFeed({ items }: { items: GuideFeedItem[] }) {
   const [cat, setCat] = useState("전체");
   const [page, setPage] = useState(1);
 
+  // 상단 바 모바일 메뉴에서 카테고리를 고르면 여기로 알려준다.
+  // 목록 페이지에 있을 때는 커스텀 이벤트로, 상세 페이지에서 넘어올 때는
+  // sessionStorage로 전달받는다 (정적 export라 URL 쿼리는 쓰지 않음).
+  useEffect(() => {
+    const apply = (next: string) => {
+      if (categories.includes(next)) {
+        setCat(next);
+        setPage(1);
+      }
+    };
+    const onEvent = (e: Event) => apply((e as CustomEvent<string>).detail);
+    window.addEventListener("guide:category", onEvent);
+    try {
+      const saved = sessionStorage.getItem("guide:category");
+      if (saved) {
+        apply(saved);
+        sessionStorage.removeItem("guide:category");
+      }
+    } catch {
+      /* 저장 읽기 실패 시 무시 */
+    }
+    return () => window.removeEventListener("guide:category", onEvent);
+  }, [categories]);
+
   const filtered = cat === "전체" ? items : items.filter((a) => a.tags[0] === cat);
   const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
   const safePage = Math.min(page, totalPages);
@@ -102,12 +120,15 @@ export default function GuideFeed({ items }: { items: GuideFeedItem[] }) {
           {recommended.map((a) => (
             <Link key={a.slug} href={`/guide/${a.slug}/`} className="group block text-left">
               <Thumb slug={a.slug} className="aspect-[16/10] w-full rounded-2xl transition group-hover:brightness-[0.98]" />
-              <span className="mt-4 block text-[13px] font-medium text-faint">{a.tags[0]}</span>
-              <span className="mt-2 block break-keep text-[20px] font-bold leading-[1.45] tracking-[-0.02em] text-navy group-hover:text-accent">
+              <span className="mt-4 block break-keep text-[20px] font-bold leading-[1.45] tracking-[-0.02em] text-navy group-hover:text-accent">
                 {a.title}
               </span>
-              <span className="mt-2.5 block">
-                <Meta item={a} />
+              <span className="mt-2 block break-keep text-[15px] leading-[1.6] text-faint line-clamp-2">
+                {a.excerpt}
+              </span>
+              <span className="mt-2.5 flex items-center gap-1.5 text-sm text-faint">
+                <UiIcon icon={Hourglass} size={15} />
+                약 {a.readingMinutes}분 읽기
               </span>
             </Link>
           ))}
@@ -134,29 +155,33 @@ export default function GuideFeed({ items }: { items: GuideFeedItem[] }) {
         ))}
       </nav>
 
-      <div className="divide-y divide-line-soft border-t border-line-soft">
+      {/* 글 목록: 토스피드 홈처럼 세로로 쌓이는 카드.
+          큰 썸네일이 위에 꽉 차고, 아래에 글제목·부제·읽는 시간만 나온다.
+          날짜·글쓴이·태그는 목록 카드에 넣지 않는다. */}
+      <div
+        id="guide-list"
+        className="mt-10 grid scroll-mt-24 grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2"
+      >
         {pageItems.map((a) => (
           <Link
             key={a.slug}
             href={`/guide/${a.slug}/`}
-            className="group flex items-center gap-4 py-6 sm:gap-10 sm:py-[30px]"
+            className="group block text-left"
           >
-            <span className="min-w-0 flex-1">
-              <span className="block text-[13px] font-medium text-faint">{a.tags[0]}</span>
-              <span className="mt-2 block break-keep text-[17px] font-bold leading-[1.4] text-navy group-hover:text-accent sm:text-[21px]">
-                {a.title}
-              </span>
-              <span className="mt-2.5 hidden break-keep text-[15px] leading-[1.6] text-faint line-clamp-2 sm:block">
-                {a.excerpt}
-              </span>
-              <span className="mt-3 block">
-                <Meta item={a} />
-              </span>
-            </span>
             <Thumb
               slug={a.slug}
-              className="aspect-[16/10.5] w-[118px] shrink-0 rounded-xl sm:w-[270px] sm:rounded-2xl"
+              className="aspect-[16/10] w-full rounded-2xl transition group-hover:brightness-[0.98]"
             />
+            <span className="mt-4 block break-keep text-[20px] font-bold leading-[1.45] tracking-[-0.02em] text-navy group-hover:text-accent">
+              {a.title}
+            </span>
+            <span className="mt-2 block break-keep text-[15px] leading-[1.6] text-faint line-clamp-2">
+              {a.excerpt}
+            </span>
+            <span className="mt-2.5 flex items-center gap-1.5 text-sm text-faint">
+              <UiIcon icon={Hourglass} size={15} />
+              약 {a.readingMinutes}분 읽기
+            </span>
           </Link>
         ))}
       </div>

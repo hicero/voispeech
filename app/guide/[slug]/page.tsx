@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import GuideDetailBar from "@/components/GuideDetailBar";
+import GuideTopBar from "@/components/GuideTopBar";
 import Footer from "@/components/Footer";
 import {
   SITE_URL,
@@ -136,7 +136,7 @@ export default async function GuideArticlePage({
 
   return (
     <>
-      <GuideDetailBar />
+      <GuideTopBar variant="detail" />
       <main
         id="main-content"
         className="guide-tps guide-detail overflow-x-clip"
