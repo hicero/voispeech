@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import GuideTopBar from "@/components/GuideTopBar";
+import GuideToc from "@/components/GuideToc";
 import Footer from "@/components/Footer";
 import {
   SITE_URL,
@@ -21,7 +22,8 @@ import {
 //   메타는 제목 아래 한 줄 가운데 정렬, 본문은 가운데 칼럼 680px.
 // 상단 바는 토스식: 처음엔 히어로 위 투명 바, 스크롤하면 흰색 불투명 + 읽기 진행줄.
 // 토스와 다른 점: 히어로가 밝은 납작 일러스트라 흰 제목이 읽히게 하단 스크림을 깔고,
-// 상단 바 글씨는 흰색이 아니라 네이비로 한다. 좋아요·댓글·공유·목차는 기능이 없어 만들지 않는다.
+// 상단 바 글씨는 흰색이 아니라 네이비로 한다. 좋아요·댓글·공유는 기능이 없어 만들지 않는다.
+// 목차는 데스크톱 전용으로 본문 오른쪽에 둔다(토스피드와 같은 동작, 네이비 계열). 모바일에는 없다.
 // 글 제목·요약·본문 문구는 바꾸지 않는다. 형광펜은 본문에 이미 있는 핵심 문장에만 칠한다.
 
 export function generateStaticParams() {
@@ -134,9 +136,16 @@ export default async function GuideArticlePage({
     })),
   };
 
+  // 오른쪽 목차 항목: '이 글의 순서' 카드와 같은 소제목 목록(섹션 id 재사용).
+  const tocItems = article.sections.map((section, i) => ({
+    id: `section-${i + 1}`,
+    label: section.heading,
+  }));
+
   return (
     <>
       <GuideTopBar variant="detail" />
+      <GuideToc items={tocItems} />
       <main
         id="main-content"
         className="guide-tps guide-detail overflow-x-clip"
@@ -240,7 +249,7 @@ export default async function GuideArticlePage({
             </div>
           </div>
 
-          <article className="vs-prose">
+          <article className="vs-prose" id="gd-article">
             {/* 목차 */}
             {article.sections.length > 1 && (
               <nav aria-label="이 글의 순서" className="card p-6">
