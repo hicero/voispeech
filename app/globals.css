@@ -5425,3 +5425,66 @@ li.dot-label {
 .gd-bar-mobile-nav { background: rgba(255, 255, 255, 0.97); box-shadow: var(--shadow-sm); }
 .gd-bar-mobile-nav a { display: block; padding: 13px 20px; font-size: 15.5px; font-weight: 600; color: var(--color-navy); }
 .gd-bar-progress { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--color-navy); transition: width 0.1s linear; }
+
+/* ——— 코칭노트 토스식 상단바·검색 (2026-12-08): 토스피드 홈페이지 상단바 기준 ——— */
+/* 검색 버튼: 돋보기 아이콘만. 모바일에서는 로고 뒤로 밀려 오른쪽에 붙고,
+   데스크톱에서는 메뉴 뒤에 붙는다. */
+.gd-bar-search-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; flex: none; color: var(--color-navy); border-radius: 10px; }
+.gd-bar-search-btn:hover { background: rgba(32, 57, 79, 0.06); }
+@media (max-width: 1023px) {
+  .gd-bar-search-btn { margin-left: auto; }
+  /* 모바일에서 로고+검색+예약+햄버거가 390px 안에 들어가게 여백을 좁힌다 */
+  .gd-bar-inner { gap: 8px; padding-inline: 16px; }
+}
+@media (max-width: 480px) {
+  /* 아주 좁은 화면에서는 로고의 한글 부기만 숨긴다 */
+  .gd-bar .site-logo-ko { display: none; }
+}
+/* 모바일 메뉴: 항상 렌더링하고 grid-template-rows transition으로 부드럽게 펼친다 (약 250ms).
+   조건부 렌더링이면 transition이 안 돼 뚝 끊긴다. */
+.gd-bar-mobile-nav-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.25s ease; }
+.gd-bar-mobile-nav-wrap.is-open { grid-template-rows: 1fr; }
+.gd-bar-mobile-nav-wrap > .gd-bar-mobile-nav { overflow: hidden; min-height: 0; }
+.gd-bar-mobile-cats { border-top: 1px solid var(--color-line); padding: 12px 20px 18px; }
+.gd-bar-mobile-cats-label { margin: 0 0 10px; font-size: 12.5px; font-weight: 700; color: var(--color-faint); }
+.gd-bar-mobile-cats-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.gd-bar-mobile-cats-list button { padding: 8px 14px; border: 1px solid var(--color-line); border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--color-navy); background: #fff; }
+.gd-bar-mobile-cats-list button:hover { background: #f2f4f6; }
+
+/* 검색 오버레이: 화면 전체를 덮는 흰색 오버레이. 부드럽게 열리고 닫힌다. */
+.gd-search { position: fixed; inset: 0; z-index: 60; background: #fff; overflow-y: auto; opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s; }
+.gd-search.is-open { opacity: 1; visibility: visible; transform: none; }
+.gd-search-inner { max-width: 680px; margin-inline: auto; padding: 14px 20px 80px; }
+/* 맨 위: 로고 왼쪽 + X 오른쪽 (모바일 스크린샷 기준, 로고 가운데 아님) */
+.gd-search-top { display: flex; align-items: center; justify-content: space-between; }
+.gd-search-close { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--color-navy); border-radius: 10px; }
+.gd-search-close:hover { background: rgba(32, 57, 79, 0.06); }
+/* 검색창: 옅은 회색 둥근 직사각형 + 왼쪽 돋보기. 데스크톱에만 네이비 검색 버튼이 붙는다. */
+.gd-search-box { display: flex; gap: 8px; margin-top: 36px; }
+.gd-search-input-wrap { display: flex; flex: 1; align-items: center; gap: 10px; min-width: 0; height: 56px; padding-inline: 18px; background: #f2f4f6; border-radius: 16px; color: var(--color-faint); }
+.gd-search-input-wrap input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font-size: 17px; color: var(--color-navy); }
+.gd-search-input-wrap input::placeholder { color: #8b95a1; }
+.gd-search-submit { display: none; }
+@media (min-width: 768px) {
+  .gd-search-submit { display: inline-flex; align-items: center; flex: none; height: 56px; padding-inline: 22px; border-radius: 16px; background: var(--color-navy); color: #fff; font-size: 16px; font-weight: 700; }
+  .gd-search-submit:hover { background: #1a2f42; }
+}
+.gd-search-prompt { margin: 28px 0 0; text-align: center; font-size: 15px; line-height: 1.6; color: var(--color-faint); }
+.gd-search-topic { margin: 20px 0 8px; text-align: center; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; color: var(--color-navy); }
+@media (min-width: 768px) {
+  .gd-search-topic { font-size: 30px; }
+}
+.gd-search-result-count { margin: 28px 0 4px; font-size: 15px; font-weight: 700; color: var(--color-navy); }
+/* 추천·검색 결과 행: 왼쪽 굵은 제목(2줄) + 회색 부제(2줄, 말줄임), 오른쪽 작은 둥근 썸네일(약 120px) */
+.gd-search-row { display: flex; align-items: flex-start; gap: 16px; padding: 18px 0; border-top: 1px solid var(--color-line); text-align: left; }
+.gd-search-row-text { display: block; flex: 1; min-width: 0; }
+.gd-search-row-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 17px; font-weight: 700; line-height: 1.45; color: var(--color-navy); }
+.gd-search-row-excerpt { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 6px; font-size: 14.5px; line-height: 1.6; color: var(--color-faint); }
+.gd-search-row-time { display: flex; align-items: center; gap: 5px; margin-top: 8px; font-size: 13.5px; color: var(--color-faint); }
+.gd-search-row-thumb { display: block; width: 120px; flex: none; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; }
+.gd-search-row-thumb-empty { background: var(--color-sky-muted, #e8f3ff); }
+.gd-search-popular { margin-top: 32px; }
+.gd-search-popular-label { margin: 0 0 12px; font-size: 13.5px; font-weight: 700; color: var(--color-faint); }
+.gd-search-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.gd-search-chip { padding: 8px 14px; border: 1px solid var(--color-line); border-radius: 999px; background: #fff; font-size: 14px; font-weight: 600; color: var(--color-navy); }
+.gd-search-chip:hover { background: #f2f4f6; }
