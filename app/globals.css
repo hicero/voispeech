@@ -3535,8 +3535,8 @@ section[aria-label="핵심 차별점"] .eyebrow::before {
   margin-left: 0;
   min-height: 44px;
   min-width: 44px;
-  padding: 0.3rem 0.85rem;
-  font-size: 0.8125rem;
+  padding: 9px 17px;
+  font-size: 13.5px;
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.2;
@@ -3682,8 +3682,9 @@ section[aria-label="핵심 차별점"] .eyebrow::before {
 @media (max-width: 520px) {
   .academy .academy-home-btn,
   .academy .academy-login-btn {
-    padding: 0.3rem 0.65rem;
-    font-size: 0.75rem;
+    min-height: 37px;
+    padding: 6px 11px;
+    font-size: 12.5px;
   }
 }
 
@@ -5418,7 +5419,7 @@ li.dot-label {
 }
 .gd-bar-link { padding: 8px 10px; font-size: 15px; font-weight: 600; color: var(--color-navy); white-space: nowrap; border-radius: 8px; }
 .gd-bar-link:hover { background: rgba(32, 57, 79, 0.06); }
-.gd-bar-cta { flex: none; min-height: 0; padding: 8px 16px; font-size: 13px; }
+.gd-bar-cta { flex: none; min-height: 0; padding: 9px 17px; font-size: 13.5px; }
 .gd-bar-menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: auto; color: var(--color-navy); border-radius: 10px; }
 @media (min-width: 1024px) {
   .gd-bar-menu-btn { display: none; }
@@ -5439,7 +5440,7 @@ li.dot-label {
   /* 모바일 오른쪽 묶음 순서: 예약 → 검색 → 햄버거, 틈 없이 붙인다.
      DOM 순서는 그대로 두고 order만 바꾼다 (데스크톱 순서는 그대로 유지). */
   .gd-bar-inner { gap: 0; padding-inline: 16px; }
-  .gd-bar-cta { order: 1; margin-left: auto; min-height: 0; padding: 5px 9px; font-size: 12px; }
+  .gd-bar-cta { order: 1; margin-left: auto; min-height: 0; padding: 6px 11px; font-size: 12.5px; }
   .gd-bar-search-btn { order: 2; margin-left: 0; width: 40px; height: 40px; }
   .gd-bar-menu-btn { order: 3; margin-left: 0; width: 40px; height: 40px; }
   /* 로고는 절대 찌그러지지 않게 고정(줄바꿈 금지). 안 그러면 좁은 화면에서
