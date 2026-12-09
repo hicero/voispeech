@@ -5219,6 +5219,16 @@ li.dot-label {
 .vs-cred-year { flex:0 0 64px; font-size:15px; font-weight:700; color:var(--color-accent); letter-spacing:-.01em; }
 .vs-cred-main { font-size:16px; font-weight:600; color:var(--color-navy); }
 .vs-cred-sub { display:block; margin-top:2px; font-size:14px; font-weight:400; color:var(--color-faint); }
+.vs-cert-card { display:flex; align-items:center; gap:14px; width:100%; margin-top:20px; padding:12px 14px; background:#fff; border:1px solid var(--color-line); border-radius:16px; box-shadow:var(--shadow-sm); cursor:pointer; text-align:left; }
+.vs-cert-thumb { width:96px; height:74px; object-fit:cover; border-radius:8px; border:1px solid var(--color-line-soft); flex:none; }
+.vs-cert-text { display:flex; flex-direction:column; gap:2px; min-width:0; }
+.vs-cert-title { font-size:16px; font-weight:800; color:var(--color-navy); }
+.vs-cert-sub { font-size:13px; color:var(--color-faint); }
+.vs-cert-more { margin-left:auto; flex:none; font-size:13px; font-weight:700; color:var(--color-accent); }
+.vs-cert-overlay { position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(15,30,45,.72); cursor:pointer; }
+.vs-cert-full { max-width:min(920px,94vw); max-height:86vh; width:auto; height:auto; border-radius:12px; box-shadow:0 24px 64px rgba(0,0,0,.35); cursor:default; }
+.vs-cert-close { position:fixed; top:16px; right:16px; width:44px; height:44px; border-radius:50%; border:none; background:#fff; color:var(--color-navy); font-size:18px; font-weight:700; cursor:pointer; }
+@media (max-width:520px) { .vs-cert-thumb { width:76px; height:59px; } .vs-cert-more { display:none; } }
 .vs-coach-stats { display:flex; gap:44px; margin-top:36px; flex-wrap:wrap; }
 .vs-stat-num { font-size:34px; font-weight:800; color:var(--color-navy); letter-spacing:-.02em; line-height:1.1; }
 .vs-stat-num small { font-size:18px; font-weight:700; }
