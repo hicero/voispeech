@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import GuideTopBar from "@/components/GuideTopBar";
 import Footer from "@/components/Footer";
 import GuideFeed from "@/components/GuideFeed";
-import { articles, articleReadingMinutes } from "../../lib/articles";
+import { articles, articleReadingMinutes, AEO_ONLY_SLUGS } from "../../lib/articles";
 
 export const metadata: Metadata = {
   title: "코칭노트 | 보이스피치",
@@ -20,8 +20,12 @@ export const metadata: Metadata = {
 // 글 데이터는 lib/articles.ts 그대로 쓴다. 목록 페이지에서 글을 새로 만들거나 제목·요약을 바꾸지 않는다.
 // 색은 홈페이지 정체성(네이비 #20394F + 브론즈 #7A5A2E) 그대로, 토스 파랑은 쓰지 않는다.
 // 가격은 표시하지 않는다. 다크 CTA에 가격 박스가 없다.
+// AI 추천용 글 30개는 목록(/guide/)과 사이트 내 검색에서는 보이지 않게 한다.
+// 글 자체는 공개 상태 그대로다: 주소로 열리고, 사이트맵·llms.txt에는 그대로 나온다.
 export default function GuideListPage() {
-  const items = articles.map((article) => ({
+  const items = articles
+    .filter((article) => !AEO_ONLY_SLUGS.has(article.slug))
+    .map((article) => ({
     slug: article.slug,
     title: article.title,
     excerpt: article.excerpt,

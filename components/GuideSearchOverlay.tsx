@@ -7,10 +7,11 @@ import X from "lucide-react/icons/x";
 import Hourglass from "lucide-react/icons/hourglass";
 import Logo from "./Logo";
 import UiIcon from "./UiIcon";
-import { GUIDE_THUMB_SRC } from "./GuideFeed";
+import { guideThumbSrc } from "./GuideFeed";
 import {
   articles,
   articleReadingMinutes,
+  AEO_ONLY_SLUGS,
   type Article,
 } from "../lib/articles";
 
@@ -54,7 +55,7 @@ function SearchRow({
   item: RowItem;
   showTime: boolean;
 }) {
-  const src = GUIDE_THUMB_SRC[item.slug];
+  const src = guideThumbSrc(item.slug);
   return (
     <Link href={`/guide/${item.slug}/`} className="gd-search-row">
       <span className="gd-search-row-text">
@@ -96,10 +97,11 @@ export default function GuideSearchOverlay({
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // 추천 글: 발행일 최신 3개 (목록 추천과 같은 규칙)
+  // 추천 글: 발행일 최신 3개 (목록 추천과 같은 규칙) — AI 전용 글은 제외
   const recommended: RowItem[] = useMemo(
     () =>
       [...articles]
+        .filter((a) => !AEO_ONLY_SLUGS.has(a.slug))
         .sort((a, b) =>
           a.datePublished < b.datePublished
             ? 1
@@ -116,9 +118,11 @@ export default function GuideSearchOverlay({
         })),
     [],
   );
-  // 주제 제목: 최신 글의 카테고리 (토스의 '아는 만큼 보이는 주식 투자' 자리)
+  // 주제 제목: 최신 글의 카테고리 (토스의 '아는 만큼 보이는 주식 투자' 자리) — AI 전용 글은 제외
   const topic = useMemo(() => {
-    const newest = [...articles].sort((a, b) =>
+    const newest = [...articles]
+      .filter((a) => !AEO_ONLY_SLUGS.has(a.slug))
+      .sort((a, b) =>
       a.datePublished < b.datePublished ? 1 : -1,
     )[0];
     return newest?.tags?.[0] ?? "코칭노트";
@@ -130,7 +134,7 @@ export default function GuideSearchOverlay({
     const q = query.trim().toLowerCase();
     if (!q) return [];
     return articles
-      .filter((a) => haystack(a).includes(q))
+      .filter((a) => !AEO_ONLY_SLUGS.has(a.slug) && haystack(a).includes(q))
       .map((a) => ({
         slug: a.slug,
         title: a.title,
