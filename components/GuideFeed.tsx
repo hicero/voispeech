@@ -32,11 +32,14 @@ export const GUIDE_THUMB_SRC: Record<string, string> = {
   "not-enough-breath-two-causes": "/guide-thumbnails/not-enough-breath-two-causes.webp",
 };
 
+/* 썸네일 경로: 파일 규칙이 public/guide-thumbnails/<슬러그>.webp 로 고정돼 있어
+   목록에 없는 새 글도 같은 경로로 찾는다. 기존 10개는 위 목록이 우선한다. */
+export function guideThumbSrc(slug: string): string {
+  return GUIDE_THUMB_SRC[slug] ?? `/guide-thumbnails/${slug}.webp`;
+}
+
 function Thumb({ slug, className }: { slug: string; className?: string }) {
-  const src = GUIDE_THUMB_SRC[slug];
-  if (!src) {
-    return <span className={`block bg-sky-muted ${className ?? ""}`} aria-hidden="true" />;
-  }
+  const src = guideThumbSrc(slug);
   return (
     <img
       src={src}

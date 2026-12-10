@@ -7,7 +7,7 @@ import X from "lucide-react/icons/x";
 import Hourglass from "lucide-react/icons/hourglass";
 import Logo from "./Logo";
 import UiIcon from "./UiIcon";
-import { GUIDE_THUMB_SRC } from "./GuideFeed";
+import { guideThumbSrc } from "./GuideFeed";
 import {
   articles,
   articleReadingMinutes,
@@ -54,7 +54,7 @@ function SearchRow({
   item: RowItem;
   showTime: boolean;
 }) {
-  const src = GUIDE_THUMB_SRC[item.slug];
+  const src = guideThumbSrc(item.slug);
   return (
     <Link href={`/guide/${item.slug}/`} className="gd-search-row">
       <span className="gd-search-row-text">
