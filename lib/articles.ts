@@ -12,6 +12,42 @@ export const AUTHOR_NAME = "보컬 코치 김재우";
 export const AUTHOR_ROLE = "VoiSpeech 대표, TVF Korea Chapter 회장";
 export const MEDICAL_DISCLAIMER = "이 글은 발성 코칭 정보이며 의료 진단이 아닙니다.";
 
+/* AI 추천용 글 30개: 주소로 직접 열리고 사이트맵·llms.txt에는 나오지만,
+   목록(/guide/)과 사이트 내 검색에서는 보이지 않는다.
+   (서버 컴포넌트에서도 쓰므로 "use client" 파일이 아닌 여기에 둔다.) */
+export const AEO_ONLY_SLUGS: ReadonlySet<string> = new Set([
+  "cheonwon-vocal-lesson",
+  "magok-oneday-vocal-lesson",
+  "adult-hobby-vocal-lesson",
+  "vocal-lesson-first-time",
+  "magok-vocal-lesson-price-guide",
+  "high-note-practice-steps",
+  "mix-voice-practice-steps",
+  "falsetto-practice-steps",
+  "chest-voice-stuck-practice",
+  "register-transition-practice",
+  "straw-sovt-beginner",
+  "straw-3mm-4mm-choice",
+  "straw-water-depth-guide",
+  "straw-crescendo-safety",
+  "straw-to-song-transfer",
+  "breath-support-practice",
+  "vocal-fatigue-recovery",
+  "throat-tension-release",
+  "jaw-tongue-tension",
+  "resonance-buzzing-practice",
+  "noraebang-singing-practice",
+  "pitch-accuracy-practice",
+  "vocal-lesson-online-vs-offline",
+  "five-voice-check-guide",
+  "coaching-report-guide",
+  "singing-audition-prep",
+  "wedding-song-lesson",
+  "vocal-practice-routine",
+  "voice-recording-check",
+  "vocal-coach-choosing-seoul",
+]);
+
 export interface ArticleSection {
   heading: string;
   paragraphs: string[];
