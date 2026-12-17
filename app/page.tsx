@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
@@ -17,6 +18,13 @@ import Footer from "@/components/Footer";
 
 const Testimonials = dynamic(() => import("@/components/Testimonials"));
 const FAQ = dynamic(() => import("@/components/FAQ"));
+
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://voispeech.kr/",
+  },
+};
 
 export default function Home() {
   return (

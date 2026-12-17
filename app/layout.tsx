@@ -7,11 +7,14 @@ const siteUrl = "https://voispeech.kr";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "보이스피치 | 발성 코칭 스튜디오",
+  title: "마곡 보컬레슨·발성교정 | 보이스피치",
   description:
-    "보이스피치: 5 VOICE CHECK 발성 관찰과 1:1 코칭, 수업 후 코칭 리포트. 기초 발성부터 성구 연결과 노래 적용까지.",
+    "서울 강서구 마곡역 1분, 보이스피치 1:1 보컬레슨. 5 VOICE CHECK로 지금 목소리를 확인하고 수업 뒤 코칭 리포트로 연습 방향을 정리합니다. 원데이 50분.",
   keywords: [
     "보이스피치",
+    "마곡 보컬레슨",
+    "강서구 보컬레슨",
+    "마곡 발성교정",
     "발성 코칭",
     "5 Voice Check",
     "보컬 레슨",
@@ -19,9 +22,9 @@ export const metadata: Metadata = {
     "코칭 리포트",
   ],
   openGraph: {
-    title: "보이스피치 | 발성 코칭 스튜디오",
+    title: "마곡 보컬레슨·발성교정 | 보이스피치",
     description:
-      "목소리를 알아가는 시간. 5 Voice Check와 1:1 코칭, 코칭 리포트로 남깁니다.",
+      "마곡역 1분, 1:1 보컬 코칭. 5 VOICE CHECK로 지금 목소리를 확인하고 코칭 리포트로 연습 방향을 남깁니다.",
     locale: "ko_KR",
     type: "website",
     url: siteUrl,
@@ -30,15 +33,15 @@ export const metadata: Metadata = {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "보이스피치 | 발성 코칭 스튜디오",
+        alt: "마곡 보컬레슨·발성교정 | 보이스피치",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "보이스피치 | 발성 코칭 스튜디오",
+    title: "마곡 보컬레슨·발성교정 | 보이스피치",
     description:
-      "목소리를 알아가는 시간. 5 Voice Check와 1:1 코칭, 코칭 리포트로 남깁니다.",
+      "마곡역 1분, 1:1 보컬 코칭. 5 VOICE CHECK로 지금 목소리를 확인하고 코칭 리포트로 연습 방향을 남깁니다.",
     images: ["/og.png"],
   },
   verification: {

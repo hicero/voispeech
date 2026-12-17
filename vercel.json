@@ -1,0 +1,23 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "voispeech.vercel.app" }],
+      "destination": "https://voispeech.kr/",
+      "permanent": true
+    },
+    {
+      "source": "/guide/:path*",
+      "has": [{ "type": "host", "value": "voispeech.vercel.app" }],
+      "destination": "https://voispeech.kr/guide/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/booking/:path*",
+      "has": [{ "type": "host", "value": "voispeech.vercel.app" }],
+      "destination": "https://voispeech.kr/booking/:path*",
+      "permanent": true
+    }
+  ]
+}
