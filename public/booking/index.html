@@ -1692,6 +1692,112 @@
     .form-sum-change { padding: 8px 12px; }
     .info-pane, .calendar-pane, .slots-pane, .form-pane, .lookup-card { padding: 16px 14px; }
   }
+
+  /* === 레슨 종류 커스텀 선택 칩 버튼 (기존 #fType select 값 연동 유지) === */
+  .sr-only-select {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+    pointer-events: none;
+  }
+  .form-type-chips {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .type-chip {
+    min-width: 0;
+    min-height: 58px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1.5px solid transparent;
+    background: var(--surface-subtle);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background-color 0.14s var(--ease-press), border-color 0.14s var(--ease-press), transform 0.14s var(--ease-press);
+  }
+  .type-chip:hover:not(.active) { background: #edf0f3; }
+  .type-chip:active { transform: scale(0.98); }
+  .type-chip.active {
+    background: var(--sky-soft);
+    border-color: var(--accent);
+  }
+  .type-chip-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .type-chip-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--text-secondary);
+    line-height: 1.25;
+  }
+  .type-chip.active .type-chip-title { color: var(--brand-text); }
+  .type-chip-sub {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    line-height: 1.25;
+  }
+  .type-chip.active .type-chip-sub { color: var(--sky-text); font-weight: 600; }
+  .type-chip-check {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #e5e8eb;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.16s var(--ease-out);
+  }
+  .type-chip.active .type-chip-check {
+    background: var(--accent);
+  }
+  .type-chip.active .type-chip-check::after {
+    content: '✓';
+    color: #ffffff;
+    font-size: 11.5px;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .type-chip:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px var(--brand-ring);
+  }
+  @media (max-width: 430px) {
+    .type-chip { min-height: 54px; padding: 10px 12px; }
+    .type-chip-title { font-size: 13.5px; }
+    .type-chip-sub { font-size: 11.5px; }
+  }
+  @media (max-width: 350px) {
+    .form-type-chips { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  .form-type-chips { gap: 8px; }
+  .type-chip { min-height: 50px; padding: 10px 12px; border-radius: 12px; }
+  .type-chip-title { font-size: 13.5px; }
+  .type-chip-sub { font-size: 11.5px; }
+  .type-chip-check { width: 18px; height: 18px; }
+  .type-chip.active .type-chip-check::after { font-size: 10.5px; }
+  @media (max-width: 430px) {
+    .type-chip { min-height: 50px; padding: 9px 11px; }
+  }
 </style>
 </head>
 <body>
@@ -1843,8 +1949,24 @@
       </div>
 
       <div class="field-group">
-        <label class="field-label" for="fType">레슨 종류</label>
-        <select class="field-select" id="fType">
+        <span class="field-label" id="fTypeLabel">레슨 종류</span>
+        <div class="form-type-chips" id="formTypeChips" role="radiogroup" aria-labelledby="fTypeLabel">
+          <button type="button" class="type-chip active" data-type="원데이 60분" role="radio" aria-checked="true">
+            <span class="type-chip-body">
+              <span class="type-chip-title">원데이 60분</span>
+              <span class="type-chip-sub">추천 · 집중 레슨</span>
+            </span>
+            <span class="type-chip-check" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="type-chip" data-type="원데이 30분" role="radio" aria-checked="false">
+            <span class="type-chip-body">
+              <span class="type-chip-title">원데이 30분</span>
+              <span class="type-chip-sub">가볍게 체험</span>
+            </span>
+            <span class="type-chip-check" aria-hidden="true"></span>
+          </button>
+        </div>
+        <select class="field-select sr-only-select" id="fType" aria-hidden="true" tabindex="-1">
           <option value="원데이 60분">원데이 60분</option>
           <option value="원데이 30분">원데이 30분</option>
         </select>
@@ -2019,6 +2141,7 @@ const fName = document.getElementById('fName');
 const fPhone = document.getElementById('fPhone');
 const fEmail = document.getElementById('fEmail');
 const fType = document.getElementById('fType');
+const formTypeChips = document.getElementById('formTypeChips');
 const fNote = document.getElementById('fNote');
 const formError = document.getElementById('formError');
 const submitBtn = document.getElementById('submitBtn');
@@ -2155,6 +2278,14 @@ function setLessonType(type, updateUrl = false) {
     btn.classList.toggle('active', btn.dataset.type === type);
   });
 
+  if (formTypeChips) {
+    formTypeChips.querySelectorAll('.type-chip').forEach(btn => {
+      const isAct = btn.dataset.type === type;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-checked', isAct ? 'true' : 'false');
+    });
+  }
+
   if (updateUrl && window.history && window.history.replaceState) {
     const url = new URL(window.location.href);
     url.searchParams.set('type', type);
@@ -2196,6 +2327,15 @@ eventPills.querySelectorAll('.event-pill').forEach(btn => {
 fType.addEventListener('change', () => {
   setLessonType(fType.value, true);
 });
+
+if (formTypeChips) {
+  formTypeChips.querySelectorAll('.type-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      fType.value = btn.dataset.type;
+      fType.dispatchEvent(new Event('change'));
+    });
+  });
+}
 
 copyLinkBtn.addEventListener('click', async () => {
   const url = new URL(window.location.href);
