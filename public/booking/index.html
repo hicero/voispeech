@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- voispeech_booking.html -->
+<!-- voispeech_booking.html (compact) -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>보이스피치 스튜디오 예약</title>
@@ -10,45 +10,69 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    /* VoiSpeech tokens (w6, spec-aligned) */
-    --bg: #F4F6F9;
-    --surface: #FFFFFF;
-    --surface-subtle: #E8F0F6;
-    --surface-hover: #D6E4EF;
-    --border: #E2E6EB;
-    --border-strong: #D9DEE4;
-    --text: #20394F;
-    --text-secondary: #4A5C6E;
-    --text-muted: #5A6B7C;
-    --text-disabled: #A8B4C0;
-    --accent: #20394F;
-    --accent-hover: #1A2E40;
-    --accent-text: #FFFFFF;
-    --green-bg: #E9F7EE;
-    --green-text: #2F9E44;
-    --green-dot: #2F9E44;
-    --red-bg: #FDECEC;
-    --red-text: #DC2626;
-    --red-border: #F5C6C6;
-    --radius: 24px;
-    --radius-sm: 16px;
-    --shadow: rgba(3, 31, 63, 0.09) 0 12px 40px -14px;
+    --bg: #f2f4f6;
+    --surface: #ffffff;
+    --surface-subtle: #f4f6f8;
+    --surface-muted: #f2f4f6;
+    --surface-hover: #e5e8eb;
+    --divider: #f2f4f6;
+    --border: #e5e8eb;
+    --border-strong: #d1d6db;
+    --text: #191f28;
+    --text-secondary: #4e5968;
+    --text-muted: #6b7684;
+    --text-disabled: #b0b8c1;
+    --accent: #20394f;
+    --accent-hover: #182d3f;
+    --accent-press: #132433;
+    --accent-text: #ffffff;
+    --sky: #5aa9e6;
+    --sky-light: #81c4fa;
+    --sky-soft: #edf5fc;
+    --sky-soft-press: #dcebfa;
+    --brand-text: #20394f;
+    --sky-text: #1c6da8;
+    --brand-ring: rgba(90, 169, 230, 0.22);
+    --green-bg: #e8f8f0;
+    --green-text: #027a48;
+    --green-dot: #03b26c;
+    --red-bg: #fff0f1;
+    --red-text: #d92d20;
+    --sun-text: #f04452;
+    --radius-card: 24px;
+    --radius-inner: 16px;
+    --radius-btn: 16px;
+    --radius-input: 14px;
+    --shadow-card: 0 2px 12px rgba(25, 31, 40, 0.04), 0 8px 28px rgba(25, 31, 40, 0.03);
+    --shadow-float: 0 2px 8px rgba(25, 31, 40, 0.08), 0 1px 2px rgba(25, 31, 40, 0.04);
+    --shadow-chip: 0 1px 3px rgba(25, 31, 40, 0.08);
+    --shadow-brand: 0 6px 16px rgba(32, 57, 79, 0.22);
+    --shadow-btn: 0 4px 14px rgba(32, 57, 79, 0.16);
     --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-press: cubic-bezier(0.2, 0, 0, 1);
   }
+
+  html { -webkit-text-size-adjust: 100%; }
 
   body {
     font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
     background: var(--bg);
     color: var(--text);
-    font-size: 16px;
-    line-height: 1.5;
+    font-size: 15px;
+    line-height: 1.55;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    padding: 32px 16px 48px;
+    justify-content: flex-start;
+    padding: 32px 16px 64px;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button, a, input, select, textarea {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(32, 57, 79, 0.08);
   }
 
   @keyframes fadeSlideUp {
@@ -72,12 +96,12 @@
     to { opacity: 1; transform: translateX(0); }
   }
   @keyframes slotFadeIn {
-    from { opacity: 0; transform: translateY(5px); }
+    from { opacity: 0; transform: translateY(4px); }
     to { opacity: 1; transform: translateY(0); }
   }
   @keyframes popScale {
-    0% { transform: scale(0.94); }
-    60% { transform: scale(1.02); }
+    0% { transform: scale(0.93); }
+    65% { transform: scale(1.02); }
     100% { transform: scale(1); }
   }
   @keyframes softFade {
@@ -93,109 +117,230 @@
 
   .page-shell {
     width: 100%;
-    max-width: 1040px;
+    max-width: 1060px;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 16px;
   }
+  .page-shell > *,
+  .info-pane,
+  .calendar-pane,
+  .slots-pane,
+  .form-pane,
+  .form-sum-info,
+  .lookup-top > *,
+  .confirm-row > * {
+    min-width: 0;
+  }
 
-  /* 상단 단계 표시 */
+  .event-title,
+  .event-desc,
+  .confirm-title,
+  .confirm-sub,
+  .lookup-desc,
+  .cal-footnote,
+  .field-hint,
+  .slots-placeholder,
+  .my-booking-datetime {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  /* 상단 단계 표시 (TDS 토널 카드, 테두리 제거) */
   .step-bar {
     width: 100%;
-    max-width: 1040px;
+    max-width: 1060px;
+    background: var(--surface);
+    border: none;
+    border-radius: 20px;
+    box-shadow: var(--shadow-card);
+    padding: 16px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    animation: fadeSlideUp 0.32s var(--ease-out) both;
+    transition: max-width 0.28s var(--ease-out);
+  }
+  .step-bar.mode-form { max-width: 840px; }
+  .step-bar-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 0 2px;
-    animation: fadeSlideUp 0.32s var(--ease-out) both;
-    transition: max-width 0.28s var(--ease-out);
   }
-  .step-bar.mode-form { max-width: 820px; }
+  .step-status-pill {
+    display: inline-flex;
+    align-items: center;
+    background: var(--sky-soft);
+    border: none;
+    color: var(--brand-text);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+    padding: 6px 12px;
+    border-radius: 99px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .step-lookup-btn {
+    min-height: 36px;
+    padding: 6px 14px;
+    border-radius: 10px;
+    border: none;
+    background: var(--surface-muted);
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: background-color 0.14s var(--ease-press), color 0.14s var(--ease-press), transform 0.14s var(--ease-press);
+  }
+  .step-lookup-btn:hover { background: var(--surface-hover); color: var(--text); }
+  .step-lookup-btn:active { transform: scale(0.96); background: #dce0e5; }
+
   .step-list {
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    color: var(--text-muted);
+    gap: 10px;
+    width: 100%;
   }
   .step-item {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-weight: 500;
-    color: var(--text-muted);
-    transition: color 0.2s var(--ease-out);
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text-disabled);
+    background: transparent;
+    border: none;
+    padding: 4px 6px;
+    border-radius: 10px;
+    font-family: inherit;
+    white-space: nowrap;
+    cursor: default;
+    transition: color 0.2s var(--ease-out), background-color 0.16s var(--ease-out);
   }
   .step-item .num {
-    width: 20px;
-    height: 20px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
-    border: 1px solid var(--border-strong);
+    border: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 11px;
-    font-weight: 600;
-    background: var(--surface);
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    background: var(--surface-muted);
     color: var(--text-muted);
-    transition: background-color 0.22s var(--ease-out), border-color 0.22s var(--ease-out), color 0.22s var(--ease-out), transform 0.22s var(--ease-out);
+    flex-shrink: 0;
+    transition: background-color 0.22s var(--ease-out), color 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out), transform 0.22s var(--ease-out);
   }
-  .step-item.active { color: var(--text); font-weight: 600; }
+  .step-item.active { color: var(--text); font-weight: 700; }
   .step-item.active .num {
     background: var(--accent);
-    border-color: var(--accent);
     color: var(--accent-text);
-    transform: scale(1.05);
+    box-shadow: 0 0 0 4px var(--sky-soft);
   }
-  .step-item.done { color: var(--text-secondary); }
+  .step-item.done { color: var(--brand-text); cursor: pointer; }
+  .step-item.done:hover { background: var(--sky-soft); }
   .step-item.done .num {
-    background: var(--green-bg);
-    border-color: var(--green-bg);
-    color: var(--green-text);
+    background: var(--sky-soft);
+    color: var(--sky-text);
+    font-size: 0;
   }
-  .step-sep { color: var(--border-strong); font-size: 12px; }
+  .step-item.done .num::before {
+    content: '✓';
+    font-size: 12.5px;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .step-sep {
+    flex: 1;
+    height: 2px;
+    min-width: 12px;
+    background: var(--divider);
+    border-radius: 99px;
+    transition: background-color 0.24s var(--ease-out);
+  }
+  #st1.done + .step-sep,
+  #st2.done + .step-sep {
+    background: var(--sky);
+  }
 
-  /* 메인 예약 카드 */
+  /* 패널 상단 공통 단계 키커 */
+  .pane-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+  .pane-step-badge {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: none;
+    background: var(--sky-soft);
+    color: var(--sky-text);
+    font-size: 11px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* 메인 예약 카드 (테두리 없는 TDS 확산 그림자) */
   .booking-card {
     width: 100%;
-    max-width: 1040px;
+    max-width: 1060px;
     background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
+    border: none;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
     display: grid;
-    grid-template-columns: 280px 1fr 270px;
+    grid-template-columns: 292px 1fr 296px;
     overflow: hidden;
     animation: fadeSlideUp 0.36s var(--ease-out) 0.04s both;
-    transition: max-width 0.28s var(--ease-out), border-color 0.2s ease;
+    transition: max-width 0.28s var(--ease-out);
   }
   .booking-card.mode-form {
-    max-width: 820px;
+    max-width: 840px;
     grid-template-columns: 300px 1fr;
   }
   .booking-card.hidden { display: none; }
 
   /* 왼쪽 정보 패널 */
   .info-pane {
-    padding: 24px;
-    border-right: 1px solid var(--border);
+    padding: 28px 24px;
+    border-right: 1px solid var(--divider);
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 20px;
   }
   .host-row {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
   }
   .host-avatar {
-    width: 32px;
-    height: 32px;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
     background: var(--surface);
-    border: 1px solid var(--border);
+    box-shadow: 0 0 0 1px rgba(25, 31, 40, 0.06);
     overflow: hidden;
     display: flex;
     align-items: center;
@@ -212,134 +357,165 @@
     display: flex;
     flex-direction: column;
     min-width: 0;
+    gap: 1px;
   }
   .host-studio {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--text);
     line-height: 1.3;
   }
   .host-name {
-    font-size: 12px;
+    font-size: 12.5px;
+    font-weight: 500;
     color: var(--text-muted);
-    line-height: 1.3;
+    line-height: 1.35;
   }
 
   .event-title-wrap {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
   }
   .event-title-wrap.switching { animation: softFade 0.22s var(--ease-out); }
   .event-title {
-    font-size: 20px;
+    font-size: 24px;
     font-weight: 700;
     color: var(--text);
-    letter-spacing: -0.02em;
-    line-height: 1.3;
+    letter-spacing: -0.03em;
+    line-height: 1.32;
   }
   .event-desc {
-    font-size: 14px;
+    font-size: 14.5px;
     color: var(--text-secondary);
-    line-height: 1.5;
+    line-height: 1.55;
+    letter-spacing: -0.01em;
   }
 
-  /* 이벤트 종류 스위처 */
+  /* 레슨 종류 세그먼트 컨트롤 (TDS 토널 트랙, 컬러 테두리 제거) */
   .event-switcher {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    padding-top: 4px;
   }
   .event-switcher-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 600;
     color: var(--text-muted);
   }
   .copy-link-btn {
-    background: transparent;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 3px 8px;
-    font-size: 11px;
-    font-weight: 500;
+    background: var(--surface-muted);
+    border: none;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 11.5px;
+    font-weight: 600;
     color: var(--text-secondary);
     cursor: pointer;
     font-family: inherit;
-    transition: background-color 0.16s var(--ease-out), border-color 0.16s var(--ease-out), color 0.16s var(--ease-out), transform 0.12s var(--ease-out);
+    transition: background-color 0.14s var(--ease-press), color 0.14s var(--ease-press), transform 0.14s var(--ease-press);
   }
-  .copy-link-btn:hover {
-    background: var(--surface-subtle);
-    border-color: var(--border-strong);
-    color: var(--text);
-  }
-  .copy-link-btn:active { transform: scale(0.96); }
+  .copy-link-btn:hover { background: var(--surface-hover); color: var(--text); }
+  .copy-link-btn:active { transform: scale(0.95); }
   .event-pills {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 6px;
+    gap: 4px;
+    background: var(--surface-muted);
+    padding: 4px;
+    border-radius: 14px;
   }
   .event-pill {
-    padding: 8px 10px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text-secondary);
-    font-size: 13px;
-    font-weight: 500;
+    min-height: 54px;
+    padding: 8px 6px;
+    border-radius: 11px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
     cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
     text-align: center;
     font-family: inherit;
-    transition: background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out), color 0.18s var(--ease-out), transform 0.12s var(--ease-out);
+    transition: background-color 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out), color 0.18s var(--ease-out), transform 0.12s var(--ease-press);
   }
   .event-pill:hover:not(.active) {
-    border-color: var(--border-strong);
-    background: var(--bg);
-    color: var(--text);
+    background: rgba(255, 255, 255, 0.55);
+    color: var(--text-secondary);
   }
   .event-pill:active { transform: scale(0.97); }
   .event-pill.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--accent-text);
+    background: var(--surface);
+    color: var(--brand-text);
+    box-shadow: var(--shadow-float);
+  }
+  .pill-name {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+  .pill-sub {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    line-height: 1.2;
+  }
+  .event-pill.active .pill-sub {
+    color: var(--sky-text);
     font-weight: 600;
   }
 
   .meta-list {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding-top: 6px;
-    border-top: 1px solid var(--border);
+    gap: 11px;
+    padding-top: 16px;
+    border-top: 1px solid var(--divider);
   }
   .meta-item {
     display: flex;
     align-items: flex-start;
     gap: 10px;
     font-size: 13.5px;
+    font-weight: 500;
     color: var(--text-secondary);
+    line-height: 1.45;
   }
   .meta-item svg {
-    width: 16px;
-    height: 16px;
-    color: var(--text-muted);
+    width: 17px;
+    height: 17px;
+    color: var(--text-disabled);
     flex-shrink: 0;
     margin-top: 2px;
   }
   .meta-item.highlight {
-    color: var(--text);
-    font-weight: 600;
+    background: var(--sky-soft);
+    border: none;
+    border-radius: 14px;
+    padding: 12px 14px;
+    color: var(--brand-text);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    align-items: center;
     animation: fadeSlideUp 0.24s var(--ease-out);
   }
-  .meta-item.highlight svg { color: var(--text); }
+  .meta-item.highlight svg {
+    color: var(--sky-text);
+    margin-top: 0;
+  }
 
-  /* 중앙 달력 패널 */
+  /* 중앙 달력 패널 (회색 바둑판 제거, 투명 캔버스) */
   .calendar-pane {
-    padding: 24px;
-    border-right: 1px solid var(--border);
+    padding: 28px 26px;
+    border-right: 1px solid var(--divider);
     display: flex;
     flex-direction: column;
   }
@@ -348,61 +524,67 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 18px;
+    margin-bottom: 20px;
   }
   .cal-ym {
-    font-size: 16px;
+    font-size: 19px;
     font-weight: 700;
     color: var(--text);
-    letter-spacing: -0.01em;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
   }
   .cal-nav-group {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 6px;
   }
   .cal-nav-btn {
-    width: 32px;
-    height: 32px;
-    border-radius: var(--radius-sm);
-    border: 1px solid transparent;
-    background: transparent;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    border: none;
+    background: var(--surface-muted);
     color: var(--text-secondary);
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: background-color 0.16s var(--ease-out), color 0.16s var(--ease-out), transform 0.12s var(--ease-out);
+    transition: background-color 0.14s var(--ease-press), color 0.14s var(--ease-press), transform 0.14s var(--ease-press), opacity 0.16s var(--ease-out);
   }
-  .cal-nav-btn:hover { background: var(--surface-subtle); color: var(--text); }
-  .cal-nav-btn:active { transform: scale(0.92); }
+  .cal-nav-btn:hover:not(:disabled) { background: var(--surface-hover); color: var(--text); }
+  .cal-nav-btn:active:not(:disabled) { transform: scale(0.92); background: #dce0e5; }
+  .cal-nav-btn:disabled { opacity: 0.32; cursor: not-allowed; }
 
   .cal-dow-grid,
   .cal-day-grid {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 6px;
   }
   .cal-dow-grid { margin-bottom: 8px; }
+  .cal-day-grid { margin-bottom: 18px; }
   .cal-day-grid.slide-next { animation: calSlideNext 0.2s var(--ease-out); }
   .cal-day-grid.slide-prev { animation: calSlidePrev 0.2s var(--ease-out); }
   .dow {
     text-align: center;
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 600;
     color: var(--text-muted);
     padding: 4px 0;
   }
-  .dow.sun { color: var(--text-disabled); }
+  .dow.sun { color: var(--sun-text); }
+  .dow.sat { color: var(--sky-text); }
 
   .day {
+    min-height: 44px;
     aspect-ratio: 1;
-    border-radius: var(--radius-sm);
-    border: 1px solid transparent;
-    background: var(--surface-subtle);
+    border-radius: 14px;
+    border: none;
+    background: transparent;
     color: var(--text);
-    font-size: 14px;
-    font-weight: 500;
+    font-size: 15px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
     cursor: pointer;
     display: flex;
     flex-direction: column;
@@ -410,119 +592,216 @@
     justify-content: center;
     position: relative;
     font-family: inherit;
-    transition: background-color 0.16s var(--ease-out), border-color 0.16s var(--ease-out), color 0.16s var(--ease-out), transform 0.14s var(--ease-out);
+    transition: background-color 0.15s var(--ease-press), color 0.15s var(--ease-press), box-shadow 0.15s var(--ease-press), transform 0.14s var(--ease-press);
   }
   .day:hover:not(.past):not(.empty):not(.selected) {
-    border-color: var(--accent);
-    background: var(--surface);
-    transform: translateY(-1px);
+    background: var(--sky-soft);
+    color: var(--brand-text);
   }
-  .day:active:not(.past):not(.empty) { transform: scale(0.94); }
+  .day:active:not(.past):not(.empty) {
+    transform: scale(0.92);
+    background: var(--sky-soft-press);
+  }
   .day.empty { background: transparent; cursor: default; pointer-events: none; }
-  .day.past { background: transparent; color: var(--text-disabled); cursor: not-allowed; }
+  .day.past { background: transparent; color: #cdd3da; cursor: not-allowed; font-weight: 500; }
+  .day.closed { color: #e5b4b9; }
+  .day.today:not(.past):not(.selected) {
+    background: var(--sky-soft);
+    color: var(--brand-text);
+    font-weight: 700;
+  }
   .day.today::after {
     content: '';
     width: 4px;
     height: 4px;
     border-radius: 50%;
-    background: var(--text);
+    background: var(--sky);
     position: absolute;
     bottom: 6px;
     transition: background-color 0.16s var(--ease-out);
   }
-  .day.past.today::after { background: var(--text-disabled); }
+  .day.past.today::after { background: #d1d6db; }
   .day.selected {
     background: var(--accent);
     color: var(--accent-text);
     font-weight: 700;
+    box-shadow: var(--shadow-brand);
     animation: popScale 0.22s var(--ease-out);
   }
-  .day.selected.today::after { background: var(--accent-text); }
+  .day.selected:active {
+    background: var(--accent-press);
+    transform: scale(0.94);
+  }
+  .day.selected.today::after { background: var(--sky-light); }
 
   .cal-footnote {
     margin-top: auto;
-    padding-top: 16px;
-    font-size: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--surface-subtle);
+    font-size: 12.5px;
     color: var(--text-muted);
-  }
-
-  /* 오른쪽 시간 슬롯 패널 */
-  .slots-pane {
-    padding: 24px 20px;
     display: flex;
     flex-direction: column;
-    max-height: 490px;
+    gap: 6px;
+    line-height: 1.45;
+  }
+  .cal-legend {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .legend-dot.today { background: var(--sky); }
+  .legend-dot.closed { background: #d5dbe2; }
+
+  /* 오른쪽 시간 슬롯 패널 (상단 띠 제거, 깔끔한 순백 면) */
+  .slots-pane {
+    padding: 28px 22px;
+    display: flex;
+    flex-direction: column;
+    max-height: 580px;
+    background: var(--surface);
   }
   .booking-card.returning .slots-pane { animation: paneReturn 0.24s var(--ease-out); }
   .slots-header {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
     gap: 8px;
   }
-  .slots-title { font-size: 15px; font-weight: 700; color: var(--text); }
-  .slots-sub { font-size: 12px; color: var(--text-muted); transition: opacity 0.2s var(--ease-out); }
+  .slots-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.025em;
+  }
+  .slots-header.has-date .slots-title {
+    color: var(--brand-text);
+    font-size: 18px;
+  }
+  .slots-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    transition: opacity 0.2s var(--ease-out);
+    white-space: nowrap;
+  }
+  .slots-sub:not(:empty) {
+    background: var(--sky-soft);
+    border: none;
+    color: var(--sky-text);
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
   .slots-scroll {
     flex: 1;
     overflow-y: auto;
     padding-right: 4px;
   }
   .slots-scroll::-webkit-scrollbar { width: 5px; }
-  .slots-scroll::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+  .slots-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+  .slots-group { margin-bottom: 16px; }
+  .slots-group:last-child { margin-bottom: 0; }
+  .slots-group-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin: 2px 0 8px 2px;
+  }
 
   .slots-list {
     display: flex;
     flex-direction: column;
     gap: 8px;
   }
+  /* TDS 토널 시간 칩 (사각 테두리 제거, 보이스피치 하늘색 점 통일) */
   .slot-btn {
     width: 100%;
-    padding: 11px 14px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border);
-    background: var(--surface);
+    min-height: 48px;
+    padding: 12px 15px;
+    border-radius: 13px;
+    border: 1.5px solid transparent;
+    background: var(--surface-subtle);
     color: var(--text);
-    font-size: 14px;
+    font-size: 14.5px;
     font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 6px;
     font-family: inherit;
     opacity: 0;
     animation: slotFadeIn 0.22s var(--ease-out) forwards;
-    transition: border-color 0.16s var(--ease-out), background-color 0.16s var(--ease-out), color 0.16s var(--ease-out), transform 0.12s var(--ease-out);
+    transition: background-color 0.14s var(--ease-press), color 0.14s var(--ease-press), box-shadow 0.14s var(--ease-press), transform 0.14s var(--ease-press);
   }
-  .slot-btn .slot-time { display: inline-flex; align-items: center; gap: 8px; }
+  .slot-btn .slot-time { display: inline-flex; align-items: center; gap: 9px; min-width: 0; }
   .slot-btn .slot-dot {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--green-dot);
+    background: var(--sky);
     flex-shrink: 0;
-    transition: transform 0.16s var(--ease-out), background-color 0.16s var(--ease-out);
+    transition: transform 0.14s var(--ease-press), background-color 0.14s var(--ease-press);
   }
-  .slot-btn:hover:not(.booked) { border-color: var(--accent); background: var(--bg); }
+  .slot-arrow {
+    font-size: 18px;
+    line-height: 1;
+    color: var(--text-disabled);
+    font-weight: 500;
+    transition: color 0.14s var(--ease-press), transform 0.14s var(--ease-press);
+  }
+  .slot-btn:hover:not(.booked) {
+    background: var(--sky-soft);
+    color: var(--brand-text);
+  }
   .slot-btn:hover:not(.booked) .slot-dot { transform: scale(1.25); }
-  .slot-btn:active:not(.booked) { transform: scale(0.985); }
-  .slot-btn.selected { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
-  .slot-btn.selected .slot-dot { background: var(--accent-text); }
+  .slot-btn:hover:not(.booked) .slot-arrow { color: var(--brand-text); transform: translateX(2px); }
+  .slot-btn:active:not(.booked) {
+    transform: scale(0.975);
+    background: var(--sky-soft-press);
+  }
+  .slot-btn.selected {
+    background: var(--accent);
+    color: var(--accent-text);
+    box-shadow: var(--shadow-brand);
+  }
+  .slot-btn.selected .slot-dot { background: var(--sky-light); }
+  .slot-btn.selected .slot-arrow { color: var(--accent-text); }
   .slot-btn.booked {
-    background: var(--bg);
-    border-color: var(--border);
+    background: #f9fafb;
     color: var(--text-disabled);
     cursor: not-allowed;
     font-weight: 500;
   }
-  .slot-btn.booked .slot-dot { background: var(--border-strong); }
+  .slot-btn.booked .slot-dot { background: #d1d6db; }
+  .slot-btn.booked .slot-time { text-decoration: line-through; }
   .slot-badge {
     font-size: 11px;
-    font-weight: 500;
+    font-weight: 600;
     color: var(--text-muted);
-    background: var(--surface-subtle);
-    padding: 2px 7px;
-    border-radius: 99px;
+    background: transparent;
+    padding: 2px 4px;
+    flex-shrink: 0;
   }
 
   .slots-placeholder {
@@ -534,15 +813,29 @@
     justify-content: center;
     text-align: center;
     color: var(--text-muted);
-    font-size: 13.5px;
-    gap: 10px;
-    padding: 16px;
+    font-size: 14px;
+    line-height: 1.5;
+    gap: 12px;
+    padding: 20px 14px;
+    background: var(--surface-subtle);
+    border-radius: var(--radius-inner);
     animation: softFade 0.22s var(--ease-out);
   }
+  .placeholder-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: var(--sky-soft);
+    border: none;
+    color: var(--sky-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
   .spinner {
-    width: 18px;
-    height: 18px;
-    border: 2px solid var(--border);
+    width: 22px;
+    height: 22px;
+    border: 2.5px solid var(--sky-soft-press);
     border-top-color: var(--accent);
     border-radius: 50%;
     animation: spin 0.65s linear infinite;
@@ -550,8 +843,8 @@
     flex-shrink: 0;
   }
   .btn-spinner {
-    width: 14px;
-    height: 14px;
+    width: 15px;
+    height: 15px;
     border: 2px solid rgba(255, 255, 255, 0.35);
     border-top-color: #ffffff;
     border-radius: 50%;
@@ -560,12 +853,12 @@
     flex-shrink: 0;
   }
 
-  /* 오른쪽 예약 정보 입력 폼 패널 (Step 2) */
+  /* 오른쪽 예약 정보 입력 폼 패널 */
   .form-pane {
-    padding: 24px 28px;
+    padding: 28px 32px;
     display: none;
     flex-direction: column;
-    gap: 14px;
+    gap: 18px;
   }
   .booking-card.mode-form .calendar-pane,
   .booking-card.mode-form .slots-pane { display: none; }
@@ -573,43 +866,134 @@
     display: flex;
     animation: paneEnter 0.26s var(--ease-out);
   }
+  .form-pane .pane-kicker { margin-bottom: -8px; }
+  .form-heading {
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.03em;
+    line-height: 1.32;
+  }
 
-  .form-heading { font-size: 17px; font-weight: 700; color: var(--text); }
-  .field-group { display: flex; flex-direction: column; gap: 5px; }
-  .field-label { font-size: 13px; font-weight: 600; color: var(--text); }
-  .field-label .req { color: var(--text-muted); font-weight: 500; margin-left: 2px; }
-  .field-hint { font-size: 12px; color: var(--text-muted); line-height: 1.4; }
+  .form-summary-banner {
+    background: var(--sky-soft);
+    border: none;
+    border-radius: var(--radius-inner);
+    padding: 15px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .form-sum-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .form-sum-badge {
+    align-self: flex-start;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--sky-text);
+    background: var(--surface);
+    border: none;
+    padding: 2px 9px;
+    border-radius: 99px;
+  }
+  .form-sum-dt {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--brand-text);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.015em;
+    line-height: 1.4;
+    word-break: keep-all;
+  }
+  .dt-time { white-space: nowrap; }
+  .dt-sep { margin: 0 5px; color: var(--sky-text); opacity: 0.65; }
+  .form-sum-change {
+    min-height: 36px;
+    padding: 6px 13px;
+    border-radius: 10px;
+    border: none;
+    background: var(--surface);
+    box-shadow: var(--shadow-chip);
+    color: var(--brand-text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-family: inherit;
+    transition: background-color 0.14s var(--ease-press), transform 0.14s var(--ease-press);
+  }
+  .form-sum-change:hover { background: var(--surface-subtle); }
+  .form-sum-change:active { transform: scale(0.95); background: var(--sky-soft-press); }
+
+  .field-group { display: flex; flex-direction: column; gap: 7px; }
+  .field-label {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    letter-spacing: -0.01em;
+  }
+  .field-label .req {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--sky-text);
+    background: transparent;
+    padding: 0;
+    margin-left: 5px;
+  }
+  .field-hint { font-size: 12.5px; color: var(--text-muted); line-height: 1.45; }
   .field-input,
   .field-select,
   .field-textarea {
     width: 100%;
-    padding: 10px 12px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
+    min-height: 52px;
+    padding: 12px 16px;
+    border-radius: var(--radius-input);
+    border: 1.5px solid transparent;
+    background: var(--surface-subtle);
     color: var(--text);
-    font-size: 14px;
+    font-size: 15px;
+    font-weight: 500;
     font-family: inherit;
-    transition: border-color 0.16s var(--ease-out), box-shadow 0.16s var(--ease-out);
+    transition: border-color 0.16s var(--ease-out), background-color 0.16s var(--ease-out), box-shadow 0.16s var(--ease-out);
   }
+  .field-input::placeholder,
+  .field-textarea::placeholder { color: var(--text-disabled); font-weight: 400; }
+  .field-input:hover:not(:focus),
+  .field-select:hover:not(:focus),
+  .field-textarea:hover:not(:focus) { background: #edf0f3; }
   .field-input:focus,
   .field-select:focus,
   .field-textarea:focus {
     outline: none;
+    background: var(--surface);
     border-color: var(--accent);
-    box-shadow: 0 0 0 2px rgba(17, 24, 39, 0.1);
+    box-shadow: 0 0 0 4px var(--brand-ring);
   }
-  .field-textarea { resize: vertical; min-height: 76px; }
+  .field-select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 40px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7684' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    cursor: pointer;
+  }
+  .field-textarea { resize: vertical; min-height: 92px; line-height: 1.5; }
 
   .form-error {
     display: none;
-    padding: 10px 12px;
-    border-radius: var(--radius-sm);
+    padding: 12px 15px;
+    border-radius: 12px;
     background: var(--red-bg);
-    border: 1px solid var(--red-border);
+    border: none;
     color: var(--red-text);
-    font-size: 13px;
-    font-weight: 500;
+    font-size: 13.5px;
+    font-weight: 600;
   }
   .form-error.show { display: block; animation: fadeSlideUp 0.2s var(--ease-out); }
 
@@ -619,65 +1003,91 @@
     justify-content: flex-end;
     gap: 10px;
     margin-top: 4px;
-    padding-top: 12px;
-    border-top: 1px solid var(--border);
+    padding-top: 16px;
+    border-top: 1px solid var(--divider);
   }
   .btn-ghost {
-    padding: 10px 16px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border);
-    background: var(--surface);
+    min-height: 54px;
+    padding: 12px 22px;
+    border-radius: var(--radius-btn);
+    border: none;
+    background: var(--surface-muted);
     color: var(--text-secondary);
-    font-size: 14px;
-    font-weight: 600;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
     cursor: pointer;
     font-family: inherit;
-    transition: background-color 0.16s var(--ease-out), color 0.16s var(--ease-out), border-color 0.16s var(--ease-out), transform 0.12s var(--ease-out);
+    transition: background-color 0.14s var(--ease-press), color 0.14s var(--ease-press), transform 0.14s var(--ease-press);
   }
-  .btn-ghost:hover { background: var(--surface-subtle); border-color: var(--border-strong); color: var(--text); }
-  .btn-ghost:active { transform: scale(0.98); }
+  .btn-ghost:hover { background: var(--surface-hover); color: var(--text); }
+  .btn-ghost:active { transform: scale(0.975); background: #dce0e5; }
   .btn-primary {
-    padding: 10px 20px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--accent);
+    min-height: 54px;
+    padding: 12px 24px;
+    border-radius: var(--radius-btn);
+    border: none;
     background: var(--accent);
     color: var(--accent-text);
-    font-size: 14px;
-    font-weight: 600;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
     cursor: pointer;
-    font-family: inherit;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    transition: background-color 0.16s var(--ease-out), opacity 0.16s var(--ease-out), transform 0.12s var(--ease-out);
+    font-family: inherit;
+    box-shadow: var(--shadow-btn);
+    transition: background-color 0.14s var(--ease-press), box-shadow 0.14s var(--ease-press), opacity 0.14s var(--ease-out), transform 0.14s var(--ease-press);
   }
   .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
-  .btn-primary:active:not(:disabled) { transform: scale(0.985); }
-  .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-primary:active:not(:disabled) {
+    transform: scale(0.975);
+    background: var(--accent-press);
+    box-shadow: none;
+  }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
 
-  /* 예약 완료 확인 화면 */
+  /* 예약 전 확인 / 완료 확인 화면 */
   .confirm-card {
     display: none;
     width: 100%;
-    max-width: 500px;
+    max-width: 520px;
     background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 32px 28px;
+    border: none;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    padding: 36px 28px;
     text-align: center;
   }
   .confirm-card.show { display: block; animation: fadeSlideUp 0.32s var(--ease-out) both; }
+  .stage-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 99px;
+    font-size: 12.5px;
+    font-weight: 600;
+    background: var(--sky-soft);
+    border: none;
+    color: var(--sky-text);
+    margin-bottom: 14px;
+  }
+  .stage-pill.done {
+    background: var(--green-bg);
+    color: var(--green-text);
+  }
   .confirm-icon {
-    width: 48px;
-    height: 48px;
+    width: 56px;
+    height: 56px;
     border-radius: 50%;
     background: var(--green-bg);
     color: var(--green-text);
-    display: inline-flex;
+    display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 16px;
+    margin: 0 auto 16px;
     animation: popScale 0.35s var(--ease-out) 0.08s both;
   }
   .confirm-icon polyline {
@@ -685,30 +1095,45 @@
     stroke-dashoffset: 28;
     animation: checkDraw 0.34s var(--ease-out) 0.18s forwards;
   }
-  .confirm-title { font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
-  .confirm-sub { font-size: 14px; color: var(--text-secondary); margin-bottom: 24px; }
+  .confirm-title {
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.03em;
+    line-height: 1.32;
+    margin-bottom: 6px;
+  }
+  .confirm-sub { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 24px; }
   .confirm-details {
     text-align: left;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    padding: 16px 0;
+    background: var(--surface-subtle);
+    border: none;
+    border-radius: var(--radius-inner);
+    padding: 20px 22px;
     margin-bottom: 24px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
   }
   .confirm-row {
     display: grid;
     grid-template-columns: 88px 1fr;
     gap: 12px;
-    font-size: 14px;
+    font-size: 14.5px;
   }
-  .confirm-key { color: var(--text-muted); font-weight: 500; }
-  .confirm-val { color: var(--text); font-weight: 600; word-break: break-word; }
+  .confirm-key { color: var(--text-muted); font-weight: 600; }
+  .confirm-val {
+    color: var(--text);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .confirm-val.val-highlight { color: var(--sky-text); }
 
-  /* 예약 전 최종 확인 화면 */
   .review-actions {
     display: flex;
+    flex-direction: row-reverse;
     gap: 10px;
   }
   .review-actions .btn-primary, .review-actions .btn-ghost { flex: 1; }
@@ -716,47 +1141,62 @@
   /* 예약 확인 (조회) 섹션 */
   .lookup-card {
     width: 100%;
-    max-width: 1040px;
+    max-width: 1060px;
     background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 22px 24px;
+    border: none;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    padding: 24px 28px;
     display: flex;
     flex-direction: column;
     gap: 16px;
     animation: fadeSlideUp 0.36s var(--ease-out) 0.08s both;
     transition: max-width 0.28s var(--ease-out);
   }
-  .lookup-card.mode-form { max-width: 820px; }
+  .lookup-card.mode-form { max-width: 840px; }
+  .lookup-card.mode-form .lookup-form { max-width: 360px; }
   .lookup-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 14px;
+    gap: 16px;
   }
-  .lookup-title { font-size: 16px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
-  .lookup-desc { font-size: 13.5px; color: var(--text-muted); margin-top: 2px; }
+  .lookup-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.025em;
+  }
+  .lookup-desc { font-size: 13.5px; color: var(--text-muted); margin-top: 3px; }
   .lookup-form {
     display: flex;
     align-items: center;
     gap: 8px;
     width: 100%;
-    max-width: 380px;
+    max-width: 400px;
   }
-  .lookup-input { flex: 1; min-width: 0; }
-  .lookup-btn { flex-shrink: 0; white-space: nowrap; }
+  .lookup-input { flex: 1; min-width: 0; min-height: 50px; }
+  .lookup-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+    min-height: 50px;
+    padding: 0 22px;
+    border-radius: var(--radius-input);
+    font-size: 14.5px;
+    box-shadow: none;
+  }
 
   .lookup-results { display: none; }
   .lookup-results.show { display: block; }
   .lookup-placeholder {
-    padding: 20px 16px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border);
-    background: var(--bg);
+    padding: 22px 16px;
+    border-radius: var(--radius-inner);
+    border: none;
+    background: var(--surface-subtle);
     text-align: center;
     color: var(--text-muted);
-    font-size: 13.5px;
+    font-size: 14px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -766,21 +1206,21 @@
   .my-booking-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    gap: 12px;
   }
   .my-booking-card {
-    border: 1px solid var(--border);
-    background: var(--bg);
-    border-radius: var(--radius-sm);
-    padding: 14px 16px;
+    border: none;
+    background: var(--surface-subtle);
+    border-radius: var(--radius-inner);
+    padding: 18px 20px;
     display: flex;
     flex-direction: column;
     gap: 8px;
     opacity: 0;
     animation: slotFadeIn 0.22s var(--ease-out) forwards;
-    transition: border-color 0.16s var(--ease-out), background-color 0.16s var(--ease-out);
+    transition: background-color 0.16s var(--ease-out), box-shadow 0.16s var(--ease-out);
   }
-  .my-booking-card:hover { border-color: var(--border-strong); background: var(--surface); }
+  .my-booking-card:hover { background: var(--surface); box-shadow: var(--shadow-float); }
   .my-booking-head {
     display: flex;
     align-items: center;
@@ -790,41 +1230,44 @@
   .my-booking-type {
     font-size: 12px;
     font-weight: 600;
-    color: var(--text);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    padding: 2px 8px;
-    border-radius: 6px;
+    color: var(--brand-text);
+    background: var(--sky-soft);
+    border: none;
+    padding: 4px 10px;
+    border-radius: 99px;
   }
   .my-booking-status {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 600;
     color: var(--green-text);
     background: var(--green-bg);
-    padding: 2px 8px;
+    padding: 4px 10px;
     border-radius: 99px;
   }
   .my-booking-status-dot {
-    width: 5px;
-    height: 5px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
     background: var(--green-dot);
   }
   .my-booking-datetime {
-    font-size: 14.5px;
+    font-size: 15.5px;
     font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.015em;
     color: var(--text);
   }
   .my-booking-name {
-    font-size: 13px;
+    font-size: 13.5px;
     color: var(--text-secondary);
   }
 
   .page-footer {
-    font-size: 12px;
+    font-size: 12.5px;
+    font-weight: 500;
     color: var(--text-muted);
     text-align: center;
     margin-top: 4px;
@@ -843,36 +1286,79 @@
 
   /* 태블릿 반응형 */
   @media (max-width: 920px) {
-    .booking-card { grid-template-columns: 1fr 260px; }
+    .booking-card { grid-template-columns: 1fr 276px; }
     .info-pane {
       grid-column: 1 / -1;
       border-right: none;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--divider);
     }
-    .booking-card.mode-form { grid-template-columns: 1fr; max-width: 600px; }
-    .step-bar.mode-form, .lookup-card.mode-form { max-width: 600px; }
+    .booking-card.mode-form { grid-template-columns: 1fr; max-width: 620px; }
+    .step-bar.mode-form, .lookup-card.mode-form { max-width: 620px; }
   }
 
-  /* 모바일 반응형 (390px 포함) */
+  /* 모바일 반응형 (640px 이하) */
   @media (max-width: 640px) {
-    body { padding: 16px 12px 36px; justify-content: flex-start; }
-    .booking-card { grid-template-columns: 1fr; }
-    .info-pane, .calendar-pane, .slots-pane, .form-pane { padding: 18px 16px; }
-    .lookup-card { padding: 18px 16px; }
-    .calendar-pane { border-right: none; border-bottom: 1px solid var(--border); }
+    body { padding: 12px 12px 44px; justify-content: flex-start; }
+    .page-shell { gap: 12px; }
+    .step-bar { padding: 14px 16px; gap: 12px; border-radius: 18px; }
+    .step-status-pill { font-size: 12px; padding: 5px 10px; }
+    .step-lookup-btn { min-height: 34px; padding: 5px 11px; font-size: 12px; }
+    .step-list { gap: 6px; }
+    .step-item { font-size: 12.5px; gap: 5px; padding: 2px 2px; }
+    .step-item .num { width: 22px; height: 22px; font-size: 11px; }
+    .step-sep { min-width: 8px; }
+    .booking-card { grid-template-columns: minmax(0, 1fr); border-radius: 20px; }
+    .info-pane { padding: 18px 16px; gap: 14px; }
+    .booking-card.mode-form .info-pane { padding: 14px 16px; }
+    .booking-card.mode-form .info-pane .event-title-wrap,
+    .booking-card.mode-form .info-pane .event-switcher,
+    .booking-card.mode-form .info-pane .meta-list { display: none; }
+    .event-title { font-size: 21px; }
+    .meta-list { padding-top: 12px; gap: 9px; }
+    .calendar-pane, .slots-pane, .form-pane { padding: 20px 16px; }
+    .cal-nav-btn { width: 44px; height: 44px; }
+    .day {
+      aspect-ratio: auto;
+      width: 100%;
+      height: 46px;
+      min-height: 46px;
+      min-width: 0;
+      padding: 0;
+      font-size: 15px;
+      border-radius: 12px;
+    }
+    .calendar-pane { border-right: none; border-bottom: 1px solid var(--divider); }
     .slots-pane { max-height: none; }
-    .slots-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .slot-btn { padding: 10px; font-size: 13px; }
+    .slots-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .slot-btn {
+      min-width: 0;
+      min-height: 48px;
+      padding: 10px 8px;
+      font-size: 13.5px;
+      white-space: nowrap;
+    }
+    .slot-btn:not(.booked) { justify-content: center; }
+    .slot-btn.booked { justify-content: space-between; }
+    .slot-btn .slot-time { gap: 5px; }
+    .slot-badge { padding: 2px 4px; }
+    .slot-arrow { display: none; }
+    .form-summary-banner { padding: 14px 15px; }
+    .form-sum-dt { font-size: 13.5px; }
+    .form-sum-dt .dt-sep { display: none; }
+    .form-sum-dt .dt-time { display: block; color: var(--sky-text); margin-top: 2px; }
+    .field-input, .field-select, .field-textarea { font-size: 16px; }
     .form-actions { flex-direction: column-reverse; align-items: stretch; }
     .btn-primary:not(.lookup-btn), .btn-ghost { width: 100%; text-align: center; }
-    .confirm-card { padding: 24px 18px; }
+    .confirm-card { padding: 28px 20px; border-radius: 20px; }
     .confirm-row { grid-template-columns: 74px 1fr; }
-    .lookup-form { max-width: none; }
+    .lookup-card { padding: 20px 16px; border-radius: 20px; }
+    .lookup-form, .lookup-card.mode-form .lookup-form { max-width: none; }
     .review-actions { flex-direction: column; }
     .my-booking-list { grid-template-columns: 1fr; }
   }
-  /* 임베드 모드(?embed=1): 메인페이지 안에서 보일 때 바깥 여백 제거 — 단, 단계 표시가 위쪽에 붙지 않게 위쪽 여백은 24px 유지 */
-  body.embed { padding: 24px 0 32px; justify-content: flex-start; background: transparent; min-height: 0; scrollbar-width: none; }
+
+  /* 임베드 모드(?embed=1) */
+  body.embed { padding: 20px 0 32px; justify-content: flex-start; background: transparent; min-height: 0; scrollbar-width: none; }
   body.embed::-webkit-scrollbar { display: none; }
   html.embed { scrollbar-width: none; }
   html.embed::-webkit-scrollbar { display: none; }
@@ -883,25 +1369,345 @@
   body.embed .my-booking-card { border: none; box-shadow: none; }
   body.embed .info-pane { border-right: none; }
   body.embed .step-bar { display: none; }
-  /* 시간 선택해도 카드 폭이 바뀌지 않게 폼 단계도 같은 폭으로 고정, 폼 입력칸은 가운데 560px로 유지 */
   body.embed .booking-card.mode-form,
   body.embed .lookup-card.mode-form,
   body.embed .step-bar.mode-form { max-width: 1040px; }
   body.embed .booking-card.mode-form .form-pane { max-width: 560px; width: 100%; margin: 0 auto; }
-  /* 예약 확인 입력줄을 카드 폭에 맞게 쭉 늘림 */
   body.embed .lookup-form { max-width: none; }
+  /* === 홈페이지 삽입용 콤팩트 TDS 오버라이드 === */
+  :root {
+    --radius-card: 20px;
+    --radius-inner: 14px;
+    --radius-btn: 12px;
+    --radius-input: 12px;
+  }
+  body {
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 18px 14px 36px;
+  }
+  .page-shell {
+    max-width: 1000px;
+    gap: 12px;
+  }
+  /* 상단 단계 바 1줄 콤팩트 */
+  .step-bar {
+    max-width: 1000px;
+    border-radius: 16px;
+    padding: 10px 18px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .step-bar.mode-form { max-width: 780px; }
+  .step-list {
+    order: 1;
+    width: auto;
+    flex: 1;
+    max-width: 340px;
+    gap: 6px;
+  }
+  .step-bar-top {
+    order: 2;
+    justify-content: flex-end;
+    flex-shrink: 0;
+    gap: 8px;
+  }
+  .step-item { font-size: 12.5px; gap: 6px; padding: 3px 5px; }
+  .step-item .num { width: 22px; height: 22px; font-size: 11px; }
+  .step-item.done .num::before { font-size: 11.5px; }
+  .step-item.active .num { box-shadow: 0 0 0 3px var(--sky-soft); }
+  .step-status-pill { font-size: 12px; padding: 4px 10px; }
+  .step-lookup-btn { min-height: 30px; padding: 4px 11px; font-size: 12px; border-radius: 8px; }
+
+  /* 3단 Cal.com 나란히 카드 콤팩트 */
+  .booking-card {
+    max-width: 1000px;
+    border-radius: var(--radius-card);
+    grid-template-columns: 256px 1fr 252px;
+  }
+  .booking-card.mode-form {
+    max-width: 780px;
+    grid-template-columns: 268px 1fr;
+  }
+  .info-pane { padding: 20px 18px; gap: 14px; }
+  .host-row { gap: 10px; }
+  .host-avatar { width: 36px; height: 36px; }
+  .host-studio { font-size: 13.5px; }
+  .host-name { font-size: 12px; }
+  .event-title-wrap { gap: 5px; }
+  .event-title { font-size: 20px; }
+  .event-desc { font-size: 13px; line-height: 1.48; }
+  .event-switcher { gap: 6px; }
+  .event-switcher-head { font-size: 12px; }
+  .copy-link-btn { padding: 4px 8px; font-size: 11px; border-radius: 7px; }
+  .event-pills { padding: 3px; border-radius: 12px; gap: 3px; }
+  .event-pill { min-height: 44px; padding: 6px 5px; border-radius: 9px; gap: 1px; }
+  .pill-name { font-size: 13px; }
+  .pill-sub { font-size: 10.5px; }
+  .meta-list { padding-top: 12px; gap: 8px; }
+  .meta-item { font-size: 12.5px; gap: 8px; }
+  .meta-item svg { width: 15px; height: 15px; margin-top: 2px; }
+  .meta-item.highlight { padding: 9px 12px; border-radius: 11px; font-size: 12.5px; }
+
+  .pane-kicker { font-size: 11.5px; gap: 6px; margin-bottom: 10px; }
+  .pane-step-badge { width: 18px; height: 18px; font-size: 10.5px; }
+
+  .calendar-pane { padding: 20px 18px; }
+  .cal-header { margin-bottom: 12px; }
+  .cal-ym { font-size: 16.5px; }
+  .cal-nav-group { gap: 4px; }
+  .cal-nav-btn { width: 32px; height: 32px; border-radius: 9px; }
+  .cal-dow-grid { gap: 5px; margin-bottom: 5px; }
+  .dow { font-size: 12px; padding: 2px 0; }
+  .cal-day-grid { gap: 5px; margin-bottom: 12px; }
+  .day {
+    aspect-ratio: auto;
+    height: 41px;
+    min-height: 36px;
+    border-radius: 11px;
+    font-size: 13.5px;
+  }
+  .day.today::after { width: 3.5px; height: 3.5px; bottom: 5px; }
+  .cal-footnote { padding: 9px 11px; border-radius: 11px; font-size: 11.5px; gap: 4px; }
+  .cal-legend { font-size: 11px; gap: 10px; }
+
+  .slots-pane { padding: 20px 16px; max-height: 460px; }
+  .slots-header { margin-bottom: 10px; }
+  .slots-title { font-size: 15px; }
+  .slots-header.has-date .slots-title { font-size: 16px; }
+  .slots-sub:not(:empty) { font-size: 11.5px; padding: 3px 8px; }
+  .slots-group { margin-bottom: 10px; }
+  .slots-group-label { font-size: 11.5px; margin: 1px 0 6px 2px; }
+  .slots-list { gap: 6px; }
+  .slot-btn { min-height: 40px; padding: 8px 12px; border-radius: 10px; font-size: 13.5px; }
+  .slot-btn .slot-dot { width: 5.5px; height: 5.5px; }
+  .slot-arrow { font-size: 16px; }
+  .slot-badge { font-size: 10.5px; }
+  .slots-placeholder { min-height: 185px; font-size: 13px; padding: 14px 10px; border-radius: 12px; gap: 8px; }
+  .placeholder-icon { width: 36px; height: 36px; border-radius: 11px; }
+
+  /* 3단계 입력 폼 콤팩트 */
+  .form-pane { padding: 22px 24px; gap: 13px; }
+  .form-pane .pane-kicker { margin-bottom: -4px; }
+  .form-heading { font-size: 18px; }
+  .form-summary-banner { padding: 11px 14px; border-radius: 13px; gap: 10px; }
+  .form-sum-badge { font-size: 11px; padding: 2px 8px; }
+  .form-sum-dt { font-size: 13.5px; }
+  .form-sum-change { min-height: 32px; padding: 5px 11px; font-size: 12.5px; border-radius: 8px; }
+  .field-group { gap: 5px; }
+  .field-label { font-size: 13px; }
+  .field-label .req { font-size: 11.5px; }
+  .field-hint { font-size: 11.5px; }
+  .field-input, .field-select, .field-textarea {
+    min-height: 44px;
+    padding: 9px 13px;
+    border-radius: 12px;
+    font-size: 14px;
+  }
+  .field-select { padding-right: 36px; background-position: right 12px center; }
+  .field-textarea { min-height: 70px; }
+  .form-error { padding: 9px 12px; font-size: 12.5px; border-radius: 10px; }
+  .form-actions { padding-top: 12px; gap: 8px; }
+  .btn-primary, .btn-ghost {
+    min-height: 46px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-size: 14.5px;
+  }
+
+  /* 확인·완료·조회 콤팩트 */
+  .confirm-card { max-width: 480px; padding: 28px 22px; border-radius: var(--radius-card); }
+  .stage-pill { font-size: 12px; padding: 4px 11px; margin-bottom: 12px; }
+  .confirm-icon { width: 48px; height: 48px; margin-bottom: 12px; }
+  .confirm-title { font-size: 20px; margin-bottom: 4px; }
+  .confirm-sub { font-size: 13.5px; margin-bottom: 18px; }
+  .confirm-details { padding: 15px 17px; border-radius: 14px; gap: 11px; margin-bottom: 18px; }
+  .confirm-row { font-size: 13.5px; grid-template-columns: 78px 1fr; }
+
+  .lookup-card { max-width: 1000px; padding: 18px 20px; border-radius: var(--radius-card); gap: 12px; }
+  .lookup-card.mode-form { max-width: 780px; }
+  .lookup-title { font-size: 16px; }
+  .lookup-desc { font-size: 12.5px; margin-top: 2px; }
+  .lookup-form, .lookup-card.mode-form .lookup-form { max-width: 360px; }
+  .lookup-input { min-height: 44px; }
+  .lookup-btn { min-height: 44px; padding: 0 18px; font-size: 13.5px; }
+  .my-booking-card { padding: 14px 16px; border-radius: 14px; gap: 6px; }
+  .my-booking-datetime { font-size: 14px; }
+  .my-booking-name { font-size: 12.5px; }
+  .page-footer { font-size: 12px; margin-top: 2px; }
+
+  /* 중간 폭(홈페이지 좁은 컨테이너 641~900px): 달력·시간 나란히 유지 */
+  @media (max-width: 900px) {
+    .booking-card { grid-template-columns: 1fr 252px; }
+    .info-pane {
+      grid-column: 1 / -1;
+      border-right: none;
+      border-bottom: 1px solid var(--divider);
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding: 15px 18px;
+    }
+    .host-row { flex-shrink: 0; }
+    .event-title-wrap { flex: 1; min-width: 150px; }
+    .event-switcher { min-width: 214px; flex-shrink: 0; }
+    .meta-list {
+      width: 100%;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      padding-top: 8px;
+      gap: 6px 16px;
+    }
+    .meta-item.highlight { padding: 6px 10px; }
+    .calendar-pane { border-right: 1px solid var(--divider); border-bottom: none; }
+    .booking-card.mode-form { grid-template-columns: 1fr; max-width: 600px; }
+    .booking-card.mode-form .info-pane { flex-direction: row; }
+    .step-bar.mode-form, .lookup-card.mode-form { max-width: 600px; }
+  }
+
+  /* 좁은 단계 바 2줄 전환 */
+  @media (max-width: 760px) {
+    .step-bar {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+      padding: 12px 14px;
+    }
+    .step-bar-top { order: 1; justify-content: space-between; }
+    .step-list { order: 2; max-width: none; width: 100%; }
+  }
+
+  /* 모바일 (640px 이하) */
+  @media (max-width: 640px) {
+    body { padding: 12px 12px 36px; }
+    .page-shell { gap: 10px; }
+    .booking-card { grid-template-columns: minmax(0, 1fr); }
+    .info-pane { flex-direction: column; align-items: stretch; padding: 16px; gap: 12px; }
+    .meta-list { flex-direction: column; align-items: flex-start; gap: 6px; padding-top: 10px; }
+    .booking-card.mode-form .info-pane { padding: 13px 16px; }
+    .calendar-pane { border-right: none; border-bottom: 1px solid var(--divider); padding: 18px 16px; }
+    .cal-nav-btn { width: 42px; height: 42px; }
+    .day { height: 44px; min-height: 44px; border-radius: 11px; font-size: 14px; }
+    .slots-pane { max-height: none; padding: 18px 16px; }
+    .slot-btn { min-height: 46px; padding: 10px 8px; font-size: 13.5px; }
+    .form-pane { padding: 18px 16px; }
+    .field-input, .field-select, .field-textarea { font-size: 16px; }
+    .lookup-card { padding: 16px; }
+    .lookup-form, .lookup-card.mode-form .lookup-form { max-width: none; }
+    .confirm-card { padding: 24px 18px; }
+  }
+
+  /* 임베드 모드(?embed=1) 콤팩트 */
+  body.embed { padding: 16px 0 24px; justify-content: flex-start; background: transparent; min-height: 0; }
+  body.embed .step-bar { display: none; }
+  body.embed .booking-card.mode-form,
+  body.embed .lookup-card.mode-form,
+  body.embed .step-bar.mode-form { max-width: 1000px; }
+  body.embed .booking-card.mode-form .form-pane { max-width: 540px; width: 100%; margin: 0 auto; }
+  body.embed .lookup-form { max-width: none; }
+
+  /* === 모바일(430px 이하) 터치 & 잘림 방지 최적화 === */
+  @media (max-width: 430px) {
+    body { padding: 10px 10px 40px; }
+    .step-bar-top { flex-wrap: wrap; align-items: center; gap: 8px; }
+    .step-status-pill {
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+      word-break: keep-all;
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: 12.5px;
+      padding: 6px 11px;
+      line-height: 1.35;
+    }
+    .step-lookup-btn { min-height: 40px; padding: 6px 12px; font-size: 12.5px; }
+    .step-list { gap: 4px; align-items: center; }
+    .step-item {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 44px;
+      padding: 2px 4px;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+    .step-sep { margin-bottom: 18px; min-width: 10px; }
+    .copy-link-btn {
+      min-height: 36px;
+      padding: 6px 12px;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cal-dow-grid, .cal-day-grid { gap: 4px; }
+    .cal-nav-btn { width: 44px; height: 44px; }
+    .form-sum-change {
+      min-height: 44px;
+      padding: 8px 14px;
+      font-size: 13.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .confirm-row { display: flex; flex-direction: column; gap: 3px; font-size: 14.5px; }
+    body.embed { padding: 12px 0 24px; }
+    body.embed .booking-card,
+    body.embed .lookup-card,
+    body.embed .confirm-card { max-width: 100%; }
+  }
+
+  @media (max-width: 380px) {
+    .lookup-form,
+    .lookup-card.mode-form .lookup-form {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
+    .lookup-btn { width: 100%; min-height: 48px; }
+  }
+
+  @media (max-width: 350px) {
+    .slots-list { grid-template-columns: minmax(0, 1fr); }
+    .slot-btn:not(.booked) { justify-content: space-between; padding: 10px 14px; }
+    .event-pills { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (max-width: 430px) {
+    .step-bar { padding: 10px 12px; gap: 8px; }
+    .event-pill { min-height: 50px; padding: 7px 6px; }
+    .day { height: 44px; min-height: 44px; font-size: 14.5px; border-radius: 11px; }
+    .slot-btn { min-height: 46px; font-size: 13.5px; }
+    .field-input, .field-select, .field-textarea { font-size: 16px; min-height: 48px; }
+    .btn-primary, .btn-ghost { min-height: 48px; font-size: 15.5px; }
+    .lookup-btn { min-height: 48px; }
+    .copy-link-btn { padding: 6px 11px; }
+    .form-sum-change { padding: 8px 12px; }
+    .info-pane, .calendar-pane, .slots-pane, .form-pane, .lookup-card { padding: 16px 14px; }
+  }
 </style>
 </head>
 <body>
 <div class="page-shell">
   <!-- 상단 단계 표시 -->
   <div class="step-bar" id="stepBar">
-    <div class="step-list">
-      <div class="step-item active" id="st1"><span class="num">1</span> 날짜</div>
-      <span class="step-sep">/</span>
-      <div class="step-item" id="st2"><span class="num">2</span> 시간</div>
-      <span class="step-sep">/</span>
-      <div class="step-item" id="st3"><span class="num">3</span> 예약</div>
+    <div class="step-bar-top">
+      <span class="step-status-pill" id="stepStatusBadge">1단계 · 원하시는 날짜를 선택해 주세요</span>
+      <button type="button" class="step-lookup-btn" id="jumpLookupBtn">내 예약 확인</button>
+    </div>
+    <div class="step-list" role="navigation" aria-label="예약 단계">
+      <button type="button" class="step-item active" id="st1" aria-current="step"><span class="num">1</span><span class="step-label">날짜 선택</span></button>
+      <span class="step-sep" aria-hidden="true"></span>
+      <button type="button" class="step-item" id="st2"><span class="num">2</span><span class="step-label">시간 선택</span></button>
+      <span class="step-sep" aria-hidden="true"></span>
+      <button type="button" class="step-item" id="st3"><span class="num">3</span><span class="step-label">예약 정보</span></button>
     </div>
   </div>
 
@@ -930,8 +1736,8 @@
           <button type="button" class="copy-link-btn" id="copyLinkBtn">링크 복사</button>
         </div>
         <div class="event-pills" id="eventPills">
-          <button type="button" class="event-pill active" data-type="원데이 60분">원데이 60분</button>
-          <button type="button" class="event-pill" data-type="원데이 30분">원데이 30분</button>
+          <button type="button" class="event-pill active" data-type="원데이 60분"><span class="pill-name">원데이 60분</span><span class="pill-sub">추천 · 집중 레슨</span></button>
+          <button type="button" class="event-pill" data-type="원데이 30분"><span class="pill-name">원데이 30분</span><span class="pill-sub">가볍게 체험</span></button>
         </div>
       </div>
 
@@ -946,13 +1752,18 @@
         </div>
         <div class="meta-item">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-          <span>Asia/Seoul</span>
+          <span>한국 시간 기준 (서울)</span>
+        </div>
+        <div class="meta-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><line x1="10" y1="14" x2="14" y2="18"></line><line x1="14" y1="14" x2="10" y2="18"></line></svg>
+          <span>매주 일요일 휴무</span>
         </div>
       </div>
     </aside>
 
     <!-- 중앙: 달력 패널 -->
     <section class="calendar-pane" aria-label="날짜 선택">
+      <div class="pane-kicker"><span class="pane-step-badge">1</span><span>날짜 선택</span></div>
       <div class="cal-header">
         <div class="cal-ym" id="calYM"></div>
         <div class="cal-nav-group">
@@ -972,42 +1783,62 @@
         <span class="dow">수</span>
         <span class="dow">목</span>
         <span class="dow">금</span>
-        <span class="dow">토</span>
+        <span class="dow sat">토</span>
       </div>
       <div class="cal-day-grid" id="calGrid"></div>
-      <p class="cal-footnote">지난 날짜와 일요일(휴무)은 선택할 수 없어요.</p>
+      <div class="cal-footnote">
+        <div class="cal-legend">
+          <span class="legend-item"><span class="legend-dot today" aria-hidden="true"></span>오늘</span>
+          <span class="legend-item"><span class="legend-dot closed" aria-hidden="true"></span>선택 불가</span>
+        </div>
+        <p>지난 날짜와 일요일(휴무)은 선택할 수 없어요.</p>
+      </div>
     </section>
 
     <!-- 오른쪽: 시간 슬롯 패널 -->
     <section class="slots-pane" aria-label="시간 선택">
+      <div class="pane-kicker"><span class="pane-step-badge">2</span><span>시간 선택</span></div>
       <div class="slots-header">
-        <div class="slots-title" id="slotsTitle">시간 선택</div>
+        <div class="slots-title" id="slotsTitle">예약 가능 시간</div>
         <div class="slots-sub" id="slotsSub"></div>
       </div>
       <div class="slots-scroll" id="slotArea">
         <div class="slots-placeholder">
-          <span>날짜를 선택하면<br>예약 가능한 시간을 보여드려요.</span>
+          <span class="placeholder-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          </span>
+          <span>날짜를 선택하면<br>예약 가능한 시간이 바로 열려요.</span>
         </div>
       </div>
     </section>
 
     <!-- 오른쪽 (Step 2): 예약자 정보 입력 폼 -->
     <section class="form-pane" aria-label="예약자 정보 입력">
+      <div class="pane-kicker"><span class="pane-step-badge">3</span><span>예약자 정보 입력</span></div>
       <h2 class="form-heading">예약자 정보를 입력해 주세요</h2>
 
+      <div class="form-summary-banner" id="formSelectionBanner">
+        <div class="form-sum-info">
+          <span class="form-sum-badge" id="formSumType">원데이 60분</span>
+          <span class="form-sum-dt" id="formSumDateTime"></span>
+        </div>
+        <button type="button" class="form-sum-change" id="changeSlotBtn">변경</button>
+      </div>
+
       <div class="field-group">
-        <label class="field-label" for="fName">이름 <span class="req">*</span></label>
+        <label class="field-label" for="fName">이름 <span class="req">필수</span></label>
         <input type="text" class="field-input" id="fName" placeholder="이름을 입력해 주세요" autocomplete="name">
       </div>
 
       <div class="field-group">
-        <label class="field-label" for="fPhone">연락처 <span class="req">*</span></label>
-        <input type="tel" class="field-input" id="fPhone" placeholder="010-0000-0000" autocomplete="tel">
+        <label class="field-label" for="fPhone">연락처 <span class="req">필수</span></label>
+        <input type="tel" class="field-input" id="fPhone" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel">
+        <span class="field-hint">예약 확인 및 안내 연락을 위해 사용해요.</span>
       </div>
 
       <div class="field-group">
         <label class="field-label" for="fEmail">이메일 (선택)</label>
-        <input type="email" class="field-input" id="fEmail" placeholder="예약 확인서를 받을 이메일" autocomplete="email">
+        <input type="email" class="field-input" id="fEmail" inputmode="email" placeholder="예약 확인서를 받을 이메일" autocomplete="email">
         <span class="field-hint">입력하시면 예약 완료 시 해당 이메일로 예약 확인 메일을 보내드려요.</span>
       </div>
 
@@ -1028,13 +1859,14 @@
 
       <div class="form-actions">
         <button type="button" class="btn-ghost" id="backToSlotsBtn">이전</button>
-        <button type="button" class="btn-primary" id="submitBtn">예약하기</button>
+        <button type="button" class="btn-primary" id="submitBtn">예약 내용 확인하기</button>
       </div>
     </section>
   </main>
 
   <!-- 예약 전 최종 확인 -->
   <section class="confirm-card" id="reviewCard" aria-live="polite">
+    <span class="stage-pill">마지막 확인</span>
     <h2 class="confirm-title">예약 내용을 확인해 주세요</h2>
     <p class="confirm-sub">내용이 맞으면 예약하기를 눌러주세요.</p>
 
@@ -1045,7 +1877,7 @@
       </div>
       <div class="confirm-row">
         <span class="confirm-key">예약 일시</span>
-        <span class="confirm-val" id="rvDateTime"></span>
+        <span class="confirm-val val-highlight" id="rvDateTime"></span>
       </div>
       <div class="confirm-row">
         <span class="confirm-key">예약자</span>
@@ -1073,6 +1905,7 @@
 
   <!-- 예약 완료 확인 화면 -->
   <section class="confirm-card" id="confirmCard" aria-live="polite">
+    <span class="stage-pill done">예약 접수 완료</span>
     <div class="confirm-icon" aria-hidden="true">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
     </div>
@@ -1086,7 +1919,7 @@
       </div>
       <div class="confirm-row">
         <span class="confirm-key">예약 일시</span>
-        <span class="confirm-val" id="cfDateTime"></span>
+        <span class="confirm-val val-highlight" id="cfDateTime"></span>
       </div>
       <div class="confirm-row">
         <span class="confirm-key">예약자</span>
@@ -1117,7 +1950,7 @@
         <p class="lookup-desc">예약 시 입력한 전화번호로 내 예약 내역을 조회할 수 있어요.</p>
       </div>
       <form class="lookup-form" id="lookupForm">
-        <input type="tel" class="field-input lookup-input" id="lookupPhone" placeholder="010-0000-0000" autocomplete="tel" aria-label="조회할 전화번호">
+        <input type="tel" class="field-input lookup-input" id="lookupPhone" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel" aria-label="조회할 전화번호">
         <button type="submit" class="btn-primary lookup-btn" id="lookupBtn">조회하기</button>
       </form>
     </div>
@@ -1161,11 +1994,19 @@ const bookingCard = document.getElementById('bookingCard');
 const confirmCard = document.getElementById('confirmCard');
 const lookupCard = document.getElementById('lookupCard');
 const stepBar = document.getElementById('stepBar');
+const stepStatusBadge = document.getElementById('stepStatusBadge');
+const jumpLookupBtn = document.getElementById('jumpLookupBtn');
 const calYM = document.getElementById('calYM');
 const calGrid = document.getElementById('calGrid');
+const calPrevBtn = document.getElementById('calPrev');
+const slotsPane = document.querySelector('.slots-pane');
+const slotsHeader = document.querySelector('.slots-header');
 const slotsTitle = document.getElementById('slotsTitle');
 const slotsSub = document.getElementById('slotsSub');
 const slotArea = document.getElementById('slotArea');
+const formSumType = document.getElementById('formSumType');
+const formSumDateTime = document.getElementById('formSumDateTime');
+const changeSlotBtn = document.getElementById('changeSlotBtn');
 const eventTitleWrap = document.getElementById('eventTitleWrap');
 const eventTitle = document.getElementById('eventTitle');
 const eventDesc = document.getElementById('eventDesc');
@@ -1242,11 +2083,56 @@ function replayAnimation(el, className) {
   el.classList.add(className);
 }
 
+const STEP_GUIDE_TEXT = {
+  1: '1단계 · 원하시는 날짜를 선택해 주세요',
+  2: '2단계 · 편한 시간을 선택해 주세요',
+  3: '3단계 · 예약자 정보를 입력해 주세요'
+};
+
 function setSteps(step) {
   for (let i = 1; i <= 3; i++) {
     const el = document.getElementById('st' + i);
     el.classList.toggle('active', i === step);
     el.classList.toggle('done', i < step);
+    if (i === step) {
+      el.setAttribute('aria-current', 'step');
+    } else {
+      el.removeAttribute('aria-current');
+    }
+  }
+  if (stepStatusBadge && STEP_GUIDE_TEXT[step]) {
+    stepStatusBadge.textContent = STEP_GUIDE_TEXT[step];
+  }
+}
+
+['st1', 'st2'].forEach(id => {
+  const stepEl = document.getElementById(id);
+  if (stepEl) {
+    stepEl.addEventListener('click', () => {
+      if (bookingCard.classList.contains('mode-form')) {
+        backToCalendarStep();
+      }
+    });
+  }
+});
+
+if (jumpLookupBtn) {
+  jumpLookupBtn.addEventListener('click', () => {
+    lookupCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => { lookupPhone.focus({ preventScroll: true }); }, 280);
+  });
+}
+
+if (changeSlotBtn) {
+  changeSlotBtn.addEventListener('click', () => {
+    backToCalendarStep();
+  });
+}
+
+function updateFormSummary(type, dateStr, slotLabel) {
+  if (formSumType) formSumType.textContent = type;
+  if (formSumDateTime) {
+    formSumDateTime.innerHTML = `<span class="dt-date">${escapeHtml(formatKoreanDate(dateStr))}</span><span class="dt-sep" aria-hidden="true">·</span><span class="dt-time">${escapeHtml(slotLabel)}</span>`;
   }
 }
 
@@ -1281,6 +2167,7 @@ function setLessonType(type, updateUrl = false) {
       const matched = availableSlots.find(s => s.start === selectedSlot && !s.isBooked);
       if (matched) {
         selectedDateTimeText.textContent = `${formatKoreanDate(selectedDate)} · ${matched.label}`;
+        updateFormSummary(type, selectedDate, matched.label);
       } else {
         selectedSlot = null;
         backToCalendarStep();
@@ -1343,6 +2230,9 @@ function renderCalendar(direction = null) {
     calGrid.appendChild(empty);
   }
 
+  const isMinMonth = viewYear < today.getFullYear() || (viewYear === today.getFullYear() && viewMonth <= today.getMonth());
+  if (calPrevBtn) calPrevBtn.disabled = isMinMonth;
+
   const todayStr = fmt(today);
   const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
 
@@ -1360,11 +2250,19 @@ function renderCalendar(direction = null) {
     if (dateStr === todayStr) btn.classList.add('today');
     if (isPast || isClosed) {
       btn.classList.add('past');
+      if (isClosed) {
+        btn.classList.add('closed');
+        btn.title = '일요일 휴무';
+        btn.setAttribute('aria-label', `${dateStr} 일요일 휴무`);
+      }
       btn.disabled = true;
     } else {
       btn.addEventListener('click', () => {
         selectDate(dateStr);
         renderCalendar(null);
+        if (window.innerWidth <= 640 && slotsPane) {
+          slotsPane.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       });
     }
 
@@ -1374,6 +2272,8 @@ function renderCalendar(direction = null) {
 }
 
 document.getElementById('calPrev').addEventListener('click', () => {
+  const isMinMonth = viewYear < today.getFullYear() || (viewYear === today.getFullYear() && viewMonth <= today.getMonth());
+  if (isMinMonth) return;
   viewMonth--;
   if (viewMonth < 0) { viewMonth = 11; viewYear--; }
   renderCalendar('prev');
@@ -1400,6 +2300,7 @@ async function selectDate(dateStr) {
   selectedSlot = null;
   selectedDateTimeMeta.style.display = 'none';
   slotsTitle.textContent = formatShortKoreanDate(dateStr);
+  if (slotsHeader) slotsHeader.classList.add('has-date');
   slotsSub.textContent = '';
   slotArea.innerHTML = `<div class="slots-placeholder"><span class="spinner"></span><span>예약 가능한 시간을 확인하고 있어요...</span></div>`;
   setSteps(2);
@@ -1453,35 +2354,59 @@ function renderSlots() {
     return;
   }
 
-  const list = document.createElement('div');
-  list.className = 'slots-list';
+  const frag = document.createDocumentFragment();
+  const morning = availableSlots.filter(s => (parseHHMM(s.start) ?? 0) < 720);
+  const afternoon = availableSlots.filter(s => (parseHHMM(s.start) ?? 0) >= 720);
+  let animIdx = 0;
 
-  availableSlots.forEach((s, idx) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = s.isBooked ? 'slot-btn booked' : 'slot-btn' + (selectedSlot === s.start ? ' selected' : '');
-    btn.disabled = s.isBooked;
-    btn.style.animationDelay = `${Math.min(idx * 18, 220)}ms`;
+  [
+    { label: '오전', items: morning },
+    { label: '오후', items: afternoon }
+  ].forEach(group => {
+    if (group.items.length === 0) return;
+    const section = document.createElement('div');
+    section.className = 'slots-group';
+    const heading = document.createElement('div');
+    heading.className = 'slots-group-label';
+    heading.textContent = group.label;
+    section.appendChild(heading);
 
-    if (s.isBooked) {
-      btn.innerHTML = `<span class="slot-time"><span class="slot-dot"></span>${s.start}</span><span class="slot-badge">예약됨</span>`;
-    } else {
-      btn.innerHTML = `<span class="slot-time"><span class="slot-dot"></span>${s.label}</span>`;
-      btn.addEventListener('click', () => {
-        selectedSlot = s.start;
-        openFormStep(s);
-      });
-    }
-    list.appendChild(btn);
+    const list = document.createElement('div');
+    list.className = 'slots-list';
+    group.items.forEach(s => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = s.isBooked ? 'slot-btn booked' : 'slot-btn' + (selectedSlot === s.start ? ' selected' : '');
+      btn.disabled = s.isBooked;
+      btn.style.animationDelay = `${Math.min(animIdx * 18, 220)}ms`;
+      animIdx++;
+
+      if (s.isBooked) {
+        btn.innerHTML = `<span class="slot-time"><span class="slot-dot"></span>${s.start}</span><span class="slot-badge">예약됨</span>`;
+      } else {
+        btn.innerHTML = `<span class="slot-time"><span class="slot-dot"></span>${s.label}</span><span class="slot-arrow" aria-hidden="true">›</span>`;
+        btn.addEventListener('click', () => {
+          slotArea.querySelectorAll('.slot-btn.selected').forEach(el => el.classList.remove('selected'));
+          btn.classList.add('selected');
+          selectedSlot = s.start;
+          openFormStep(s);
+        });
+      }
+      list.appendChild(btn);
+    });
+    section.appendChild(list);
+    frag.appendChild(section);
   });
 
   slotArea.innerHTML = '';
-  slotArea.appendChild(list);
+  slotArea.appendChild(frag);
 }
 
 function openFormStep(slot) {
-  selectedDateTimeText.textContent = `${formatKoreanDate(selectedDate)} · ${slot.label}`;
+  const dtSummary = `${formatKoreanDate(selectedDate)} · ${slot.label}`;
+  selectedDateTimeText.textContent = dtSummary;
   selectedDateTimeMeta.style.display = 'flex';
+  updateFormSummary(selectedType, selectedDate, slot.label);
   formError.classList.remove('show');
   formError.textContent = '';
   bookingCard.classList.remove('returning');
@@ -1489,6 +2414,9 @@ function openFormStep(slot) {
   stepBar.classList.add('mode-form');
   lookupCard.classList.add('mode-form');
   setSteps(3);
+  if (window.innerWidth <= 640) {
+    bookingCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
   fName.focus();
 }
 
@@ -1509,6 +2437,14 @@ function showError(msg) {
   formError.textContent = msg;
   replayAnimation(formError, 'show');
 }
+
+[fName, fPhone, fEmail].forEach(el => {
+  if (el) {
+    el.addEventListener('input', () => {
+      formError.classList.remove('show');
+    });
+  }
+});
 
 submitBtn.addEventListener('click', async () => {
   const name = fName.value.trim();
