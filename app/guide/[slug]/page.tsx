@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import GuideTopBar from "@/components/GuideTopBar";
 import GuideToc from "@/components/GuideToc";
+import GuideFigure from "@/components/GuideFigure";
 import Footer from "@/components/Footer";
 import {
   SITE_URL,
@@ -286,16 +287,12 @@ export default async function GuideArticlePage({
                 {(article.figures ?? [])
                   .filter((figure) => figure.afterSection === i)
                   .map((figure) => (
-                    <figure key={figure.src} className="vs-diagram">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={figure.src}
-                        alt={figure.alt}
-                        className="w-full"
-                        loading="lazy"
-                      />
-                      <figcaption>{figure.caption}</figcaption>
-                    </figure>
+                    <GuideFigure
+                      key={figure.src}
+                      src={figure.src}
+                      alt={figure.alt}
+                      caption={figure.caption}
+                    />
                   ))}
               </section>
             ))}
